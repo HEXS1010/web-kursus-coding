@@ -1,3 +1,14 @@
+:root {
+  /* warna */
+  --hijau: aquamarine;
+  --warna-line: #b6b6b6;
+  --hitam: black;
+  --putih: white;
+}
+
+
+
+
 * {
   padding: 0;
   margin: 0;
@@ -30,7 +41,7 @@ ul {
   transform: translateX(-50%);
   width: 100vw;
   height: 2px;
-  background-color: #b6b6b6;
+  background-color: var(--warna-line);
 }
 /* line bottom end */
 
@@ -46,14 +57,14 @@ header {
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: aquamarine;
+  background-color: var(--hijau);
   height: 45px;
   padding-block: 20px;
 }
 
 .announcement-bar > p {
   font-size: 14px;
-  color: black;
+  color: var(--hitam);
   font-weight: lighter;
 }
 /* announcement-bar end */
@@ -67,7 +78,7 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-block: 1px solid black;
+  border-block: 1px solid var(--hitam);
 }
 
 .nav-menu {
@@ -86,7 +97,7 @@ header {
 
 .nav-menu-list > li > a {
   font-size: 1rem;
-  color: black;
+  color: var(--hitam);
   font-weight: 300;
 }
 
@@ -106,15 +117,15 @@ header {
 }
 
 .button-login {
-  background-color: white;
-  border: 1px solid black;
+  background-color: var(--putih);
+  border: 1px solid var(--hitam);
   color: black;
 }
 
 .button-signup {
-  background-color: black;
-  border: 1px solid white;
-  color: white;
+  background-color: var(--hitam);
+  border: 1px solid var(--putih);
+  color: var(--putih);
 }
 /* nav buttom end */
 /* navbar end */
@@ -127,8 +138,8 @@ header {
   min-height: 100vh;
   margin-inline: auto;
 
-  border-left: 1px solid #b6b6b6;
-  border-right: 1px solid #b6b6b6;
+  border-left: 1px solid var(--warna-line);
+  border-right: 1px solid var(--warna-line);
   position: relative;
 }
 
@@ -139,7 +150,7 @@ header {
   left: 50%;
   width: 100vw;
   height: 1px;
-  background-color: #b6b6b6;
+  background-color: var(--warna-line);
   transform: translateX(-50%);
 }
 
