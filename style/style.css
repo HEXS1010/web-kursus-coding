@@ -4,10 +4,59 @@
   --warna-line: #b6b6b6;
   --hitam: black;
   --putih: white;
+
+  /* font */
+  --font-code: "Source Code Pro", monospace;
 }
 
+/* font code pro */
+@font-face {
+  font-family: "source-code-pro";
+  src: url("font/source-code-pro/SourceCodePro-ExtraLight.ttf");
+  font-weight: 200;
+}
 
+@font-face {
+  font-family: "source-code-pro";
+  src: url("font/source-code-pro/SourceCodePro-Light.ttf");
+  font-weight: 300;
+}
 
+@font-face {
+  font-family: "source-code-pro";
+  src: url("font/source-code-pro/SourceCodePro-Regular.ttf");
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "source-code-pro";
+  src: url("font/source-code-pro/SourceCodePro-Medium.ttf");
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: "source-code-pro";
+  src: url("font/source-code-pro/SourceCodePro-SemiBold.ttf");
+  font-weight: 600;
+}
+
+@font-face {
+  font-family: "source-code-pro";
+  src: url("font/source-code-pro/SourceCodePro-Bold.ttf");
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: "source-code-pro";
+  src: url("font/source-code-pro/SourceCodePro-ExtraBold.ttf");
+  font-weight: 800;
+}
+
+@font-face {
+  font-family: "source-code-pro";
+  src: url("font/source-code-pro/SourceCodePro-Black.ttf");
+  font-weight: 900;
+}
 
 * {
   padding: 0;
@@ -162,6 +211,8 @@ header {
 }
 
 .hero-section h1 {
+  font-family: var(--font-code);
+  font-weight: 400;
   font-size: 40px;
   margin-bottom: 15px;
 }
@@ -172,23 +223,23 @@ header {
 }
 
 .dot-left {
-    position: absolute;
-    bottom: -5px;
-    left: -5px;
-    width: 10px;
-    height: 10px;
-    border-radius: 100%;
-    background-color: rgb(108, 108, 108);
-    z-index: 2;
+  position: absolute;
+  bottom: -5px;
+  left: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 100%;
+  background-color: rgb(108, 108, 108);
+  z-index: 2;
 }
 
 .dot-right {
-    position: absolute;
-    bottom: -5px;
-    right: -5px;
-    width: 10px;
-    height: 10px;
-    border-radius: 100%;
-    background-color: rgb(108, 108, 108);
-    z-index: 2;
+  position: absolute;
+  bottom: -5px;
+  right: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 100%;
+  background-color: rgb(108, 108, 108);
+  z-index: 2;
 }
