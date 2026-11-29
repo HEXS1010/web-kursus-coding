@@ -1,12 +1,15 @@
 :root {
   /* warna */
   --hijau: aquamarine;
-  --warna-line: #b6b6b6;
+  --ungu: #6D28D9;
+  --warna-line: #5a5a5a;
+  --bg-full: rgb(20, 20, 20);
   --hitam: black;
   --putih: white;
 
   /* font */
   --font-code: "Source Code Pro", monospace;
+  --font-des: "Inter", sans-serif;
 }
 
 /* font code pro */
@@ -122,7 +125,7 @@
 }
 
 body {
-  background-color: rgb(242, 242, 242);
+  background-color: var(--bg-full);
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
 
@@ -163,15 +166,16 @@ header {
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: var(--hijau);
+  background-color: var(--ungu);
   height: 45px;
   padding-block: 20px;
 }
 
 .announcement-bar > p {
+  font-family: var(--font-code);
   font-size: 14px;
-  color: var(--hitam);
-  font-weight: lighter;
+  color: var(--putih);
+  font-weight: 400;
 }
 /* announcement-bar end */
 
@@ -238,6 +242,11 @@ header {
 /* header end */
 
 /* main */
+main {
+  isolation: isolate;  
+  overflow-x: clip;    
+}
+
 .main-container {
   width: 100%;
   max-width: 1500px;
@@ -264,6 +273,7 @@ header {
 
 /* Hero Section */
 .hero-section {
+  position: relative;
   padding: 60px 30px;
 }
 
@@ -272,10 +282,11 @@ header {
   font-weight: 600;
   font-size: 40px;
   margin-bottom: 15px;
+  color: var(--putih);
 }
 
 .hero-section p {
-  color: #666;
+  color: var(--putih);
   line-height: 1.6;
 }
 
@@ -299,4 +310,23 @@ header {
   border-radius: 100%;
   background-color: rgb(108, 108, 108);
   z-index: 2;
+}
+
+.hero-glow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  z-index: -1;
+  pointer-events: none;
+
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #1e0f45 35%,
+    #3b1689 65%,
+    transparent 100%
+  );
 }
