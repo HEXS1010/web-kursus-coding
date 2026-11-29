@@ -58,6 +58,63 @@
   font-weight: 900;
 }
 
+/* font inter(font santai) */
+@font-face {
+  font-family: "inter";
+  src: url("font/inter/inter_18pt-thin.ttf");
+  font-weight: 100;
+}
+
+@font-face {
+  font-family: "inter";
+  src: url("font/inter/inter_18pt-ExtraLight.ttf");
+  font-weight: 200;
+}
+
+@font-face {
+  font-family: "inter";
+  src: url("font/inter/inter_18pt-Light.ttf");
+  font-weight: 300;
+}
+
+@font-face {
+  font-family: "inter";
+  src: url("font/inter/inter_18pt-Regular.ttf");
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "inter";
+  src: url("font/inter/inter_18pt-Medium.ttf");
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: "inter";
+  src: url("font/inter/inter_18pt-SemiBold.ttf");
+  font-weight: 600;
+}
+
+@font-face {
+  font-family: "inter";
+  src: url("font/inter/inter_18pt-Bold.ttf");
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: "inter";
+  src: url("font/inter/inter_18pt-ExtraBold.ttf");
+  font-weight: 800;
+}
+
+@font-face {
+  font-family: "inter";
+  src: url("font/inter/inter_18pt-Black.ttf");
+  font-weight: 900;
+}
+
+
+
 * {
   padding: 0;
   margin: 0;
@@ -212,7 +269,7 @@ header {
 
 .hero-section h1 {
   font-family: var(--font-code);
-  font-weight: 400;
+  font-weight: 600;
   font-size: 40px;
   margin-bottom: 15px;
 }
