@@ -4,9 +4,9 @@
   /* --ungu: #6D28D9; */
   --ungu: #5b21b6;
   --ungu-gelap: #2e1065;
-  --warna-line: #5a5a5a;
+  --warna-line: #5a5a5a76;
   --pink: #fd44b0;
-  --ungu2: #6061B6;
+  --ungu2: #6061b6;
   /* --bg-full: rgb(20, 20, 20); */
   --bg-full: #0d0222;
   --hitam: black;
@@ -120,8 +120,6 @@
   src: url("font/inter/inter_18pt-Black.ttf");
   font-weight: 900;
 }
-
-
 
 * {
   padding: 0;
@@ -249,8 +247,8 @@ header {
 
 /* main */
 main {
-  isolation: isolate;  
-  overflow-x: clip;    
+  isolation: isolate;
+  overflow-x: clip;
 }
 
 .main-container {
@@ -294,20 +292,28 @@ main {
 
 .hero-label {
   /* background-color: rgba(182, 182, 182, 0.314); */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
   background-color: var(--pink);
   padding-inline: 20px;
   padding-block: 5px;
   font-family: var(--font-code);
   font-weight: 400;
-  font-size: 12px;
-  color: var(--putih);
-  border: 2px solid rgba(128, 0, 128, 0.406)
-
-
+  font-size: 16px;
+  color: var(--hitam);
+  border: 2px solid rgb(32, 0, 30);
+  border-radius: 20px;
 }
 
 .dot-label {
-  
+  display: inline;
+  background-color: var(--hitam);
+  border: 1px solid var(--putih);
+  width: 10px;
+  height: 10px;
+  border-radius: 100%;
 }
 
 .des-hero {
@@ -320,7 +326,7 @@ main {
 .des-hero p {
   font-family: var(--font-code);
   font-weight: 300;
-  font-size: 16px;  
+  font-size: 16px;
 }
 
 .hero-button {
@@ -329,7 +335,6 @@ main {
   align-items: center;
   color: var(--putih);
   gap: 30px;
-
 }
 
 .button-left {
@@ -337,7 +342,7 @@ main {
   color: var(--hitam);
   border: 2px solid black;
   border-radius: 10px;
-  padding-block: 8px; 
+  padding-block: 8px;
   padding-inline: 30px;
   font-family: var(--font-des);
   font-weight: 600;
@@ -349,14 +354,13 @@ main {
   background-color: transparent;
   border: 2px solid gold;
   border-radius: 10px;
-  padding-block: 8px; 
+  padding-block: 8px;
   padding-inline: 30px;
   font-family: var(--font-des);
   font-weight: 500;
   font-size: 17px;
   cursor: pointer;
 }
-
 
 .hero-section h1 {
   font-family: var(--font-des);
@@ -372,6 +376,46 @@ main {
   line-height: 1.6;
 }
 
+/* hero img */
+/* .img-hero {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-top: 10rem;
+  padding-inline: 4rem; 
+  background-color: #6333b0ad;
+} */
+
+/* .img-hero > :first-child {
+  max-width: 35rem;
+} */
+
+/* .img-hero img {
+  width: auto;
+  max-width: 55%;
+  height: 40rem;
+  object-fit: contain;
+} */
+.img-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 40px;
+  padding-inline: 4rem;
+  margin-top: 10rem;
+  background-color: #6333b0ad;
+}
+
+.img-hero img {
+  width: auto;
+  max-width: 100%;
+  height: 40rem;
+  object-fit: contain;
+  justify-self: end; /* dorong gambar ke kanan */
+}
+
 .dot-left {
   position: absolute;
   bottom: -5px;
@@ -379,7 +423,7 @@ main {
   width: 10px;
   height: 10px;
   border-radius: 100%;
-  background-color: rgb(108, 108, 108);
+  background-color: var(--putih);
   z-index: 2;
 }
 
@@ -390,7 +434,7 @@ main {
   width: 10px;
   height: 10px;
   border-radius: 100%;
-  background-color: rgb(108, 108, 108);
+  background-color: var(--putih);
   z-index: 2;
 }
 
