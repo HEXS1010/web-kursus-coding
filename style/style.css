@@ -214,7 +214,15 @@ header {
   font-size: 1rem;
   color: var(--putih);
   font-weight: 300;
+  padding: 7px 16px;
+  transition: background-color 0.4s ease;
+  border-radius: 12px;
 }
+
+.nav-menu-list > li > a:hover{
+  background-color: color-mix(in srgb, var(--ungu2) 30%, transparent);
+}
+
 
 /* nav buttom start */
 .nav-button {
@@ -234,13 +242,27 @@ header {
 .button-login {
   background-color: var(--putih);
   border: 1px solid var(--hitam);
-  color: black;
+  color: var(--hitam);
+  transition: background-color 0.5s ease;
+}
+
+.button-login:hover{
+  background-color: rgba(255, 255, 255, 0.7);
+  color: var(--hitam);
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.35);
 }
 
 .button-signup {
   background-color: var(--hitam);
   border: 1px solid var(--putih);
   color: var(--putih);
+  transition: background-color 0.5s ease;
+}
+
+.button-signup:hover{
+  background-color: rgba(255, 255, 255, 0.7);
+  color: var(--hitam);
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.35);
 }
 /* nav buttom end */
 /* navbar end */
