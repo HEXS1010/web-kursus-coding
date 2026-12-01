@@ -189,7 +189,9 @@ header {
   width: 100%;
   height: 4rem;
   padding-inline: 5rem;
-  background-color: var(--hitam);
+  /* background-color: var(--hitam); */
+  background-color: rgb(13 2 34 / 0.8);
+  backdrop-filter: blur(12px);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -402,12 +404,16 @@ main {
 .img-hero {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  align-items: center;;
+  align-items: center;
   gap: 40px;
   padding-inline: 4rem;
-  margin-top: 10rem;
-  background-color: #6333b0ad;
+  /* margin-top: 10rem; */
+  /* background-color: #6333b0ad; */
   /* background-color: #662fbfad; */
+  margin-top: 4rem;
+  background-color: rgb(255 255 255 / 0.06);
+  border: 1px solid rgb(255 255 255 / 0.14);
+  backdrop-filter: blur(12px);
   border-radius: 15px;
 }
 
@@ -416,7 +422,7 @@ main {
   max-width: 100%;
   height: 40rem;
   object-fit: contain;
-  justify-self: end; 
+  justify-self: end;
 }
 
 .img-hero-teks {
@@ -424,7 +430,6 @@ main {
   flex-direction: column;
   text-align: left;
   gap: 2rem;
-
 }
 
 .img-hero-teks h2 {
@@ -463,7 +468,7 @@ main {
   z-index: 2;
 }
 
-.hero-glow {
+/* .hero-glow {
   position: absolute;
   top: 0;
   bottom: 0;
@@ -480,4 +485,94 @@ main {
     #3b1689 65%,
     transparent 100%
   );
+} */
+
+/* ===== Aurora tipis (ganti semua kode .hero-glow yang lama) ===== */
+.hero-glow {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100vw;
+  height: 820px;
+  transform: translateX(-50%);
+  z-index: -1;
+  pointer-events: none;
+}
+ 
+.hero-glow canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-glow::before,
+.hero-glow::after {
+  content: "";
+  position: absolute;
+  inset: -25%;
+  filter: blur(50px);
+  will-change: transform;
+}
+
+/* pita toska + ungu */
+.hero-glow::before {
+  background:
+    radial-gradient(
+      ellipse 28% 9% at 28% 48%,
+      rgba(180, 130, 255, 0.22),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 24% 16% at 70% 38%,
+      rgb(124 58 237 / 0.36),
+      transparent 100%
+    );
+  animation: aurora-1 14s ease-in-out infinite alternate;
+}
+
+/* pita pink + ungu kebiruan */
+.hero-glow::after {
+  background:
+    radial-gradient(
+      ellipse 26% 8% at 68% 58%,
+      rgba(117, 68, 253, 0.17),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 30% 10% at 38% 62%,
+      rgba(136, 96, 182, 0.32),
+      transparent 100%
+    );
+  animation: aurora-2 19s ease-in-out infinite alternate;
+}
+
+@keyframes aurora-1 {
+  0% {
+    transform: translate(-7%, -2%) rotate(-12deg) scale(1);
+  }
+  50% {
+    transform: translate(3%, 4%) rotate(-5deg) scale(1.15);
+  }
+  100% {
+    transform: translate(9%, -1%) rotate(4deg) scale(0.95);
+  }
+}
+
+@keyframes aurora-2 {
+  0% {
+    transform: translate(8%, 3%) rotate(10deg) scale(1.1);
+  }
+  50% {
+    transform: translate(-3%, -4%) rotate(2deg) scale(0.9);
+  }
+  100% {
+    transform: translate(-9%, 2%) rotate(-8deg) scale(1.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-glow::before,
+  .hero-glow::after {
+    animation: none;
+  }
 }
