@@ -17,8 +17,9 @@
   --putih: white;
 
   /* font */
-  --font-code: "Source Code Pro", monospace;
+  --font-code: "source-code-pro", monospace;
   --font-des: "Inter", sans-serif;
+  --font-nunito: "Nunito Sans", sans-serif;
 }
 
 * {

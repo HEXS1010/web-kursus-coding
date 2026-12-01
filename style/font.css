@@ -101,3 +101,14 @@
   src: url("font/inter/inter_18pt-Black.ttf");
   font-weight: 900;
 }
+
+
+/* nunito sans */
+@font-face {
+  font-family: "Nunito";
+  src: url("../font/nunito-sans/NunitoSans-VariableFont_YTLC\,opsz\,wdth\,wght.ttf")
+    format("truetype");
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+}
