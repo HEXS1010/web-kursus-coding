@@ -487,7 +487,7 @@ main {
   );
 } */
 
-/* ===== Aurora tipis (ganti semua kode .hero-glow yang lama) ===== */
+/* glow */
 .hero-glow {
   position: absolute;
   top: 0;
@@ -514,7 +514,6 @@ main {
   will-change: transform;
 }
 
-/* pita toska + ungu */
 .hero-glow::before {
   background:
     radial-gradient(
@@ -530,7 +529,6 @@ main {
   animation: aurora-1 14s ease-in-out infinite alternate;
 }
 
-/* pita pink + ungu kebiruan */
 .hero-glow::after {
   background:
     radial-gradient(

@@ -1,16 +1,15 @@
-// Aurora bergelombang (WebGL), otomatis dipasang ke .hero-glow
+
 (() => {
   const wadah = document.querySelector(".hero-glow");
   if (!wadah) return;
 
   const canvas = document.createElement("canvas");
   const gl = canvas.getContext("webgl");
-  if (!gl) return; // tanpa WebGL, hero tetap polos
+  if (!gl) return; 
 
-  // ---- silakan diutak-atik ----
-  const KEKUATAN = 0.20; // 0 = hilang, 1 = paling tebal
+  const KEKUATAN = 0.20; 
   const KECEPATAN = 6.0;
-  const WARNA = ["#4c1d95", "#6d28d9", "#5b21b6"]; // kiri, tengah, kanan
+  const WARNA = ["#4c1d95", "#6d28d9", "#5b21b6"]; 
 
   const vertex = `
     attribute vec2 p;
@@ -72,7 +71,7 @@
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
   gl.useProgram(program);
 
-  // satu segitiga besar yang menutupi seluruh canvas
+  
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
   gl.bufferData(
     gl.ARRAY_BUFFER,
@@ -98,7 +97,6 @@
   };
 
   const ubahUkuran = () => {
-    // resolusi setengah supaya ringan, hasilnya tetap halus
     canvas.width = Math.ceil(wadah.clientWidth / 2);
     canvas.height = Math.ceil(wadah.clientHeight / 2);
     gl.viewport(0, 0, canvas.width, canvas.height);
