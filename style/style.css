@@ -350,6 +350,7 @@ main {
   font-family: var(--font-code);
   font-weight: 300;
   font-size: 16px;
+  
 }
 
 .hero-button {
@@ -358,6 +359,7 @@ main {
   align-items: center;
   color: var(--putih);
   gap: 30px;
+  margin-top: 30px;
 }
 
 .button-left {
@@ -373,6 +375,14 @@ main {
   cursor: pointer;
 }
 
+.button-left:hover {
+   background-color: var(--putih);
+  transform: translateY(-5px); 
+  box-shadow: 0 6px 20px rgba(255, 255, 255, 0.35);
+  color: var(--hitam);
+  border: var(--putih);
+}
+
 .button-right {
   background-color: transparent;
   border: 2px solid gold;
@@ -385,6 +395,20 @@ main {
   cursor: pointer;
 }
 
+.button-right:hover{
+ background-color: rgba(250, 204, 21, 0.35); 
+  color: #facc15; 
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(250, 204, 21, 0.25);
+}
+
+.img-hero-button{
+  display: flex;
+  flex-wrap: wrap; /* Wajib ada agar tombol tidak terpotong ke samping */
+  gap: 16px;       /* Memberi jarak baik saat sejajar maupun saat atas-bawah */
+  margin-top: 24px;
+}
+  
 .hero-section h1 {
   font-family: var(--font-des);
   font-weight: 600;
