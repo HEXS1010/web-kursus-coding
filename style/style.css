@@ -3,6 +3,7 @@
   --hijau: aquamarine;
   /* --ungu: #6D28D9; */
   --ungu: #5b21b6;
+  --ungu-950: #3f0566;
   --ungu-gelap: #2e1065;
   --warna-line: #5a5a5a76;
   --pink: #fd44b0;
@@ -498,7 +499,7 @@ main {
   z-index: -1;
   pointer-events: none;
 }
- 
+
 .hero-glow canvas {
   display: block;
   width: 100%;
