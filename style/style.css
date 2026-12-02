@@ -208,7 +208,113 @@ header {
   justify-content: space-between;
   align-items: center;
   gap: 2rem;
+} 
+
+/* dropdown dari sini*/
+.nav-menu-list, .dropdown-menu{
+  list-style: none;
 }
+
+.nav-menu-list a{
+  text-decoration: none;
+}
+
+.dropdown-menu{
+  position: relative;
+}
+
+.dropdown-menu{
+  display: none;
+  position: absolute;
+  top: calc(100% + 10px); /* ubah aja kalau mau disambungin dropnya yang atas sama bawah */
+  left: 350px; /* ini ubah ubah juga kalo kurang pas*/
+  transform: translateX(-50%);
+  min-width: 140px; /* atur aja nanti gede kotaknya*/
+  background-color: var(--hitam);
+  border: 1px solid color-mix(in srgb, var(--putih 15%, transparent));
+  border-radius: 12px;
+  padding: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  z-index: 100;
+  display: none;
+}
+
+.dropdown::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 12px;
+}
+
+.dropdown.active .dropdown-menu {
+  display: block;
+}
+
+.dropdown-menu li a {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--putih);
+  font-weight: 300;
+  padding: 8px 14px;
+  border-radius: 8px;
+  transition: background-color 0.3s ease;
+}
+
+.dropdown-menu li a:hover {
+  background-color: color-mix(in srgb, var(--ungu2) 30%, transparent);
+}
+
+/* sampe sini dropdownnya */
+
+/* start arrrow */
+.nav-menu-list, .dropdown-menu a{
+  display: flex;
+  align-items: center;
+}
+
+.nav-menu-list > li.dropdown > a{
+  display: flex;
+  align-items: center;
+  gap: 16px; /* nanti atur aja jarak pananhnya sama nav*/
+}
+
+.arrow {
+  display: inline-block;
+  width: 7px;          /* Ukuran lebar panah */
+  height: 7px;         /* Ukuran tinggi panah */
+  border-right: 1.5px solid var(--putih);  
+  border-bottom: 1.5px solid var(--putih);
+  transform: rotate(45deg); 
+  margin-top: -3px;   
+  transition: transform 0.3s ease, margin-top 0.3s ease;
+}
+
+
+.dropdown:hover .arrow {
+  transform: rotate(-135deg);
+  margin-top: 3px;     
+}
+
+.dropdown:hover .dropdown-menu,
+.dropdown.active .dropdown-menu {
+  display: block;
+}
+
+/* Putar panah ke atas saat di-hover ATAU saat memiliki class .active */
+.dropdown:hover .arrow,
+.dropdown.active .arrow {
+  transform: rotate(-135deg);
+  margin-top: 3px;
+}
+
+.dropdown.active .arrow {
+  transform: rotate(-135deg);
+  margin-top: 3px;
+}
+/* end arrrow */
+
 
 .nav-menu-list > li > a {
   font-size: 1rem;
