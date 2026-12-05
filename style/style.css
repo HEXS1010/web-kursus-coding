@@ -521,7 +521,7 @@ main {
   padding: 1.5rem 2rem;
   font-size: 1rem;
   background: radial-gradient(
-      circle at top left,
+      circle at top right,
       rgb(168 85 247 / 0.14),
       transparent 60%
     )
