@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+// dhanes
 const dropdowns = document.querySelectorAll('.dropdown');
 
 dropdowns.forEach(dropdown => {
@@ -24,7 +24,8 @@ document.addEventListener('click', function(e) {
     });
   }
 });
-=======
+
+// aku punya
 
 (() => {
   const wadah = document.querySelector(".hero-glow");
@@ -141,4 +142,4 @@ document.addEventListener('click', function(e) {
     requestAnimationFrame(putar);
   }
 })();
->>>>>>> glow-hero-section
+
