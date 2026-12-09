@@ -1,26 +1,89 @@
 // dhanes
-const dropdowns = document.querySelectorAll('.dropdown');
+const dropdowns = document.querySelectorAll(".dropdown");
 
-dropdowns.forEach(dropdown => {
-  const toggle = dropdown.querySelector('a');
+dropdowns.forEach((dropdown) => {
+  const toggle = dropdown.querySelector("a");
 
-  toggle.addEventListener('click', function(e) {
+  toggle.addEventListener("click", function (e) {
     e.preventDefault();
-    
-    dropdowns.forEach(item => {
+
+    dropdowns.forEach((item) => {
       if (item !== dropdown) {
-        item.classList.remove('active');
+        item.classList.remove("active");
       }
     });
 
-    dropdown.classList.toggle('active');
+    dropdown.classList.toggle("active");
   });
 });
 
-document.addEventListener('click', function(e) {
-  if (!e.target.closest('.dropdown')) {
-    dropdowns.forEach(dropdown => {
-      dropdown.classList.remove('active');
+document.addEventListener("click", function (e) {
+  if (!e.target.closest(".dropdown")) {
+    dropdowns.forEach((dropdown) => {
+      dropdown.classList.remove("active");
+    });
+  }
+});
+
+const hamburger = document.querySelector("#hamburger");
+const navMenu = document.querySelector("#navMenu");
+
+hamburger.addEventListener("click", () => {
+  const isOpen = navMenu.classList.toggle("active");
+
+  hamburger.classList.toggle("active", isOpen);
+  hamburger.setAttribute("aria-expanded", isOpen);
+});
+
+// Deteksi perubahan ukuran layar
+window.addEventListener("resize", () => {
+  document.documentElement.classList.add("no-transition");
+
+  navMenu.classList.remove("active");
+  hamburger.classList.remove("active");
+  hamburger.setAttribute("aria-expanded", "false");
+
+  dropdowns.forEach((dropdown) => {
+    dropdown.classList.remove("active");
+  });
+
+  // Aktifkan kembali transisi setelah browser memperbarui tampilan
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      document.documentElement.classList.remove("no-transition");
+    });
+  });
+});
+
+// Tutup menu setelah memilih navigasi
+const navLinks = navMenu.querySelectorAll("a:not(.dropdown-toggle)");
+
+navLinks.forEach((link) => {
+  link.addEventListener("click", () => {
+    navMenu.classList.remove("active");
+    hamburger.classList.remove("active");
+    hamburger.setAttribute("aria-expanded", "false");
+  });
+});
+
+// Tutup menu ketika area di luar navbar diklik
+document.addEventListener("click", (e) => {
+  if (!e.target.closest(".navbar")) {
+    navMenu.classList.remove("active");
+    hamburger.classList.remove("active");
+    hamburger.setAttribute("aria-expanded", "false");
+  }
+});
+
+// Tutup menu menggunakan tombol Escape
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    navMenu.classList.remove("active");
+    hamburger.classList.remove("active");
+    hamburger.setAttribute("aria-expanded", "false");
+
+    dropdowns.forEach((dropdown) => {
+      dropdown.classList.remove("active");
     });
   }
 });
@@ -33,11 +96,11 @@ document.addEventListener('click', function(e) {
 
   const canvas = document.createElement("canvas");
   const gl = canvas.getContext("webgl");
-  if (!gl) return; 
+  if (!gl) return;
 
-  const KEKUATAN = 0.20; 
+  const KEKUATAN = 0.2;
   const KECEPATAN = 6.0;
-  const WARNA = ["#4c1d95", "#6d28d9", "#5b21b6"]; 
+  const WARNA = ["#4c1d95", "#6d28d9", "#5b21b6"];
 
   const vertex = `
     attribute vec2 p;
@@ -99,7 +162,6 @@ document.addEventListener('click', function(e) {
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
   gl.useProgram(program);
 
-  
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
   gl.bufferData(
     gl.ARRAY_BUFFER,
@@ -142,4 +204,3 @@ document.addEventListener('click', function(e) {
     requestAnimationFrame(putar);
   }
 })();
-

@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="/style/base.css" />
     <link rel="stylesheet" href="/style/font.css" />
     <link rel="stylesheet" href="/style/style.css" />
+    <link rel="stylesheet" href="/style/responsif.css" />
 
     <!-- icon -->
     <link
@@ -23,18 +24,18 @@
       </div>
 
       <nav class="navbar">
-        <div class="nav-menu">
-          <img src="https://placehold.co/30x30" alt="gambar logo" />
+        <img src="https://placehold.co/30x30" alt="gambar logo" />
 
+        <div class="nav-menu" id="navMenu">
           <ul class="nav-menu-list">
             <li>
               <a href="#">Beranda <i></i></a>
             </li>
 
             <li class="dropdown">
-              <a href="#" class="dropdown-toggle"
-                >Produk <i class="arrow"></i
-              ></a>
+              <a href="#" class="dropdown-toggle">
+                Produk <i class="arrow"></i>
+              </a>
 
               <ul class="dropdown-menu">
                 <li><a href="#">Produk A</a></li>
@@ -47,12 +48,24 @@
             <li><a href="#">Berlangganan</a></li>
             <li><a href="#">About</a></li>
           </ul>
+
+          <div class="nav-button">
+            <button class="button-login">Login</button>
+            <button class="button-signup">Sign Up</button>
+          </div>
         </div>
 
-        <div class="nav-button">
-          <button class="button-login">Login</button>
-          <button class="button-signup">Sign Up</button>
-        </div>
+        <button
+          class="hamburger"
+          id="hamburger"
+          aria-label="Buka menu"
+          aria-expanded="false"
+          aria-controls="navMenu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
       </nav>
     </header>
 

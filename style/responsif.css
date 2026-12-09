@@ -1,0 +1,116 @@
+@media (max-width: 1023px) {
+
+  .navbar {
+    padding-inline: 1.5rem;
+  }
+
+  .hamburger {
+    display: flex;
+    }
+  
+  .nav-menu{
+    display: flex;
+    visibility: hidden;
+    pointer-events: none;
+
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    padding: 20px 5%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    background-color: var(--hitam);
+    z-index: 100;
+
+    opacity: 0;
+    transform: translateY(-10px);
+
+    transition:
+    opacity 0.7s ease,
+    transform 0.7s ease,
+    visibility 0.7s ease;
+  }
+
+  .nav-menu.active{
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .nav-menu-list {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    width: 100%;
+    gap: 0;
+  }
+
+  .nav-menu-list > li {
+    width: 100%;
+  }
+
+  .nav-menu-list > li > a {
+    display: block;
+    width: 100%;
+    padding: 12px 15px;
+    transition: background-color 0.3s ease;
+  }
+
+
+  .dropdown-menu {
+    position: static;
+    width: 100%;
+    min-width: 0;
+    margin-top: 0;
+    padding: 0 15px;
+    box-shadow: none;
+  }
+
+  .dropdown-menu li a {
+    display: block;
+    padding: 12px 15px;
+    width: 100%;
+}
+  .nav-button {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .nav-button > button {
+    width: 100%;
+  }
+    
+}
+
+@media (min-width: 1024px) {
+  .dropdown:hover .dropdown-menu {
+    max-height: 200px;
+    opacity: 1;
+    pointer-events: auto;
+    padding: 8px;
+  }
+}
+
+/* Tablet portrait */
+@media (max-width: 768px) {
+
+
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+
+
+}
+/* Responsif End*/
+
+.no-transition,
+.no-transition * {
+  transition: none !important;
+}
