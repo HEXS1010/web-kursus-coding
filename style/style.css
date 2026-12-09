@@ -55,6 +55,11 @@ header {
   border-block: 1px solid var(--hitam);
 }
 
+.navbar img {
+  width: 4rem;
+  height: 4rem;
+}
+
 .nav-menu {
   display: flex;
   justify-content: space-between;
