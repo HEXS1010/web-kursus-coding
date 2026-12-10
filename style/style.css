@@ -52,6 +52,7 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 2rem;
   border-block: 1px solid var(--hitam);
 }
 
@@ -61,10 +62,12 @@ header {
 }
 
 .nav-menu {
+  /* flex: 1 = ambil sisa ruang: menu rapat ke logo, tombol tetap di kanan */
+  flex: 1;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 5rem;
+  gap: 2rem;
 }
 
 .nav-menu-list {
