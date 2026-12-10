@@ -1,0 +1,80 @@
+.full-line {
+  position: relative;
+}
+
+.full-line::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100vw;
+  height: 2px;
+  background-color: var(--warna-line);
+}
+
+main {
+  isolation: isolate;
+  overflow-x: clip;
+}
+
+.main-container {
+  width: 100%;
+  max-width: 1500px;
+  min-height: 100vh;
+  margin-inline: auto;
+
+  border-left: 1px solid var(--warna-line);
+  border-right: 1px solid var(--warna-line);
+  position: relative;
+}
+
+.main-container::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  height: 1px;
+  background-color: var(--warna-line);
+  transform: translateX(-50%);
+}
+
+.ebook-hero-section h1 {
+  font-family: var(--font-nunito);
+  font-weight: 600;
+  font-size: clamp(2rem, 5vw, 55px);
+  margin-bottom: 15px;
+  color: var(--putih);
+  line-height: 1.15;
+  max-width: 1000px;
+}
+
+.ebook-des-hero p {
+  font-family: var(--font-code);
+  font-weight: 300;
+  font-size: 16px;
+  max-width: 900px;
+  color: var(--putih);
+}
+.dot-left {
+  position: absolute;
+  bottom: -5px;
+  left: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 100%;
+  background-color: var(--putih);
+  z-index: 2;
+}
+
+.dot-right {
+  position: absolute;
+  bottom: -5px;
+  right: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 100%;
+  background-color: var(--putih);
+  z-index: 2;
+}
