@@ -16,26 +16,142 @@
       href="../node_modules/@fortawesome/fontawesome-free/css/all.min.css"
     />
 </head>
-<body>
-    <main>
-      <div class="main-container">
-        <!-- hero start -->
-        <section class="ebook-hero-section full-line">
-            <h1>
-              E-Book
-            </h1>
 
-            <div class="ebook-des-hero">
-              <p>
-                Pelajari keterampilan web development dan software engineering
-                yang paling dicari industri saat ini.<br />
-                Mulai dari dasar hingga mahir, semua dirancang untuk mempercepat
-                proses belajarmu.
-              </p>
+<!-- sementara -->
+<body>
+  <header>
+  <nav class="navbar">
+        <img src="#" alt="gambar logo" />
+        <div class="nav-menu" id="navMenu">
+          <ul class="nav-menu-list">
+            <li>
+              <a href="#">Beranda <i></i></a>
+            </li>
+
+            <li class="dropdown">
+              <a href="#" class="dropdown-toggle">
+                Produk <i class="arrow"></i>
+              </a>
+
+              <ul class="dropdown-menu">
+                <li><a href="#">Produk A</a></li>
+                <li><a href="#">Produk B</a></li>
+                <li><a href="#">Produk C</a></li>
+              </ul>
+            </li>
+
+            <li><a href="#">Ebook</a></li>
+            <li><a href="#">Berlangganan</a></li>
+            <li><a href="#">About</a></li>
+          </ul>
+
+          <div class="nav-button">
+            <button class="button-login">Login</button>
+            <button class="button-signup">Sign Up</button>
+          </div>
+        </div>
+
+        <button
+          class="hamburger"
+          id="hamburger"
+          aria-label="Buka menu"
+          aria-expanded="false"
+          aria-controls="navMenu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </nav>
+    </header>
+    <!-- sementara -->
+
+
+
+<main>
+  <div class="ebook-main-container">
+
+    <!-- Hero Start -->
+    <section class="ebook-hero-section full-line">
+
+      <h1>E-Book</h1>
+
+      <div class="ebook-des-hero">
+        <p>
+          Pelajari keterampilan web development dan software engineering
+          yang paling dicari industri saat ini.
+        </p>
+      </div>
+
+      <span class="dot-left"></span>
+      <span class="dot-right"></span>
+
+    </section>
+    <!-- Hero End -->
+
+
+    <!-- Catalog Start -->
+    <div class="catalog">
+
+      <section class="ebook-catalog">
+
+        <!-- Filter -->
+        <aside class="ebook-filter">
+          <h2>Filter</h2>
+        </aside>
+
+        <!-- Course Content -->
+       <div class="ebook-content">
+        <div class="ebook-search">
+            <input
+              type="text"
+              placeholder="Apa yang ingin Anda pelajari?"
+            />
+            <button type="button" class="search-button">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+              </svg>
+            </button>
+
+        </div>
+
+          <!-- Kursus -->
+          <div class="ebook-kursus-list">
+
+            <div class="ebook-kursus-card">
+              <img src="" alt="Course">
+              <h3>HTML & CSS</h3>
+              <p>Belajar dasar web development.</p>
             </div>
-          <span class="dot-left"></span>
-          <span class="dot-right"></span>
-        </section>
-    
+
+            <div class="ebook-kursus-card">
+              <img src="" alt="Course">
+              <h3>JavaScript</h3>
+              <p>Belajar pemrograman JavaScript.</p>
+            </div>
+
+            <div class="ebook-kursus-card">
+              <img src="" alt="Course">
+              <h3>Python</h3>
+              <p>Belajar dasar pemrograman Python.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <!-- Catalog End -->
+  </div>
+</main>
 </body>
 </html>
