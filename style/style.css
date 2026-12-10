@@ -82,6 +82,12 @@ header {
 .dropdown-menu {
   list-style: none;
 }
+/*kalo mau atur atur jarak nav sama dropdown*/
+.nav-menu-list > li.dropdown {
+  position: relative;
+  padding-bottom: 10px;
+  margin-bottom: -10px;
+}
 
 .nav-menu-list a {
   text-decoration: none;
@@ -92,21 +98,29 @@ header {
 }
 
 .dropdown-menu {
-  display: none;
+  display: block;
   position: absolute;
-  top: calc(
-    100% + 10px
-  ); /* ubah aja kalau mau disambungin dropnya yang atas sama bawah */
-  left: 350px; /* ini ubah ubah juga kalo kurang pas*/
-  transform: translateX(-50%);
-  min-width: 140px; /* atur aja nanti gede kotaknya*/
+  top: 100%;
+  left: 0;
+  min-width: 140px;
   background-color: var(--hitam);
-  border: 1px solid color-mix(in srgb, var(--putih 15%, transparent));
+  border: 1px solid color-mix(in srgb, var(--putih) 15%, transparent);
   border-radius: 12px;
-  padding: 8px;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
   z-index: 100;
-  display: none;
+
+  margin-top: 10px;
+  padding: 0 8px;
+
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+
+  transition:
+    max-height 0.4s ease,
+    opacity 0.4s ease,
+    padding 0.4s ease;
 }
 
 .dropdown::after {
@@ -115,12 +129,16 @@ header {
   top: 100%;
   left: 0;
   width: 100%;
-  height: 12px;
+  height: 10px;
+  
 }
 
 .dropdown.active .dropdown-menu {
-  display: block;
-}
+  max-height: 200px;
+  opacity: 1;
+  pointer-events: auto;
+  padding: 8px;
+  }
 
 .dropdown-menu li a {
   display: block;
@@ -169,13 +187,11 @@ header {
   margin-top: 3px;
 }
 
-.dropdown:hover .dropdown-menu,
 .dropdown.active .dropdown-menu {
   display: block;
 }
 
 /* Putar panah ke atas saat di-hover ATAU saat memiliki class .active */
-.dropdown:hover .arrow,
 .dropdown.active .arrow {
   transform: rotate(-135deg);
   margin-top: 3px;
@@ -324,23 +340,26 @@ main {
 
 .hero-label {
   /* background-color: rgba(182, 182, 182, 0.314); */
-  display: flex;
+  display: inline-flex;
   justify-content: center;
   align-items: center;
-  gap: 15px;
+  gap: 12px;
   background-color: var(--biru);
   padding-inline: 20px;
-  padding-block: 5px;
+  padding-block: 6px;
   font-family: var(--font-des);
   font-weight: 700;
   font-size: 16px;
   color: var(--hitam);
   border: 2px solid rgb(32, 0, 30);
   border-radius: 20px;
+  max-width: 100%;
+  text-align: center;
 }
 
 .dot-label {
-  display: inline;
+  display: inline-block;
+  flex: 0 0 auto;
   background-color: var(--hitam);
   border: 1px solid var(--putih);
   width: 10px;
@@ -353,34 +372,41 @@ main {
   flex-direction: column;
   align-items: center;
   gap: 25px;
+  width: 100%;
 }
 
 .des-hero p {
   font-family: var(--font-code);
   font-weight: 300;
   font-size: 16px;
+  max-width: 900px;
 }
 
 .hero-button {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
+  flex-wrap: wrap;
   color: var(--putih);
-  gap: 30px;
+  gap: 16px 30px;
   margin-top: 30px;
 }
 
 .button-left {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background-color: var(--putih);
   color: var(--hitam);
   border: 2px solid black;
   border-radius: 10px;
-  padding-block: 8px;
+  padding-block: 10px;
   padding-inline: 30px;
   font-family: var(--font-des);
   font-weight: 600;
   font-size: 17px;
   cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
 }
 
 .button-left:hover {
@@ -388,19 +414,23 @@ main {
   transform: translateY(-5px);
   box-shadow: 0 6px 20px rgba(255, 255, 255, 0.35);
   color: var(--hitam);
-  border: var(--putih);
+  border-color: var(--putih);
 }
 
 .button-right {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background-color: transparent;
   border: 2px solid gold;
   border-radius: 10px;
-  padding-block: 8px;
+  padding-block: 10px;
   padding-inline: 30px;
   font-family: var(--font-nunito);
   font-weight: 500;
   font-size: 17px;
   cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease, color 0.3s ease;
 }
 
 .button-right:hover {
@@ -420,10 +450,11 @@ main {
 .hero-section h1 {
   font-family: var(--font-nunito);
   font-weight: 600;
-  font-size: 55px;
+  font-size: clamp(2rem, 5vw, 55px);
   margin-bottom: 15px;
   color: var(--putih);
-  line-height: 60px;
+  line-height: 1.15;
+  max-width: 1000px;
 }
 
 .hero-section p {
@@ -881,4 +912,124 @@ main {
   .kelebihan-content:not(:last-child) {
     border-bottom: 1px solid var(--warna-line);
   }
+}
+
+/* Responsif Start*/
+
+/*tablet landsvcape*/
+@media (max-width: 1023px) {
+
+  .navbar {
+    padding-inline: 1.5rem;
+  }
+
+  .hamburger {
+    display: flex;
+    }
+  
+  .nav-menu{
+    display: flex;
+    visibility: hidden;
+    pointer-events: none;
+
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    padding: 20px 5%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    background-color: var(--hitam);
+    z-index: 100;
+
+    opacity: 0;
+    transform: translateY(-10px);
+
+    transition:
+    opacity 0.7s ease,
+    transform 0.7s ease,
+    visibility 0.7s ease;
+  }
+
+  .nav-menu.active{
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .nav-menu-list {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    width: 100%;
+    gap: 0;
+  }
+
+  .nav-menu-list > li {
+    width: 100%;
+  }
+
+  .nav-menu-list > li > a {
+    display: block;
+    width: 100%;
+    padding: 12px 15px;
+    transition: background-color 0.3s ease;
+  }
+
+
+  .dropdown-menu {
+    position: static;
+    width: 100%;
+    min-width: 0;
+    margin-top: 0;
+    padding: 0 15px;
+    box-shadow: none;
+  }
+
+  .dropdown-menu li a {
+    display: block;
+    padding: 12px 15px;
+    width: 100%;
+}
+  .nav-button {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .nav-button > button {
+    width: 100%;
+  }
+    
+}
+
+@media (min-width: 1024px) {
+  .dropdown:hover .dropdown-menu {
+    max-height: 200px;
+    opacity: 1;
+    pointer-events: auto;
+    padding: 8px;
+  }
+}
+
+/* Tablet portrait */
+@media (max-width: 768px) {
+
+
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+
+
+}
+/* Responsif End*/
+
+.no-transition,
+.no-transition * {
+  transition: none !important;
 }

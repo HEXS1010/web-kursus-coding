@@ -25,6 +25,7 @@ document.addEventListener("click", function (e) {
   }
 });
 
+//untuk hamburger
 const hamburger = document.querySelector("#hamburger");
 const navMenu = document.querySelector("#navMenu");
 
