@@ -303,7 +303,6 @@ main {
   max-width: 1500px;
   min-height: 100vh;
   margin-inline: auto;
-
   border-left: 1px solid var(--warna-line);
   border-right: 1px solid var(--warna-line);
   position: relative;
@@ -378,8 +377,9 @@ main {
 .des-hero p {
   font-family: var(--font-code);
   font-weight: 300;
-  font-size: 16px;
-  max-width: 900px;
+  font-size: 1rem;
+  max-width: 75%;
+  text-align: center;
 }
 
 .hero-button {

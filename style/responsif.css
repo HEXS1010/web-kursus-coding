@@ -1,14 +1,14 @@
+/* responsif navbar */
 @media (max-width: 1023px) {
-
   .navbar {
     padding-inline: 1.5rem;
   }
 
   .hamburger {
     display: flex;
-    }
-  
-  .nav-menu{
+  }
+
+  .nav-menu {
     display: flex;
     visibility: hidden;
     pointer-events: none;
@@ -28,12 +28,12 @@
     transform: translateY(-10px);
 
     transition:
-    opacity 0.7s ease,
-    transform 0.7s ease,
-    visibility 0.7s ease;
+      opacity 0.7s ease,
+      transform 0.7s ease,
+      visibility 0.7s ease;
   }
 
-  .nav-menu.active{
+  .nav-menu.active {
     visibility: visible;
     opacity: 1;
     pointer-events: auto;
@@ -60,7 +60,6 @@
     transition: background-color 0.3s ease;
   }
 
-
   .dropdown-menu {
     position: static;
     width: 100%;
@@ -74,7 +73,7 @@
     display: block;
     padding: 12px 15px;
     width: 100%;
-}
+  }
   .nav-button {
     display: flex;
     flex-direction: column;
@@ -85,7 +84,6 @@
   .nav-button > button {
     width: 100%;
   }
-    
 }
 
 @media (min-width: 1024px) {
@@ -97,20 +95,47 @@
   }
 }
 
-/* Tablet portrait */
-@media (max-width: 768px) {
-
-
-}
-
-/* Mobile */
-@media (max-width: 480px) {
-
-
-}
 /* Responsif End*/
 
 .no-transition,
 .no-transition * {
   transition: none !important;
+}
+
+/* responsif hero section */
+/* Tablet portrait */
+@media (max-width: 768px) {
+  .main-container {
+    margin: 20px;
+  }
+
+  .hero-label {
+    font-size: 12px;
+  }
+
+  .dot-label {
+    width: 5px;
+    height: 5px;
+  }
+
+  .judul-hero h1 {
+    font-size: 2rem;
+  }
+
+  .des-hero p {
+    font-size: 12px;
+    max-width: 80%; 
+  }
+
+  .button-left {
+    font-size: 12px;
+  }
+
+  .button-right {
+    font-size: 12px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
 }
