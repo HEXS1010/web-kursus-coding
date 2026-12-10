@@ -111,6 +111,136 @@ main {
 
 }
 
+/* background glow (lebih lebar & lebih banyak dari hero index) */
+.hero-glow {
+  position: absolute;
+  top: -80px;
+  left: 50%;
+  width: 150vw;
+  height: 1100px;
+  transform: translateX(-50%);
+  z-index: -1;
+  pointer-events: none;
+
+  /* lapisan wash ungu paling dasar */
+  background: radial-gradient(
+    ellipse 60% 45% at 50% 22%,
+    rgba(91, 33, 182, 0.28),
+    transparent 70%
+  );
+}
+
+.hero-glow canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-glow::before,
+.hero-glow::after {
+  content: "";
+  position: absolute;
+  inset: -30% -12%;
+  filter: blur(60px);
+  will-change: transform;
+}
+
+.hero-glow::before {
+  background:
+    radial-gradient(
+      ellipse 24% 8% at 5% 42%,
+      rgba(109, 40, 217, 0.32),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 28% 10% at 20% 30%,
+      rgba(139, 92, 246, 0.26),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 32% 11% at 38% 52%,
+      rgba(124, 58, 237, 0.3),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 26% 9% at 55% 28%,
+      rgba(168, 85, 247, 0.28),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 34% 12% at 72% 48%,
+      rgba(124, 58, 237, 0.3),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 24% 8% at 90% 34%,
+      rgba(180, 130, 255, 0.24),
+      transparent 100%
+    );
+  animation: aurora-1 16s ease-in-out infinite alternate;
+}
+
+.hero-glow::after {
+  background:
+    radial-gradient(
+      ellipse 26% 7% at 12% 66%,
+      rgba(167, 139, 250, 0.2),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 32% 9% at 30% 78%,
+      rgba(109, 40, 217, 0.26),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 28% 8% at 50% 60%,
+      rgba(139, 92, 246, 0.22),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 34% 10% at 68% 80%,
+      rgba(124, 58, 237, 0.26),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 22% 7% at 86% 62%,
+      rgba(168, 85, 247, 0.2),
+      transparent 100%
+    );
+  animation: aurora-2 22s ease-in-out infinite alternate;
+}
+
+@keyframes aurora-1 {
+  0% {
+    transform: translate(-8%, -3%) rotate(-10deg) scale(1);
+  }
+  50% {
+    transform: translate(4%, 5%) rotate(-3deg) scale(1.18);
+  }
+  100% {
+    transform: translate(10%, -2%) rotate(6deg) scale(0.96);
+  }
+}
+
+@keyframes aurora-2 {
+  0% {
+    transform: translate(9%, 4%) rotate(9deg) scale(1.12);
+  }
+  50% {
+    transform: translate(-4%, -5%) rotate(2deg) scale(0.9);
+  }
+  100% {
+    transform: translate(-11%, 3%) rotate(-9deg) scale(1.14);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-glow::before,
+  .hero-glow::after {
+    animation: none;
+  }
+}
+
 .ebook-hero-section h1 {
   font-family: var(--font-nunito);
   font-weight: 600;

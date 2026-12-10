@@ -1,6 +1,6 @@
 /* sementara */
 
-header {
+#navbar-container {
   position: sticky;
   top: 0;
   z-index: 999;
@@ -11,25 +11,27 @@ header {
   width: 100%;
   height: 4rem;
   padding-inline: 5rem;
-  background-color: var(--hitam);
+  /* background-color: var(--hitam); */
+  background-color: rgb(13 2 34 / 0.8);
+  backdrop-filter: blur(12px);
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 2rem;
   border-block: 1px solid var(--hitam);
-  z-index: 9999;
 }
 
-.navbar > img {
-  height: 2.5rem;
-  width: auto;
-  object-fit: contain;
+.navbar img {
+  width: 4rem;
+  height: 4rem;
 }
 
 .nav-menu {
+  /* flex: 1 = ambil sisa ruang: menu rapat ke logo, tombol tetap di kanan */
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 5rem;
+  gap: 2rem;
   flex: 1;
 }
 
