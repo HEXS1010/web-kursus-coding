@@ -6,10 +6,11 @@
     <title>E-Book | Nexcode</title>
 
 <!-- css -->
-    <link rel="stylesheet" href="/style/base.css">
-    <link rel="stylesheet" href="/style/font.css">
-    <link rel="stylesheet" href="/style/responsif.css">
-    <link rel="stylesheet" href="/style/ebook.css">
+    <link rel="stylesheet" href="../style/base.css">
+    <link rel="stylesheet" href="../style/font.css">
+    <link rel="stylesheet" href="../style/navbar.css">
+    <link rel="stylesheet" href="../style/ebook.css">
+    <link rel="stylesheet" href="../style/responsif.css">
 
     <link
       rel="stylesheet"
@@ -17,57 +18,9 @@
     />
 </head>
 
-<!-- sementara -->
 <body>
-  <header>
-  <nav class="navbar">
-        <img src="#" alt="gambar logo" />
-        <div class="nav-menu" id="navMenu">
-          <ul class="nav-menu-list">
-            <li>
-              <a href="#">Beranda <i></i></a>
-            </li>
-
-            <li class="dropdown">
-              <a href="#" class="dropdown-toggle">
-                Produk <i class="arrow"></i>
-              </a>
-
-              <ul class="dropdown-menu">
-                <li><a href="#">Produk A</a></li>
-                <li><a href="#">Produk B</a></li>
-                <li><a href="#">Produk C</a></li>
-              </ul>
-            </li>
-
-            <li><a href="#">Ebook</a></li>
-            <li><a href="#">Berlangganan</a></li>
-            <li><a href="#">About</a></li>
-          </ul>
-
-          <div class="nav-button">
-            <button class="button-login">Login</button>
-            <button class="button-signup">Sign Up</button>
-          </div>
-        </div>
-
-        <button
-          class="hamburger"
-          id="hamburger"
-          aria-label="Buka menu"
-          aria-expanded="false"
-          aria-controls="navMenu"
-        >
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-      </nav>
-    </header>
-    <!-- sementara -->
-
-
-
+  <div id="navbar-container"></div>
+  
 <main>
   <div class="ebook-main-container">
 
@@ -98,6 +51,77 @@
         <!-- Filter -->
         <aside class="ebook-filter">
           <h2>Filter</h2>
+
+          <div class="filter-group">
+
+            <!-- Tipe -->
+            <div class="filter-item">
+              <button type="button" class="filter-toggle">
+                Tipe
+              </button>
+
+              <div class="filter-dropdown">
+                <label>
+                  <input type="checkbox" value="gratis">
+                  Gratis
+                </label>
+
+                <label>
+                  <input type="checkbox" value="berbayar">
+                  Berbayar
+                </label>
+              </div>
+            </div>
+
+            <!-- Urutkan -->
+            <div class="filter-item">
+              <button type="button" class="filter-toggle">
+                Urutkan
+              </button>
+
+              <div class="filter-dropdown">
+                <label>
+                  <input type="checkbox" value="populer">
+                  Populer
+                </label>
+
+                <label>
+                  <input type="checkbox" value="terbaru">
+                  Terbaru
+                </label>
+              </div>
+            </div>
+
+            <!-- Kategori -->
+            <div class="filter-item">
+              <button type="button" class="filter-toggle">
+                Kategori
+              </button>
+
+              <div class="filter-dropdown">
+                <label>
+                  <input type="checkbox" value="html">
+                  HTML & CSS
+                </label>
+
+                <label>
+                  <input type="checkbox" value="javascript">
+                  JavaScript
+                </label>
+
+                <label>
+                  <input type="checkbox" value="python">
+                  Python
+                </label>
+
+                <label>
+                  <input type="checkbox" value="cpp">
+                  C++
+                </label>
+              </div>
+            </div>
+
+          </div>
         </aside>
 
         <!-- Course Content -->
@@ -153,5 +177,8 @@
     <!-- Catalog End -->
   </div>
 </main>
+
+
+<script src="../js/ebook.js"></script>
 </body>
 </html>

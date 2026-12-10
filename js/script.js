@@ -33,7 +33,7 @@ hamburger.addEventListener("click", () => {
   const isOpen = navMenu.classList.toggle("active");
 
   hamburger.classList.toggle("active", isOpen);
-  hamburger.setAttribute("aria-expanded", isOpen);
+  hamburger.setAttribute("aria-expanded", String(isOpen));
 });
 
 // Deteksi perubahan ukuran layar
@@ -205,3 +205,5 @@ document.addEventListener("keydown", (e) => {
     requestAnimationFrame(putar);
   }
 })();
+
+

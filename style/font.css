@@ -1,111 +1,111 @@
 /* font code pro */
 @font-face {
   font-family: "source-code-pro";
-  src: url("font/source-code-pro/SourceCodePro-ExtraLight.ttf");
+  src: url("../font/source-code-pro/SourceCodePro-ExtraLight.ttf");
   font-weight: 200;
 }
 
 @font-face {
   font-family: "source-code-pro";
-  src: url("font/source-code-pro/SourceCodePro-Light.ttf");
+  src: url("../font/source-code-pro/SourceCodePro-Light.ttf");
   font-weight: 300;
 }
 
 @font-face {
   font-family: "source-code-pro";
-  src: url("font/source-code-pro/SourceCodePro-Regular.ttf");
+  src: url("../font/source-code-pro/SourceCodePro-Regular.ttf");
   font-weight: 400;
 }
 
 @font-face {
   font-family: "source-code-pro";
-  src: url("font/source-code-pro/SourceCodePro-Medium.ttf");
+  src: url("../font/source-code-pro/SourceCodePro-Medium.ttf");
   font-weight: 500;
 }
 
 @font-face {
   font-family: "source-code-pro";
-  src: url("font/source-code-pro/SourceCodePro-SemiBold.ttf");
+  src: url("../font/source-code-pro/SourceCodePro-SemiBold.ttf");
   font-weight: 600;
 }
 
 @font-face {
   font-family: "source-code-pro";
-  src: url("font/source-code-pro/SourceCodePro-Bold.ttf");
+  src: url("../font/source-code-pro/SourceCodePro-Bold.ttf");
   font-weight: 700;
 }
 
 @font-face {
   font-family: "source-code-pro";
-  src: url("font/source-code-pro/SourceCodePro-ExtraBold.ttf");
+  src: url("../font/source-code-pro/SourceCodePro-ExtraBold.ttf");
   font-weight: 800;
 }
 
 @font-face {
   font-family: "source-code-pro";
-  src: url("font/source-code-pro/SourceCodePro-Black.ttf");
+  src: url("../font/source-code-pro/SourceCodePro-Black.ttf");
   font-weight: 900;
 }
 
 /* font inter(font santai) */
 @font-face {
   font-family: "inter";
-  src: url("font/inter/inter_18pt-thin.ttf");
+  src: url("../font/inter/Inter_18pt-Thin.ttf");
   font-weight: 100;
 }
 
 @font-face {
   font-family: "inter";
-  src: url("font/inter/inter_18pt-ExtraLight.ttf");
+  src: url("../font/inter/Inter_18pt-ExtraLight.ttf");
   font-weight: 200;
 }
 
 @font-face {
   font-family: "inter";
-  src: url("font/inter/inter_18pt-Light.ttf");
+  src: url("../font/inter/Inter_18pt-Light.ttf");
   font-weight: 300;
 }
 
 @font-face {
   font-family: "inter";
-  src: url("font/inter/inter_18pt-Regular.ttf");
+  src: url("../font/inter/Inter_18pt-Regular.ttf");
   font-weight: 400;
 }
 
 @font-face {
   font-family: "inter";
-  src: url("font/inter/inter_18pt-Medium.ttf");
+  src: url("../font/inter/Inter_18pt-Medium.ttf");
   font-weight: 500;
 }
 
 @font-face {
   font-family: "inter";
-  src: url("font/inter/inter_18pt-SemiBold.ttf");
+  src: url("../font/inter/Inter_18pt-SemiBold.ttf");
   font-weight: 600;
 }
 
 @font-face {
   font-family: "inter";
-  src: url("font/inter/inter_18pt-Bold.ttf");
+  src: url("../font/inter/Inter_18pt-Bold.ttf");
   font-weight: 700;
 }
 
 @font-face {
   font-family: "inter";
-  src: url("font/inter/inter_18pt-ExtraBold.ttf");
+  src: url("../font/inter/Inter_18pt-ExtraBold.ttf");
   font-weight: 800;
 }
 
 @font-face {
   font-family: "inter";
-  src: url("font/inter/inter_18pt-Black.ttf");
+  src: url("../font/inter/Inter_18pt-Black.ttf");
   font-weight: 900;
 }
 
 
 /* nunito sans */
 @font-face {
-  font-family: "Nunito";
+  font-family: "Nunito Sans";
   src: url("../font/nunito-sans/NunitoSans-VariableFont_YTLC\,opsz\,wdth\,wght.ttf")
     format("truetype");
   font-weight: 200 1000;
