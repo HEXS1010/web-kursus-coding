@@ -139,3 +139,54 @@
 /* Mobile */
 @media (max-width: 480px) {
 }
+
+
+/* responsif img hero */
+@media (max-width: 480px) {
+  .img-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .img-hero-teks {
+    margin-top: 1rem;
+    text-align: center;
+  }
+
+  .img-hero-teks h2 {
+    font-size: 1.2rem;
+  }
+
+  .img-hero-teks p {
+    font-size: .7rem;
+  }
+}
+
+
+/* responsif statistik */
+
+@media (max-width: 768px) {
+  .sub-statistik {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .sub-statistik {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    justify-content: center;
+    align-items: center;
+    gap: 4rem;
+  }
+
+  .score {
+    font-size: 1.5rem;
+  }
+
+  .nama-score {
+    font-size: .8rem;
+  }
+
+} 
