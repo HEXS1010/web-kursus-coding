@@ -103,19 +103,4 @@ function initNavbar() {
   });
 }
 
-// Memanggil navbar, lalu inisialisasi JS-nya setelah HTML masuk
-// fetch("../components/navbar.html")
-//   .then((response) => {
-//     if (!response.ok) {
-//       throw new Error("Navbar tidak ditemukan: " + response.status);
-//     }
 
-//     return response.text();
-//   })
-//   .then((data) => {
-//     document.getElementById("navbar-container").innerHTML = data;
-//     initNavbar();
-//   })
-//   .catch((error) => {
-//     console.error("Gagal memuat navbar:", error);
-//   });

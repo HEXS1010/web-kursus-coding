@@ -25,7 +25,7 @@ class Navbar extends HTMLElement {
               </ul>
             </li>
 
-            <li><a href="#">Ebook</a></li>
+            <li><a href="ebook.html">Ebook</a></li>
             <li><a href="#">Berlangganan</a></li>
             <li><a href="#">About</a></li>
           </ul>
