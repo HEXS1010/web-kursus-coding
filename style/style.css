@@ -19,7 +19,17 @@
   --font-code: "source-code-pro", monospace;
   --font-des: "inter", sans-serif;
   --font-nunito: "Nunito Sans", sans-serif;
+
+  /* Warna dasar */
+  --abu-abu-muda: #e5e5e5;
+  --abu-abu: #858585;
+  --abu-abu-gelap: #333333;
+
+  /* Warna ungu */
+  --ungu-search: #5b21b6;
+  --ungu-search-hover: #4c1d95;
 }
+
 
 
 /* @font-face dipusatkan di font.css */
