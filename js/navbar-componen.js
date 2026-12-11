@@ -1,5 +1,7 @@
-  <header>
-  <nav class="navbar">
+class MyNavbar extends HTMLElement {
+  connectedCallback() {
+    this.innerHTML = `
+      <nav class="navbar">
         <img src="../img/logo.png" alt="gambar logo" />
         <div class="nav-menu" id="navMenu">
           <ul class="nav-menu-list">
@@ -42,4 +44,8 @@
           <span></span>
         </button>
       </nav>
-    </header>
+    `;
+  }
+}
+
+customElements.define("navbar-com", MyNavbar);
