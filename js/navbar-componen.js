@@ -10,7 +10,7 @@ class Navbar extends HTMLElement {
         <div class="nav-menu" id="navMenu">
           <ul class="nav-menu-list">
             <li>
-              <a href="#">Beranda <i></i></a>
+              <a href="index.html">Beranda <i></i></a>
             </li>
 
             <li class="dropdown">
