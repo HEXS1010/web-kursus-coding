@@ -99,9 +99,9 @@ document.addEventListener("keydown", (e) => {
   const gl = canvas.getContext("webgl");
   if (!gl) return;
 
-  const KEKUATAN = 0.25;
+  const KEKUATAN = 1.6;
   const KECEPATAN = 6.0;
-  const WARNA = ["#4c1d95", "#6d28d9", "#5b21b6"];
+  const WARNA = ["#4c0dac", "#6d28d9", "#550ec8"];
 
   const vertex = `
     attribute vec2 p;
@@ -205,3 +205,4 @@ document.addEventListener("keydown", (e) => {
     requestAnimationFrame(putar);
   }
 })();
+
