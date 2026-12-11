@@ -1,0 +1,571 @@
+@import url(font.css);
+
+:root {
+  /* warna */
+  --hijau: aquamarine;
+  /* --ungu: #6D28D9; */
+  --ungu: #5b21b6;
+  --ungu-950: #3f0566;
+  --ungu-gelap: #2e1065;
+  --warna-line: #5a5a5a76;
+  --pink: #fd44b0;
+  --ungu2: #6061b6;
+  --biru: #82ffd2;
+  /* --bg-full: rgb(20, 20, 20); */
+  --bg-full: #0d0222;
+  --hitam: black;
+  --putih: white;
+
+  /* font */
+  --font-code: "source-code-pro", monospace;
+  --font-des: "Inter", sans-serif;
+  --font-nunito: "Nunito Sans", sans-serif;
+
+  /* Warna dasar */
+  --abu-abu-muda: #e5e5e5;
+  --abu-abu: #858585;
+  --abu-abu-gelap: #333333;
+
+  /* Warna ungu */
+  --ungu-search: #5b21b6;
+  --ungu-search-hover: #4c1d95;
+}
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-full);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style-type: none;
+}
+
+.full-line {
+  position: relative;
+}
+
+.full-line::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100vw;
+  height: 2px;
+  background-color: var(--warna-line);
+}
+
+
+main {
+  isolation: isolate;
+  overflow-x: clip;
+}
+
+.ebook-main-container {
+  width: 100%;
+  max-width: 1500px;
+  min-height: 100vh;
+  margin-inline: auto;
+  color: var(--putih);
+  border-left: 1px solid var(--warna-line);
+  border-right: 1px solid var(--warna-line);
+  border-radius: 8px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: center;
+}
+
+.ebook-main-container::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  height: 1px;
+  background-color: var(--warna-line);
+  transform: translateX(-50%);
+}
+
+.ebook-hero-section{
+  width: 100%;
+  min-height: 350px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+
+}
+
+/* background glow (lebih lebar & lebih banyak dari hero index) */
+.hero-glow {
+  position: absolute;
+  top: -80px;
+  left: 50%;
+  width: 150vw;
+  height: 1100px;
+  transform: translateX(-50%);
+  z-index: -1;
+  pointer-events: none;
+
+  /* lapisan wash ungu paling dasar */
+  background: radial-gradient(
+    ellipse 60% 45% at 50% 22%,
+    rgba(91, 33, 182, 0.28),
+    transparent 70%
+  );
+}
+
+.hero-glow canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-glow::before,
+.hero-glow::after {
+  content: "";
+  position: absolute;
+  inset: -30% -12%;
+  filter: blur(60px);
+  will-change: transform;
+}
+
+.hero-glow::before {
+  background:
+    radial-gradient(
+      ellipse 24% 8% at 5% 42%,
+      rgba(109, 40, 217, 0.32),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 28% 10% at 20% 30%,
+      rgba(139, 92, 246, 0.26),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 32% 11% at 38% 52%,
+      rgba(124, 58, 237, 0.3),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 26% 9% at 55% 28%,
+      rgba(168, 85, 247, 0.28),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 34% 12% at 72% 48%,
+      rgba(124, 58, 237, 0.3),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 24% 8% at 90% 34%,
+      rgba(180, 130, 255, 0.24),
+      transparent 100%
+    );
+  animation: aurora-1 16s ease-in-out infinite alternate;
+}
+
+.hero-glow::after {
+  background:
+    radial-gradient(
+      ellipse 26% 7% at 12% 66%,
+      rgba(167, 139, 250, 0.2),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 32% 9% at 30% 78%,
+      rgba(109, 40, 217, 0.26),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 28% 8% at 50% 60%,
+      rgba(139, 92, 246, 0.22),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 34% 10% at 68% 80%,
+      rgba(124, 58, 237, 0.26),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 22% 7% at 86% 62%,
+      rgba(168, 85, 247, 0.2),
+      transparent 100%
+    );
+  animation: aurora-2 22s ease-in-out infinite alternate;
+}
+
+@keyframes aurora-1 {
+  0% {
+    transform: translate(-8%, -3%) rotate(-10deg) scale(1);
+  }
+  50% {
+    transform: translate(4%, 5%) rotate(-3deg) scale(1.18);
+  }
+  100% {
+    transform: translate(10%, -2%) rotate(6deg) scale(0.96);
+  }
+}
+
+@keyframes aurora-2 {
+  0% {
+    transform: translate(9%, 4%) rotate(9deg) scale(1.12);
+  }
+  50% {
+    transform: translate(-4%, -5%) rotate(2deg) scale(0.9);
+  }
+  100% {
+    transform: translate(-11%, 3%) rotate(-9deg) scale(1.14);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-glow::before,
+  .hero-glow::after {
+    animation: none;
+  }
+}
+
+.ebook-hero-section h1 {
+  font-family: var(--font-nunito);
+  font-weight: 600;
+  font-size: clamp(2rem, 5vw, 55px);
+  margin-bottom: 12px;
+  color: var(--putih);
+  line-height: 1.15;
+  max-width: 1000px;
+  margin-top: 90px;
+}
+
+.ebook-des-hero  {
+  font-family: var(--font-code);
+  font-weight: 300;
+  font-size: 16px;
+  max-width: 900px;
+  color: var(--putih);
+  width: 100%;
+  text-align: center;
+  margin-bottom: 140px;
+}
+.dot-left {
+  position: absolute;
+  left: -5px;
+  bottom: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--putih);
+  z-index: 2;
+}
+
+.dot-right {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--putih);
+  z-index: 2;
+}
+
+.ebook-catalog {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 30px;
+  padding: 40px;
+  align-items: start;
+}
+
+/* Filter */
+.ebook-filter {
+  border: 1px solid var(--warna-line);
+  border-radius: 8px;
+  min-height: 500px;
+}
+
+/* Content */
+.ebook-content {
+  min-width: 0;
+}
+
+/* Search */
+.ebook-search {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 72px;
+  padding: 8px 15px 8px 28px;
+  background-color: var(--putih);
+  border: 1px solid var(--putih);
+  border-radius: 22px;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.ebook-search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--abu-abu-gelap);
+  font-size: 18px;
+  font-family: inherit;
+}
+
+.ebook-search input::placeholder {
+  color: var(--abu-abu);
+}
+
+/* Search Button */
+.search-button {
+  width: 76px;
+  height: 46px;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: none;
+  border-radius: 15px;
+  background-color: var(--ungu);
+  color: var(--putih);
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.search-button:hover {
+  background-color: var(--ungu-search-hover);
+}
+
+/* Course */
+.ebook-kursus-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* Card ala SantriKoding: cover portrait + judul tengah + info bawah */
+.ebook-kursus-card {
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 16px;
+  background: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 0.06),
+    rgb(255 255 255 / 0.02)
+  );
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+  overflow: hidden;
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.ebook-kursus-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4; /* cover buku, lebih panjang ke bawah */
+  object-fit: cover;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 12px;
+  transition: transform 0.5s ease;
+}
+
+.ebook-kursus-card h3 {
+  margin-top: 14px;
+  padding: 0 4px;
+  min-height: 2.5rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-family: var(--font-nunito);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--putih);
+}
+
+.ebook-kursus-card p {
+  margin-top: 14px;
+  padding: 14px 4px 6px;
+  border-top: 1px solid rgb(255 255 255 / 0.12);
+  font-family: var(--font-code);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  text-align: center;
+  color: rgb(255 255 255 / 0.65);
+}
+
+/* hover: card sedikit terangkat + gambar zoom */
+.ebook-kursus-card:hover {
+  transform: translateY(-4px) scale(1.02);
+  border-color: rgb(168 85 247 / 0.6);
+  box-shadow: 0 16px 32px rgb(0 0 0 / 0.45);
+}
+
+.ebook-kursus-card:hover img {
+  transform: scale(1.03);
+}
+
+/* ebook filter start */
+
+/* Kotak Filter */
+.ebook-filter {
+  width: 100%;
+  min-height: 400px;
+  padding: 25px;
+
+  background-color: rgba(91, 33, 182, 0.2);
+
+  border: 1px solid var(--warna-line);
+  border-radius: 15px;
+  overflow: visible;
+}
+
+.ebook-filter h2 {
+  color: var(--putih);
+  margin-bottom: 15px;
+}
+
+/* Kelompok Filter */
+.filter-group {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Setiap pilihan */
+.filter-item {
+  border-bottom: 1px solid var(--abu-abu-muda);
+  padding: 12px 0;
+}
+
+/* Tombol Dropdown */
+.filter-toggle {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 5px 0;
+
+  background: transparent;
+  border: none;
+
+  color: var(--putih);
+  font-size: 16px;
+  font-family: inherit;
+  text-align: left;
+
+  cursor: pointer;
+}
+
+/* Ikon panah */
+.filter-toggle::after {
+  content: "+";
+  font-size: 20px;
+  margin-top: 0;
+  transition: transform 0.3s ease, margin-top 0.3s ease;
+}
+
+/* Panah ketika dropdown terbuka */
+.filter-item.active .filter-toggle::after {
+  transform: rotate(180deg);
+  margin-top: 3px;
+  content: "-";
+}
+
+/* Isi Dropdown */
+.filter-dropdown {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+
+  padding: 0 5px;
+
+  transition:
+    max-height 0.4s ease,
+    opacity 0.4s ease,
+    padding 0.4s ease;
+}
+
+/* Dropdown Aktif */
+.filter-item.active .filter-dropdown {
+  max-height: 200px;
+  opacity: 1;
+  pointer-events: auto;
+
+  padding: 15px 5px 5px;
+}
+
+/* Label dan Checkbox */
+.filter-dropdown label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  color: var(--putih);
+  font-size: 14px;
+
+  cursor: pointer;
+}
+
+.filter-dropdown input {
+  cursor: pointer;
+}
+
+/* dropdown filter end */
+
+/* Responsif katalog */
+@media (max-width: 1023px) {
+  .ebook-catalog {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 30px 24px;
+  }
+
+  .ebook-filter {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .ebook-kursus-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .ebook-kursus-list {
+    grid-template-columns: 1fr;
+  }
+}
+
