@@ -41,3 +41,49 @@ a {
 ul {
   list-style-type: none;
 }
+
+
+/* line bottom start */
+.full-line {
+  position: relative;
+}
+
+.full-line::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100vw;
+  height: 2px;
+  background-color: var(--warna-line);
+}
+/* line bottom end */
+
+
+/* main */
+.main {
+  isolation: isolate;
+  overflow-x: clip;
+}
+
+.main-container {
+  width: 100%;
+  max-width: 1500px;
+  min-height: 100vh;
+  margin-inline: auto;
+  border-left: 1px solid var(--warna-line);
+  border-right: 1px solid var(--warna-line);
+  position: relative;
+}
+
+.main-container::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  height: 1px;
+  background-color: var(--warna-line);
+  transform: translateX(-50%);
+}

@@ -31,20 +31,7 @@
   --ungu-search-hover: #4c1d95;
 }
 
-.full-line {
-  position: relative;
-}
 
-.full-line::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100vw;
-  height: 2px;
-  background-color: var(--warna-line);
-}
 
 
 main {
