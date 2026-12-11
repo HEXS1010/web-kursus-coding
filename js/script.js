@@ -99,7 +99,7 @@ document.addEventListener("keydown", (e) => {
   const gl = canvas.getContext("webgl");
   if (!gl) return;
 
-  const KEKUATAN = 0.2;
+  const KEKUATAN = 0.25;
   const KECEPATAN = 6.0;
   const WARNA = ["#4c1d95", "#6d28d9", "#5b21b6"];
 
