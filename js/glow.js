@@ -1,5 +1,3 @@
-// Gumpalan cahaya memanjang (elips vertikal) yang naik dari bawah,
-// mengambang pelan lalu memudar di atas (loop).
 (() => {
   const wadah = document.querySelector(".hero-glow");
   if (!wadah) return;
@@ -13,7 +11,7 @@
   ).matches;
   const layarKecil = window.matchMedia("(max-width: 768px)").matches;
 
-  // ====== PENGATURAN ======
+  // ngatur glow start
   const JUMLAH_BLOB = layarKecil ? 6 : 8;
   const LEBAR = layarKecil ? [90, 170] : [120, 250]; // lebar gumpalan (px)
   const TINGGI = layarKecil ? [240, 460] : [320, 660]; // tinggi (px) -> lonjong
@@ -33,11 +31,10 @@
   ];
   const BIRU = "#22d3ee";
   const HIJAU = "#34d399";
-  // =========================
+  // ngatur glow end
 
   const acak = gsap.utils.random;
 
-  // Warna: ungu/pink diacak, lalu pastikan ada biru & hijau
   const warnaList = [];
   const dasar = gsap.utils.shuffle(WARNA_DASAR.slice());
   for (let i = 0; i < JUMLAH_BLOB; i++) {
