@@ -282,6 +282,7 @@ header {
 }
 
 .judul-hero {
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   text-align: center;
@@ -532,87 +533,42 @@ header {
   );
 } */
 
-/* glow */
-/* glow aurora */
-.hero-section {
-  position: relative;
-  padding: 60px 30px;
-}
-
+/* glow — gumpalan memanjang yang naik dari bawah lalu memudar */
 .hero-glow {
   position: absolute;
   top: 0;
+  bottom: 0;
   left: 50%;
   width: 100vw;
-  height: 820px;
   transform: translateX(-50%);
   z-index: -1;
   pointer-events: none;
   overflow: hidden;
-  /* memudar halus ke bawah */
-  -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
-  mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+  background: radial-gradient(
+    ellipse 65% 55% at 50% 55%,
+    rgb(139 92 246 / 0.14),
+    transparent 72%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 84% 84% at 50% 50%,
+    black 38%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 84% 84% at 50% 50%,
+    black 38%,
+    transparent 100%
+  );
 }
 
-.aurora {
+/* gumpalan cahaya memanjang (dibuat oleh js/glow.js) */
+.hero-glow .glow-blob {
   position: absolute;
+  top: 0;
   border-radius: 50%;
-  filter: blur(80px);
   mix-blend-mode: screen;
-  opacity: 0.6;
+  pointer-events: none;
   will-change: transform, opacity;
-}
-
-/* disebar dari kiri sampai kanan layar */
-.a1 {
-  width: 50vw;
-  height: 45%;
-  top: 0%;
-  left: -10%;
-  background: #7c3aed;
-}
-.a2 {
-  width: 45vw;
-  height: 40%;
-  top: 10%;
-  left: 20%;
-  background: #6d28d9;
-}
-.a3 {
-  width: 50vw;
-  height: 45%;
-  top: 0%;
-  left: 55%;
-  background: #8b5cf6;
-}
-.a4 {
-  width: 40vw;
-  height: 35%;
-  top: 30%;
-  left: 0%;
-  background: #a855f7;
-}
-.a5 {
-  width: 40vw;
-  height: 35%;
-  top: 30%;
-  left: 65%;
-  background: #9333ea;
-}
-.a6 {
-  width: 35vw;
-  height: 30%;
-  top: 20%;
-  left: 35%;
-  background: #22d3ee;
-  opacity: 0.3;
-}
-.a7 {
-  width: 30vw;
-  height: 30%;
-  top: 5%;
-  left: 80%;
-  background: #c084fc;
 }
 
 /* statistik  */

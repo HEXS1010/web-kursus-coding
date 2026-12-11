@@ -28,9 +28,12 @@
   box-sizing: border-box;
 }
 
+html {
+  overflow-x: hidden;
+}
+
 body {
   background-color: var(--bg-full);
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
 
 a {
@@ -41,7 +44,6 @@ a {
 ul {
   list-style-type: none;
 }
-
 
 /* line bottom start */
 .full-line {
@@ -59,7 +61,6 @@ ul {
   background-color: var(--warna-line);
 }
 /* line bottom end */
-
 
 /* main */
 .main {

@@ -134,10 +134,38 @@
   .button-right {
     font-size: 12px;
   }
+
+  /* glow: tepi fade sedikit lebih longgar */
+  .hero-glow {
+    -webkit-mask-image: radial-gradient(
+      ellipse 90% 84% at 50% 50%,
+      black 34%,
+      transparent 100%
+    );
+    mask-image: radial-gradient(
+      ellipse 90% 84% at 50% 50%,
+      black 34%,
+      transparent 100%
+    );
+  }
+
 }
 
 /* Mobile */
 @media (max-width: 480px) {
+  .hero-glow {
+    -webkit-mask-image: radial-gradient(
+      ellipse 96% 88% at 50% 50%,
+      black 32%,
+      transparent 100%
+    );
+    mask-image: radial-gradient(
+      ellipse 96% 88% at 50% 50%,
+      black 32%,
+      transparent 100%
+    );
+  }
+
 }
 
 
