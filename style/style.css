@@ -113,7 +113,6 @@ header {
   left: 0;
   width: 100%;
   height: 10px;
-  
 }
 
 .dropdown.active .dropdown-menu {
@@ -121,7 +120,7 @@ header {
   opacity: 1;
   pointer-events: auto;
   padding: 8px;
-  }
+}
 
 .dropdown-menu li a {
   display: block;
@@ -274,8 +273,6 @@ header {
 /* navbar end */
 /* header end */
 
-
-
 /* #e5e7eb */
 
 /* Hero Section */
@@ -363,7 +360,10 @@ header {
   font-weight: 600;
   font-size: 17px;
   cursor: pointer;
-  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    background-color 0.3s ease;
 }
 
 .button-left:hover {
@@ -387,7 +387,11 @@ header {
   font-weight: 500;
   font-size: 17px;
   cursor: pointer;
-  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
 
 .button-right:hover {
@@ -529,6 +533,12 @@ header {
 } */
 
 /* glow */
+/* glow aurora */
+.hero-section {
+  position: relative;
+  padding: 60px 30px;
+}
+
 .hero-glow {
   position: absolute;
   top: 0;
@@ -538,82 +548,71 @@ header {
   transform: translateX(-50%);
   z-index: -1;
   pointer-events: none;
+  overflow: hidden;
+  /* memudar halus ke bawah */
+  -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
 }
 
-.hero-glow canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.hero-glow::before,
-.hero-glow::after {
-  content: "";
+.aurora {
   position: absolute;
-  inset: -25%;
-  filter: blur(50px);
-  will-change: transform;
+  border-radius: 50%;
+  filter: blur(80px);
+  mix-blend-mode: screen;
+  opacity: 0.6;
+  will-change: transform, opacity;
 }
 
-.hero-glow::before {
-  background:
-    radial-gradient(
-      ellipse 28% 9% at 28% 48%,
-      rgba(180, 130, 255, 0.22),
-      transparent 100%
-    ),
-    radial-gradient(
-      ellipse 24% 16% at 70% 38%,
-      rgb(124 58 237 / 0.36),
-      transparent 100%
-    );
-  animation: aurora-1 14s ease-in-out infinite alternate;
+/* disebar dari kiri sampai kanan layar */
+.a1 {
+  width: 50vw;
+  height: 45%;
+  top: 0%;
+  left: -10%;
+  background: #7c3aed;
 }
-
-.hero-glow::after {
-  background:
-    radial-gradient(
-      ellipse 26% 8% at 68% 58%,
-      rgba(117, 68, 253, 0.17),
-      transparent 100%
-    ),
-    radial-gradient(
-      ellipse 30% 10% at 38% 62%,
-      rgba(136, 96, 182, 0.32),
-      transparent 100%
-    );
-  animation: aurora-2 19s ease-in-out infinite alternate;
+.a2 {
+  width: 45vw;
+  height: 40%;
+  top: 10%;
+  left: 20%;
+  background: #6d28d9;
 }
-
-@keyframes aurora-1 {
-  0% {
-    transform: translate(-7%, -2%) rotate(-12deg) scale(1);
-  }
-  50% {
-    transform: translate(3%, 4%) rotate(-5deg) scale(1.15);
-  }
-  100% {
-    transform: translate(9%, -1%) rotate(4deg) scale(0.95);
-  }
+.a3 {
+  width: 50vw;
+  height: 45%;
+  top: 0%;
+  left: 55%;
+  background: #8b5cf6;
 }
-
-@keyframes aurora-2 {
-  0% {
-    transform: translate(8%, 3%) rotate(10deg) scale(1.1);
-  }
-  50% {
-    transform: translate(-3%, -4%) rotate(2deg) scale(0.9);
-  }
-  100% {
-    transform: translate(-9%, 2%) rotate(-8deg) scale(1.1);
-  }
+.a4 {
+  width: 40vw;
+  height: 35%;
+  top: 30%;
+  left: 0%;
+  background: #a855f7;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-glow::before,
-  .hero-glow::after {
-    animation: none;
-  }
+.a5 {
+  width: 40vw;
+  height: 35%;
+  top: 30%;
+  left: 65%;
+  background: #9333ea;
+}
+.a6 {
+  width: 35vw;
+  height: 30%;
+  top: 20%;
+  left: 35%;
+  background: #22d3ee;
+  opacity: 0.3;
+}
+.a7 {
+  width: 30vw;
+  height: 30%;
+  top: 5%;
+  left: 80%;
+  background: #c084fc;
 }
 
 /* statistik  */
@@ -875,16 +874,15 @@ header {
 
 /*tablet landsvcape*/
 @media (max-width: 1023px) {
-
   .navbar {
     padding-inline: 1.5rem;
   }
 
   .hamburger {
     display: flex;
-    }
-  
-  .nav-menu{
+  }
+
+  .nav-menu {
     display: flex;
     visibility: hidden;
     pointer-events: none;
@@ -904,12 +902,12 @@ header {
     transform: translateY(-10px);
 
     transition:
-    opacity 0.7s ease,
-    transform 0.7s ease,
-    visibility 0.7s ease;
+      opacity 0.7s ease,
+      transform 0.7s ease,
+      visibility 0.7s ease;
   }
 
-  .nav-menu.active{
+  .nav-menu.active {
     visibility: visible;
     opacity: 1;
     pointer-events: auto;
@@ -936,7 +934,6 @@ header {
     transition: background-color 0.3s ease;
   }
 
-
   .dropdown-menu {
     position: static;
     width: 100%;
@@ -950,7 +947,7 @@ header {
     display: block;
     padding: 12px 15px;
     width: 100%;
-}
+  }
   .nav-button {
     display: flex;
     flex-direction: column;
@@ -961,7 +958,6 @@ header {
   .nav-button > button {
     width: 100%;
   }
-    
 }
 
 @media (min-width: 1024px) {
@@ -975,14 +971,10 @@ header {
 
 /* Tablet portrait */
 @media (max-width: 768px) {
-
-
 }
 
 /* Mobile */
 @media (max-width: 480px) {
-
-
 }
 /* Responsif End*/
 
