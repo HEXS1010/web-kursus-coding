@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Book | Nexcode</title>
+
+<!-- css -->
+    <link rel="stylesheet" href="../style/base.css">
+    <link rel="stylesheet" href="../style/font.css">
+    <link rel="stylesheet" href="../style/navbar.css">
+    <link rel="stylesheet" href="../style/ebook.css">
+    <link rel="stylesheet" href="../style/responsif.css">
+
+    <link
+      rel="stylesheet"
+      href="../node_modules/@fortawesome/fontawesome-free/css/all.min.css"
+    />
+</head>
+
+<body>
+  <!-- <div id="navbar-container"></div> -->
+   <header>
+    <navbar-com></navbar-com>
+   </header>
+  
+<main>
+  <div class="ebook-main-container">
+
+    <!-- Hero Start -->
+    <section class="ebook-hero-section full-line">
+
+      <div class="hero-glow" aria-hidden="true"></div>
+
+      <h1>E-Book</h1>
+
+      <div class="ebook-des-hero">
+        <p>
+          Pelajari keterampilan web development dan software engineering
+          yang paling dicari industri saat ini.
+        </p>
+      </div>
+
+      <span class="dot-left"></span>
+      <span class="dot-right"></span>
+
+    </section>
+    <!-- Hero End -->
+
+
+    <!-- Catalog Start -->
+    <div class="catalog">
+
+      <section class="ebook-catalog">
+
+        <!-- Filter -->
+        <aside class="ebook-filter">
+          <h2>Filter</h2>
+
+          <div class="filter-group">
+
+            <!-- Tipe -->
+            <div class="filter-item">
+              <button type="button" class="filter-toggle">
+                Tipe
+              </button>
+
+              <div class="filter-dropdown">
+                <label>
+                  <input type="checkbox" value="gratis">
+                  Gratis
+                </label>
+
+                <label>
+                  <input type="checkbox" value="berbayar">
+                  Berbayar
+                </label>
+              </div>
+            </div>
+
+            <!-- Urutkan -->
+            <div class="filter-item">
+              <button type="button" class="filter-toggle">
+                Urutkan
+              </button>
+
+              <div class="filter-dropdown">
+                <label>
+                  <input type="checkbox" value="populer">
+                  Populer
+                </label>
+
+                <label>
+                  <input type="checkbox" value="terbaru">
+                  Terbaru
+                </label>
+              </div>
+            </div>
+
+            <!-- Kategori -->
+            <div class="filter-item">
+              <button type="button" class="filter-toggle">
+                Kategori
+              </button>
+
+              <div class="filter-dropdown">
+                <label>
+                  <input type="checkbox" value="html">
+                  HTML & CSS
+                </label>
+
+                <label>
+                  <input type="checkbox" value="javascript">
+                  JavaScript
+                </label>
+
+                <label>
+                  <input type="checkbox" value="python">
+                  Python
+                </label>
+
+                <label>
+                  <input type="checkbox" value="cpp">
+                  C++
+                </label>
+              </div>
+            </div>
+
+          </div>
+        </aside>
+
+        <!-- Course Content -->
+       <div class="ebook-content">
+        <div class="ebook-search">
+            <input
+              type="text"
+              placeholder="Apa yang ingin Anda pelajari?"
+            />
+            <button type="button" class="search-button">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+              </svg>
+            </button>
+
+        </div>
+
+          <!-- Kursus -->
+          <div class="ebook-kursus-list">
+
+            <div class="ebook-kursus-card">
+              <img src="../img/html_css.jpeg" alt="Course">
+              <h3>HTML & CSS</h3>
+              <p>Belajar dasar web development.</p>
+            </div>
+
+            <div class="ebook-kursus-card">
+              <img src="../img/js.jpeg" alt="Course">
+              <h3>JavaScript</h3>
+              <p>Belajar pemrograman JavaScript.</p>
+            </div>
+
+            <div class="ebook-kursus-card">
+              <img src="../img/python.jpeg" alt="Course">
+              <h3>Python</h3>
+              <p>Belajar dasar pemrograman Python.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <!-- Catalog End -->
+  </div>
+</main>
+
+
+<script src="../js/ebook.js"></script>
+<script src="../js/navbar-componen.js"></script>
+</body>
+</html>
