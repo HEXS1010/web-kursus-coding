@@ -643,7 +643,6 @@ header {
   /* grid-template-rows: 300px; */
   /* grid-auto-rows: minmax(200px, calc((50vh - 1rem) / 2)); */
   grid-template-rows: repeat(2, minmax(250px, auto));
-  gap: 2px;
 }
 
 .kelebihan-content {
@@ -659,7 +658,6 @@ header {
     )
     rgb(255 255 255 / 0.02);
   transition: background-color 0.3s ease;
-  border: 1px solid rgb(255 255 255 / 0.14);
   backdrop-filter: blur(12px);
   gap: 1.4rem;
 }
@@ -718,20 +716,7 @@ header {
   max-width: 55ch;
 }
 
-@media (max-width: 768px) {
-  .kelebihan-grid {
-    grid-template-columns: 1fr;
-  }
 
-  .kelebihan-content {
-    padding: 2rem 1.5rem;
-    border-right: 0 !important;
-  }
-
-  .kelebihan-content:not(:last-child) {
-    border-bottom: 1px solid var(--warna-line);
-  }
-}
 
 /* Responsif Start*/
 

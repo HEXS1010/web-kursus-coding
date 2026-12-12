@@ -231,9 +231,8 @@
     font-size: 13px;
   }
 }
-/* responsif hero end */
 
-/* responsif img hero */
+/* img hero */
 @media (max-width: 480px) {
   .img-hero {
     grid-template-columns: 1fr;
@@ -247,14 +246,14 @@
   .img-hero-teks h2 {
     font-size: 1.2rem;
   }
-
+  
   .img-hero-teks p {
     font-size: 0.7rem;
   }
 }
+/* responsif hero end */
 
-/* responsif statistik */
-
+/* responsif statistik start */
 @media (max-width: 768px) {
   .sub-statistik {
     display: grid;
@@ -271,17 +270,18 @@
     align-items: center;
     gap: 4rem;
   }
-
+  
   .score {
     font-size: 1.6rem;
   }
-
+  
   .nama-score {
     font-size: 0.6rem;
   }
 }
+/* responsif statistik end */
 
-/* reponsif about */
+/* reponsif about start */
 @media (max-width: 768px) {
   .about-title h3 {
     font-size: 2.5rem;
@@ -299,7 +299,7 @@
   }
 
   .about-title h3 {
-    font-size: 1.7rem;
+    font-size: 1.9rem;
   }
 
   .about-title p {
@@ -308,3 +308,39 @@
     line-height: 1.3rem;
   }
 }
+/* reponsif about end */
+
+/* responsif kelebihan start */
+@media (max-width: 768px) {
+  .kelebihan-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .kelebihan-content {
+    padding: 2rem 1.5rem;
+    /* border-right: 0 !important; */
+  }
+
+  .kelebihan-content:not(:last-child) {
+    border-bottom: 1px solid var(--warna-line);
+  }
+}
+
+@media (max-width: 480px) {
+  .kelebihan-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .icon-header h4 {
+    font-size: 1.3rem;
+  }
+
+  .icon-header .icon-kelebihan {
+    font-size: 22px;
+  }
+
+  .kelebihan-des {
+    font-size: .9rem;
+  }
+}
+/* responsif kelebihan end */
