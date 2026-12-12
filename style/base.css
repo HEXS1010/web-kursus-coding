@@ -69,8 +69,7 @@ ul {
 }
 
 .main-container {
-  width: 100%;
-  max-width: 1500px;
+  width: min(100% - 3rem, 1500px); /* sisakan 1.25rem kiri & kanan */
   min-height: 100vh;
   margin-inline: auto;
   border-left: 1px solid var(--warna-line);
