@@ -1,7 +1,32 @@
+/* responsif announcement-bar */
+@media (max-width: 768px) {
+  .announcement-bar p {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .announcement-bar {
+    height: 10px;
+    padding-block: 15px;
+  }
+
+  .announcement-bar p {
+    font-size: 10px;
+  }
+}
+
+
 /* responsif navbar */
 @media (max-width: 1023px) {
   .navbar {
     padding-inline: 1.5rem;
+  }
+
+  /* logo */
+  .navbar img {
+    width: 3rem;
+    height: 3rem;
   }
 
   .hamburger {
