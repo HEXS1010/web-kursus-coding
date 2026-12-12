@@ -27,17 +27,6 @@
     margin-top: 0.5rem;
   }
 
-  .label {
-    padding: 6px 14px;
-    gap: 8px;
-    font-size: 11px;
-  }
-
-  .dot-label {
-    width: 5px;
-    height: 5px;
-  }
-
   .title-hero h1 {
     font-size: 1.8rem;
   }
@@ -89,17 +78,6 @@
       black 32%,
       transparent 100%
     );
-  }
-
-  .label {
-    padding: 6px 14px;
-    gap: 8px;
-    font-size: 10px;
-  }
-
-  .dot-label {
-    width: 5px;
-    height: 5px;
   }
 
   .title-hero h1 {

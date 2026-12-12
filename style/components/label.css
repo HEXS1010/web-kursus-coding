@@ -16,7 +16,7 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.12);
   font-family: var(--font-des);
   font-weight: 600;
-  font-size: .8rem;
+  font-size: 0.8rem;
   letter-spacing: 0.04em;
   color: var(--putih);
 }
@@ -47,5 +47,31 @@
 @media (prefers-reduced-motion: reduce) {
   .dot-label {
     animation: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .label {
+    padding: 6px 14px;
+    gap: 8px;
+    font-size: 11px;
+  }
+
+  .dot-label {
+    width: 5px;
+    height: 5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .label {
+    padding: 6px 14px;
+    gap: 8px;
+    font-size: 10px;
+  }
+
+  .dot-label {
+    width: 5px;
+    height: 5px;
   }
 }
