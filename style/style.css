@@ -281,7 +281,7 @@ header {
   padding: 60px 30px;
 }
 
-.judul-hero {
+.title-hero {
   isolation: isolate;
   display: flex;
   flex-direction: column;

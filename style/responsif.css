@@ -1,4 +1,4 @@
-/* responsif announcement-bar */
+/* responsif announcement-bar start */
 @media (max-width: 768px) {
   .announcement-bar p {
     font-size: 12px;
@@ -15,14 +15,14 @@
     font-size: 10px;
   }
 }
-
+/* responsif announcement-bar end */
 
 /* responsif navbar */
 @media (max-width: 1023px) {
   .navbar {
     padding-inline: 1.5rem;
   }
-
+  
   /* logo */
   .navbar img {
     width: 3rem;
@@ -120,18 +120,21 @@
   }
 }
 
-/* Responsif End*/
+/* Responsif navbar End*/
 
 .no-transition,
 .no-transition * {
   transition: none !important;
 }
 
-/* responsif hero section */
-/* Tablet portrait */
+/* responsif hero start */
 @media (max-width: 768px) {
   .main-container {
     max-width: 700px;
+  }
+
+  .title-hero {
+    margin-top: .5rem;
   }
 
   .hero-label {
@@ -143,7 +146,7 @@
     height: 5px;
   }
 
-  .judul-hero h1 {
+  .title-hero h1 {
     font-size: 2rem;
   }
 
@@ -159,7 +162,7 @@
   .button-right {
     font-size: 12px;
   }
-
+  
   /* glow: tepi fade sedikit lebih longgar */
   .hero-glow {
     -webkit-mask-image: radial-gradient(
@@ -178,6 +181,14 @@
 
 /* Mobile */
 @media (max-width: 480px) {
+  .hero-section {
+    padding-top: 1.5rem;
+  }
+
+  .title-hero {
+    margin-top: 0.5rem;
+  }
+
   .hero-glow {
     -webkit-mask-image: radial-gradient(
       ellipse 96% 88% at 50% 50%,
@@ -192,6 +203,7 @@
   }
 
 }
+/* responsif hero end */
 
 
 /* responsif img hero */
@@ -208,7 +220,7 @@
   .img-hero-teks h2 {
     font-size: 1.2rem;
   }
-
+  
   .img-hero-teks p {
     font-size: .7rem;
   }
