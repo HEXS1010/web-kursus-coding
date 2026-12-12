@@ -470,7 +470,6 @@ header {
   /* background-color: #662fbfad; */
   margin-top: 4rem;
   background-color: rgb(255 255 255 / 0.06);
-  /* background-color: var(--hitam); */
   border: 1px solid rgb(255 255 255 / 0.14);
   backdrop-filter: blur(12px);
   border-radius: 15px;
