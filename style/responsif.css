@@ -137,7 +137,7 @@
     margin-top: 0.5rem;
   }
 
-  .hero-label {
+  .label {
     padding: 6px 14px;
     gap: 8px;
     font-size: 11px;
@@ -201,7 +201,7 @@
     );
   }
 
-  .hero-label {
+  .label {
     padding: 6px 14px;
     gap: 8px;
     font-size: 10px;
