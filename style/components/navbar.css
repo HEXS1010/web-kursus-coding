@@ -4,6 +4,7 @@
   width: 100%;
   height: 4rem;
   padding-inline: 5rem;
+  font-family: var(--font-des);
   /* background-color: var(--hitam); */
   background-color: rgba(13, 2, 34, 0.14);
   backdrop-filter: blur(12px);
@@ -20,7 +21,6 @@
 }
 
 .nav-menu {
-  /* flex: 1 = ambil sisa ruang: menu rapat ke logo, tombol tetap di kanan */
   flex: 1;
   display: flex;
   justify-content: space-between;
@@ -40,15 +40,12 @@
 .dropdown-menu {
   list-style: none;
 }
+
 /*kalo mau atur atur jarak nav sama dropdown*/
 .nav-menu-list > li.dropdown {
   position: relative;
   padding-bottom: 10px;
   margin-bottom: -10px;
-}
-
-.nav-menu-list a {
-  text-decoration: none;
 }
 
 .dropdown {
@@ -66,10 +63,8 @@
   border-radius: 12px;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
   z-index: 100;
-
   margin-top: 10px;
   padding: 0 8px;
-
   max-height: 0;
   opacity: 0;
   overflow: hidden;
@@ -99,6 +94,7 @@
 
 .dropdown-menu li a {
   display: block;
+  font-family: var(--font-nunito);
   font-size: 0.95rem;
   color: var(--putih);
   font-weight: 300;
@@ -184,6 +180,7 @@
 .nav-button > button {
   padding-inline: 40px;
   padding-block: 8px;
+  font-family: inherit;
   font-size: 14px;
   border-radius: 10px;
 }

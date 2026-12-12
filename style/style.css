@@ -48,7 +48,15 @@ header {
   margin-top: 3rem;
 }
 
-
+.hero-section h1 {
+  font-family: var(--font-nunito);
+  font-weight: 800;
+  font-size: clamp(2rem, 5vw, 55px);
+  margin-bottom: 15px;
+  color: var(--putih);
+  line-height: 1.15;
+  max-width: 1000px;
+}
 
 .des-hero {
   display: flex;
@@ -58,11 +66,13 @@ header {
   width: 100%;
 }
 
-.des-hero p {
+.des-hero > p {
   font-family: var(--font-code);
-  font-weight: 300;
-  font-size: 1rem;
-  max-width: 75%;
+  font-weight: 400;
+  font-size: 1.1rem;
+  max-width: 70%;
+  line-height: 1.6;
+  color: var(--putih);
   text-align: center;
 }
 
@@ -84,8 +94,8 @@ header {
   gap: 8px;
   padding: 12px 26px;
   border-radius: 12px;
-  font-family: var(--font-des);
-  font-weight: 600;
+  font-family: var(--font-nunito);
+  font-weight: 700;
   font-size: 15px;
   line-height: 1;
   cursor: pointer;
@@ -146,22 +156,6 @@ header {
   flex-wrap: wrap; 
   gap: 16px; 
   margin-top: 24px;
-}
-
-.hero-section h1 {
-  font-family: var(--font-nunito);
-  font-weight: 600;
-  font-size: clamp(2rem, 5vw, 55px);
-  margin-bottom: 15px;
-  color: var(--putih);
-  line-height: 1.15;
-  max-width: 1000px;
-}
-
-.hero-section p {
-  color: var(--putih);
-  line-height: 1.6;
-  font-size: 18px;
 }
 
 /* hero img */
@@ -292,13 +286,13 @@ header {
 .score {
   color: var(--putih);
   font-family: var(--font-nunito);
-  font-weight: 400;
+  font-weight: 600;
   font-size: 2.5rem;
 }
 
 .nama-score {
   font-family: var(--font-code);
-  font-weight: 400;
+  font-weight: 500;
   font-size: 0.9rem;
   /* color: rgb(203, 158, 238); */
   color: rgb(170, 238, 239);
@@ -319,7 +313,7 @@ header {
 
 .about-title h3 {
   font-family: var(--font-nunito);
-  font-weight: 600;
+  font-weight: 800;
   color: var(--putih);
   font-size: 3rem;
 }
@@ -333,8 +327,9 @@ header {
 
 .about-title p {
   font-family: var(--font-code);
-  font-weight: 300;
-  color: rgb(226, 226, 226);
+  font-weight: 400;
+  /* color: rgb(226, 226, 226); */
+  color: var(--abu-p);
   font-size: 1.1rem;
   max-width: 50%;
   line-height: 2rem;
@@ -390,8 +385,8 @@ header {
 
 .icon-header h4 {
   font-family: var(--font-nunito);
-  font-weight: 600;
-  font-size: 1.4rem;
+  font-weight: 800;
+  font-size: 1.8rem;
   color: var(--putih);
 }
 
@@ -418,9 +413,10 @@ header {
 
 .kelebihan-des {
   font-family: var(--font-nunito);
-  font-size: 1rem;
+  font-size: 1.1rem;
   line-height: 1.8;
-  color: rgb(255 255 255 / 0.7);
+  /* color: rgb(255 255 255 / 0.7); */
+  color: var(--abu-p);
   max-width: 55ch;
 }
 /* kelebihan end */
