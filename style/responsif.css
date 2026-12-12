@@ -138,7 +138,9 @@
   }
 
   .hero-label {
-    font-size: 12px;
+    padding: 6px 14px;
+    gap: 8px;
+    font-size: 11px;
   }
 
   .dot-label {
@@ -155,12 +157,10 @@
     max-width: 80%; 
   }
 
-  .button-left {
-    font-size: 12px;
-  }
-
+  .button-left,
   .button-right {
-    font-size: 12px;
+    padding: 10px 20px;
+    font-size: 13px;
   }
   
   /* glow: tepi fade sedikit lebih longgar */

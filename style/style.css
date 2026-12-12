@@ -293,20 +293,24 @@ header {
 }
 
 .hero-label {
-  /* background-color: rgba(182, 182, 182, 0.314); */
   display: inline-flex;
   justify-content: center;
   align-items: center;
-  gap: 12px;
-  background-color: var(--biru);
-  padding-inline: 20px;
-  padding-block: 6px;
+  gap: 10px;
+  padding: 8px 18px;
+  background: rgba(130, 255, 210, 0.08);
+  /* border: 1px solid rgba(130, 255, 210, 0.35); */
+  border: 1px solid var(--ungu2);
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+  box-shadow:
+    0 0 24px rgba(130, 255, 210, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
   font-family: var(--font-des);
-  font-weight: 700;
-  font-size: 16px;
-  color: var(--hitam);
-  border: 2px solid rgb(32, 0, 30);
-  border-radius: 20px;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--putih);
   max-width: 100%;
   text-align: center;
 }
@@ -314,11 +318,30 @@ header {
 .dot-label {
   display: inline-block;
   flex: 0 0 auto;
-  background-color: var(--hitam);
-  border: 1px solid var(--putih);
-  width: 10px;
-  height: 10px;
-  border-radius: 100%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--biru);
+  box-shadow: 0 0 10px var(--biru);
+  animation: dotPulse 2s ease-in-out infinite;
+}
+
+@keyframes dotPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot-label {
+    animation: none;
+  }
 }
 
 .des-hero {
@@ -342,64 +365,74 @@ header {
   justify-content: center;
   align-items: center;
   flex-wrap: wrap;
-  color: var(--putih);
-  gap: 16px 30px;
+  gap: 12px 16px;
   margin-top: 30px;
 }
 
-.button-left {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background-color: var(--putih);
-  color: var(--hitam);
-  border: 2px solid black;
-  border-radius: 10px;
-  padding-block: 10px;
-  padding-inline: 30px;
-  font-family: var(--font-des);
-  font-weight: 600;
-  font-size: 17px;
-  cursor: pointer;
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease,
-    background-color 0.3s ease;
-}
-
-.button-left:hover {
-  background-color: var(--putih);
-  transform: translateY(-5px);
-  box-shadow: 0 6px 20px rgba(255, 255, 255, 0.35);
-  color: var(--hitam);
-  border-color: var(--putih);
-}
-
+/* dasar kedua tombol biar konsisten */
+.button-left,
 .button-right {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background-color: transparent;
-  border: 2px solid gold;
-  border-radius: 10px;
-  padding-block: 10px;
-  padding-inline: 30px;
-  font-family: var(--font-nunito);
-  font-weight: 500;
-  font-size: 17px;
+  gap: 8px;
+  padding: 12px 26px;
+  border-radius: 12px;
+  font-family: var(--font-des);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1;
   cursor: pointer;
   transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease,
-    background-color 0.3s ease,
-    color 0.3s ease;
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+/* primer: mint gradient */
+.button-left {
+  color: #06121a;
+  border: 1px solid transparent;
+  background: linear-gradient(135deg, #b9ffe9, var(--biru));
+  box-shadow:
+    0 8px 24px rgba(130, 255, 210, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.button-left:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 12px 30px rgba(130, 255, 210, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+/* sekunder: glass outline */
+.button-right {
+  color: var(--putih);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(8px);
 }
 
 .button-right:hover {
-  background-color: rgba(250, 204, 21, 0.35);
-  color: #facc15;
+  color: var(--biru);
+  border-color: rgba(130, 255, 210, 0.55);
+  background: rgba(130, 255, 210, 0.1);
   transform: translateY(-3px);
-  box-shadow: 0 6px 20px rgba(250, 204, 21, 0.25);
+  box-shadow: 0 8px 24px rgba(130, 255, 210, 0.12);
+}
+
+.button-left:active,
+.button-right:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.button-left:focus-visible,
+.button-right:focus-visible {
+  outline: 2px solid var(--biru);
+  outline-offset: 3px;
 }
 
 .img-hero-button {
