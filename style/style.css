@@ -420,3 +420,36 @@ header {
   max-width: 55ch;
 }
 /* kelebihan end */
+
+/* course start */
+.course-section {
+  padding: 2rem 2rem;
+}
+
+.course-title {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: left;
+  /* gap: 1rem; */
+}
+
+.course-title h5 {
+  font-family: var(--font-nunito);
+  font-weight: 800;
+  font-size: 3rem;
+  color: var(--putih);
+  /* text-align: center; */
+  margin-top: 1.3rem;
+}
+
+.course-title p {
+  font-family: var(--font-code);
+  font-weight: 400;
+  font-size: 1rem;
+  color: var(--abu-p);
+  margin-top: 1rem;
+  /* text-align: center; */
+  max-width: 60%;
+}
+/* course end */
