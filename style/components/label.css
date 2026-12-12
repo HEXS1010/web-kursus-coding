@@ -1,0 +1,51 @@
+.label {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  max-width: fit-content;
+  text-align: center;
+  gap: 12px;
+  padding: 10px 30px;
+  background: rgba(130, 255, 210, 0.08);
+  /* border: 1px solid rgba(130, 255, 210, 0.35); */
+  border: 1px solid var(--ungu2);
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+  box-shadow:
+    0 0 24px rgba(130, 255, 210, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  font-family: var(--font-des);
+  font-weight: 600;
+  font-size: .8rem;
+  letter-spacing: 0.04em;
+  color: var(--putih);
+}
+
+.dot-label {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--biru);
+  box-shadow: 0 0 10px var(--biru);
+  animation: dotPulse 2s ease-in-out infinite;
+}
+
+@keyframes dotPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot-label {
+    animation: none;
+  }
+}
