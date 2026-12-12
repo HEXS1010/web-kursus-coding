@@ -22,7 +22,7 @@
   .navbar {
     padding-inline: 1.5rem;
   }
-  
+
   /* logo */
   .navbar img {
     width: 3rem;
@@ -134,7 +134,7 @@
   }
 
   .title-hero {
-    margin-top: .5rem;
+    margin-top: 0.5rem;
   }
 
   .hero-label {
@@ -149,12 +149,12 @@
   }
 
   .title-hero h1 {
-    font-size: 2rem;
+    font-size: 1.8rem;
   }
 
   .des-hero p {
     font-size: 12px;
-    max-width: 80%; 
+    max-width: 100%;
   }
 
   .button-left,
@@ -162,7 +162,7 @@
     padding: 10px 20px;
     font-size: 13px;
   }
-  
+
   /* glow: tepi fade sedikit lebih longgar */
   .hero-glow {
     -webkit-mask-image: radial-gradient(
@@ -176,7 +176,6 @@
       transparent 100%
     );
   }
-
 }
 
 /* Mobile */
@@ -202,9 +201,37 @@
     );
   }
 
+  .hero-label {
+    padding: 6px 14px;
+    gap: 8px;
+    font-size: 10px;
+  }
+
+  .dot-label {
+    width: 5px;
+    height: 5px;
+  }
+
+  .title-hero h1 {
+    font-size: 1.8rem;
+  }
+
+  .des-hero p {
+    font-size: 10px;
+    max-width: 100%;
+  }
+
+  .button-left {
+    padding: 10px 12px;
+    font-size: 10px;
+  }
+
+  .button-right {
+    padding: 10px 15px;
+    font-size: 13px;
+  }
 }
 /* responsif hero end */
-
 
 /* responsif img hero */
 @media (max-width: 480px) {
@@ -220,12 +247,11 @@
   .img-hero-teks h2 {
     font-size: 1.2rem;
   }
-  
+
   .img-hero-teks p {
-    font-size: .7rem;
+    font-size: 0.7rem;
   }
 }
-
 
 /* responsif statistik */
 
@@ -251,18 +277,18 @@
   }
 
   .nama-score {
-    font-size: .8rem;
+    font-size: 0.8rem;
   }
-} 
+}
 
 /* reponsif about */
 @media (max-width: 768px) {
   .about-title h3 {
-    font-size: 2.5rem; 
+    font-size: 2.5rem;
   }
 
   .about-title p {
-    font-size: .9rem; 
+    font-size: 0.9rem;
     max-width: 90%;
   }
 }
@@ -273,11 +299,11 @@
   }
 
   .about-title h3 {
-    font-size: 1.5rem; 
+    font-size: 1.5rem;
   }
-  
+
   .about-title p {
-    font-size: .7rem; 
+    font-size: 0.7rem;
     max-width: 85%;
     line-height: 1rem;
   }
