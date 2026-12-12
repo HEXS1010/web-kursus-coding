@@ -212,3 +212,55 @@
   }
 }
 /* responsif kelebihan end */
+
+/* responsif course start */
+@media (max-width: 768px) {
+  .course-title h5 {
+    font-size: 2.4rem;
+  }
+
+  .course-title p {
+    max-width: 85%;
+  }
+
+  .course-rail {
+    padding-inline: max(3.5rem, calc((100vw - 700px) / 2 + 2rem));
+    scroll-padding-inline: max(3.5rem, calc((100vw - 700px) / 2 + 2rem));
+  }
+
+  .course-card {
+    flex-basis: 74vw;
+  }
+
+  .rail-nav {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .course-section {
+    padding: 2rem 1rem;
+  }
+
+  .course-title h5 {
+    font-size: 1.9rem;
+  }
+
+  .course-title p {
+    max-width: 100%;
+  }
+
+  .course-rail {
+    padding-inline: 2.5rem;
+    scroll-padding-inline: 2.5rem;
+  }
+
+  .course-card {
+    flex-basis: 82vw;
+  }
+
+  .course-body p {
+    -webkit-line-clamp: 3;
+  }
+}
+/* responsif course end */

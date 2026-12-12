@@ -156,3 +156,119 @@ function initStatistik() {
 }
 
 initStatistik();
+
+// ===== Rail kursus: drag, wheel, dan tombol panah =====
+function initCourseRail() {
+  const rail = document.querySelector("#courseRail");
+  if (!rail) return;
+
+  const prev = document.querySelector("#railPrev");
+  const next = document.querySelector("#railNext");
+  const kartu = rail.querySelector(".course-card");
+
+  const lebarLangkah = () => {
+    if (!kartu) return Math.round(rail.clientWidth * 0.8);
+    const gaya = getComputedStyle(rail);
+    const gap = parseFloat(gaya.columnGap || gaya.gap) || 0;
+    return Math.round(kartu.getBoundingClientRect().width + gap);
+  };
+
+  const perbaruiTombol = () => {
+    if (!prev || !next) return;
+    const sisa = rail.scrollWidth - rail.clientWidth;
+
+    prev.disabled = rail.scrollLeft <= 1;
+    next.disabled = sisa <= 1 || rail.scrollLeft >= sisa - 1;
+  };
+
+  // tombol panah
+  prev?.addEventListener("click", () => {
+    rail.scrollBy({ left: -lebarLangkah(), behavior: "smooth" });
+  });
+
+  next?.addEventListener("click", () => {
+    rail.scrollBy({ left: lebarLangkah(), behavior: "smooth" });
+  });
+
+  rail.addEventListener("scroll", perbaruiTombol, { passive: true });
+  window.addEventListener("resize", perbaruiTombol);
+  perbaruiTombol();
+
+  // wheel vertikal di atas rail -> geser horizontal
+  rail.addEventListener(
+    "wheel",
+    (e) => {
+      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+
+      const sisa = rail.scrollWidth - rail.clientWidth;
+      if (sisa <= 0) return;
+
+      const diAwal = rail.scrollLeft <= 0 && e.deltaY < 0;
+      const diAkhir = rail.scrollLeft >= sisa - 1 && e.deltaY > 0;
+      if (diAwal || diAkhir) return; // biarkan halaman yang scroll
+
+      e.preventDefault();
+      rail.scrollLeft += e.deltaY;
+    },
+    { passive: false },
+  );
+
+  // drag dengan mouse
+  let pointerAktif = false;
+  let menyeret = false;
+  let mulaiX = 0;
+  let mulaiScroll = 0;
+  let sudahGeser = false;
+
+  rail.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "touch" || e.button !== 0) return;
+    pointerAktif = true;
+    menyeret = false;
+    sudahGeser = false;
+    mulaiX = e.clientX;
+    mulaiScroll = rail.scrollLeft;
+  });
+
+  window.addEventListener("pointermove", (e) => {
+    if (!pointerAktif) return;
+
+    const geser = e.clientX - mulaiX;
+
+    if (!menyeret) {
+      if (Math.abs(geser) < 5) return; // masih dianggap klik biasa
+      menyeret = true;
+      sudahGeser = true;
+      rail.classList.add("menyeret");
+    }
+
+    rail.scrollLeft = mulaiScroll - geser;
+  });
+
+  const akhiriDrag = () => {
+    if (!pointerAktif) return;
+    pointerAktif = false;
+
+    if (menyeret) {
+      menyeret = false;
+      // biarkan posisi ter-commit dulu, baru snap diaktifkan lagi
+      setTimeout(() => rail.classList.remove("menyeret"), 150);
+    }
+  };
+
+  window.addEventListener("pointerup", akhiriDrag);
+  window.addEventListener("pointercancel", akhiriDrag);
+
+  // cegah link terbuka kalau user baru selesai menyeret
+  rail.addEventListener(
+    "click",
+    (e) => {
+      if (!sudahGeser) return;
+      e.preventDefault();
+      e.stopPropagation();
+      sudahGeser = false;
+    },
+    true,
+  );
+}
+
+initCourseRail();

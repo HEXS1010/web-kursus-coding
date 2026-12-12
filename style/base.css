@@ -63,6 +63,38 @@ ul {
 }
 /* line bottom end */
 
+/* sub-line start */
+.sub-line {
+  position: relative;
+}
+
+.sub-line::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 1.5rem;
+  right: 1.5rem;
+  height: 2px;
+  background-color: var(--warna-line);
+}
+
+/* titik-titik kecil di atas garis */
+.sub-line::before {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 1.5rem;
+  right: 1.5rem;
+  height: 5px;
+  background:
+    linear-gradient(var(--abu-p), var(--abu-p)) 0% 50% / 5px 5px no-repeat,
+    linear-gradient(var(--abu-p), var(--abu-p)) 33.33% 50% / 5px 5px no-repeat,
+    linear-gradient(var(--abu-p), var(--abu-p)) 66.66% 50% / 5px 5px no-repeat,
+    linear-gradient(var(--abu-p), var(--abu-p)) 100% 50% / 5px 5px no-repeat;
+  z-index: 1;
+}
+/* sub-line end */
+
 /* main */
 .main {
   isolation: isolate;
@@ -70,7 +102,7 @@ ul {
 }
 
 .main-container {
-  width: min(100% - 3rem, 1500px); 
+  width: min(100% - 3rem, 1500px);
   min-height: 100vh;
   margin-inline: auto;
   border-left: 1px solid var(--warna-line);

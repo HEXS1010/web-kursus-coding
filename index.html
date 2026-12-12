@@ -189,10 +189,175 @@
         <section class="course-section full-line">
           <div class="course-title">
             <label-com>kursus</label-com>
-            <h5>Pilih kursus sesuai minat anda</h5>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Repudiandae similique eligendi quia neque corrupti debitis illo nesciunt voluptatum, quasi ullam.</p>
+            <div class="course-head">
+              <h5>Pilih kursus sesuai minat anda</h5>
+              <div class="rail-nav">
+                <button
+                  class="rail-btn rail-prev"
+                  id="railPrev"
+                  type="button"
+                  aria-label="Kursus sebelumnya"
+                >
+                  <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button
+                  class="rail-btn rail-next"
+                  id="railNext"
+                  type="button"
+                  aria-label="Kursus berikutnya"
+                >
+                  <i class="fa-solid fa-chevron-right"></i>
+                </button>
+              </div>
+            </div>
+            <p>
+              Pilih jalur belajarmu, dari fondasi web sampai backend. Semua
+              kursus disusun bertahap dan langsung dipraktikkan.
+            </p>
           </div>
-          
+
+          <div class="sub-line"></div>
+
+          <div class="course-rail" id="courseRail">
+            <!-- course 1 -->
+            <article class="course-card">
+              <div class="course-media">
+                <img
+                  src="assets/img/html_css.jpeg"
+                  alt="Kursus HTML & CSS"
+                  loading="lazy"
+                />
+                <span class="course-tag tag-frontend">Frontend</span>
+              </div>
+              <div class="course-body">
+                <h6>HTML &amp; CSS Dasar</h6>
+                <p>Bangun layout web modern dari struktur hingga styling responsif.</p>
+                <ul class="course-meta">
+                  <li><i class="fa-solid fa-clock"></i> 12 jam</li>
+                  <li><i class="fa-solid fa-signal"></i> Pemula</li>
+                </ul>
+                <a href="#" class="course-link">
+                  Lihat kursus <i class="fa-solid fa-arrow-right"></i>
+                </a>
+              </div>
+            </article>
+
+            <!-- course 2 -->
+            <article class="course-card">
+              <div class="course-media">
+                <img
+                  src="assets/img/js.jpeg"
+                  alt="Kursus JavaScript"
+                  loading="lazy"
+                />
+                <span class="course-tag tag-frontend">Frontend</span>
+              </div>
+              <div class="course-body">
+                <h6>JavaScript Fundamental</h6>
+                <p>Kuasai logika, DOM, dan interaksi agar website jadi hidup.</p>
+                <ul class="course-meta">
+                  <li><i class="fa-solid fa-clock"></i> 16 jam</li>
+                  <li><i class="fa-solid fa-signal"></i> Pemula</li>
+                </ul>
+                <a href="#" class="course-link">
+                  Lihat kursus <i class="fa-solid fa-arrow-right"></i>
+                </a>
+              </div>
+            </article>
+
+            <!-- course 3 -->
+            <article class="course-card">
+              <div class="course-media">
+                <img
+                  src="assets/img/python.jpeg"
+                  alt="Kursus Python"
+                  loading="lazy"
+                />
+                <span class="course-tag tag-backend">Backend</span>
+              </div>
+              <div class="course-body">
+                <h6>Python untuk Pemula</h6>
+                <p>Mulai programming dengan sintaks yang bersih dan mudah dipahami.</p>
+                <ul class="course-meta">
+                  <li><i class="fa-solid fa-clock"></i> 14 jam</li>
+                  <li><i class="fa-solid fa-signal"></i> Pemula</li>
+                </ul>
+                <a href="#" class="course-link">
+                  Lihat kursus <i class="fa-solid fa-arrow-right"></i>
+                </a>
+              </div>
+            </article>
+
+            <!-- course 4 -->
+            <article class="course-card">
+              <div class="course-media">
+                <img
+                  src="assets/img/php_mysql.jpeg"
+                  alt="Kursus PHP & MySQL"
+                  loading="lazy"
+                />
+                <span class="course-tag tag-backend">Backend</span>
+              </div>
+              <div class="course-body">
+                <h6>PHP &amp; MySQL</h6>
+                <p>Buat website dinamis dengan database yang saling terhubung.</p>
+                <ul class="course-meta">
+                  <li><i class="fa-solid fa-clock"></i> 18 jam</li>
+                  <li><i class="fa-solid fa-signal"></i> Menengah</li>
+                </ul>
+                <a href="#" class="course-link">
+                  Lihat kursus <i class="fa-solid fa-arrow-right"></i>
+                </a>
+              </div>
+            </article>
+
+            <!-- course 5 -->
+            <article class="course-card">
+              <div class="course-media">
+                <img
+                  src="assets/img/java.jpeg"
+                  alt="Kursus Java"
+                  loading="lazy"
+                />
+                <span class="course-tag tag-backend">Backend</span>
+              </div>
+              <div class="course-body">
+                <h6>Java OOP</h6>
+                <p>Pahami object-oriented programming untuk aplikasi skala besar.</p>
+                <ul class="course-meta">
+                  <li><i class="fa-solid fa-clock"></i> 20 jam</li>
+                  <li><i class="fa-solid fa-signal"></i> Menengah</li>
+                </ul>
+                <a href="#" class="course-link">
+                  Lihat kursus <i class="fa-solid fa-arrow-right"></i>
+                </a>
+              </div>
+            </article>
+
+            <!-- course 6 -->
+            <article class="course-card">
+              <div class="course-media">
+                <img
+                  src="assets/img/c++.jpeg"
+                  alt="Kursus C++"
+                  loading="lazy"
+                />
+                <span class="course-tag tag-dasar">Dasar</span>
+              </div>
+              <div class="course-body">
+                <h6>C++ &amp; Algoritma</h6>
+                <p>Latih logika dan struktur data lewat bahasa C++.</p>
+                <ul class="course-meta">
+                  <li><i class="fa-solid fa-clock"></i> 15 jam</li>
+                  <li><i class="fa-solid fa-signal"></i> Menengah</li>
+                </ul>
+                <a href="#" class="course-link">
+                  Lihat kursus <i class="fa-solid fa-arrow-right"></i>
+                </a>
+              </div>
+            </article>
+          </div>
+
           <span class="dot-left"></span>
           <span class="dot-right"></span>
         </section>
