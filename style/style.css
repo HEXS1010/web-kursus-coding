@@ -432,6 +432,8 @@ header {
   justify-content: center;
   align-items: left;
   /* gap: 1rem; */
+  /* ruang antara teks judul dan sub-line di bawahnya */
+  padding-bottom: 1.5rem;
 }
 
 .course-head {
@@ -465,7 +467,7 @@ header {
 .course-rail {
   width: 100vw;
   margin-inline: calc(50% - 50vw);
-  margin-top: 1.75rem;
+  margin-top: 0.75rem;
   padding-inline: max(3.5rem, calc((100vw - 1500px) / 2 + 2rem));
   padding-block: 1rem 1.5rem;
   display: flex;
