@@ -273,11 +273,11 @@
   }
 
   .score {
-    font-size: 1.5rem;
+    font-size: 1.6rem;
   }
 
   .nama-score {
-    font-size: 0.8rem;
+    font-size: 0.6rem;
   }
 }
 
@@ -299,12 +299,12 @@
   }
 
   .about-title h3 {
-    font-size: 1.5rem;
+    font-size: 1.7rem;
   }
 
   .about-title p {
     font-size: 0.7rem;
-    max-width: 85%;
-    line-height: 1rem;
+    max-width: 100%;
+    line-height: 1.3rem;
   }
 }

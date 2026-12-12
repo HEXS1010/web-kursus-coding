@@ -298,8 +298,8 @@ header {
   align-items: center;
   max-width: fit-content;
   text-align: center;
-  gap: 10px;
-  padding: 8px 18px;
+  gap: 12px;
+  padding: 10px 30px;
   background: rgba(130, 255, 210, 0.08);
   /* border: 1px solid rgba(130, 255, 210, 0.35); */
   border: 1px solid var(--ungu2);
@@ -310,7 +310,7 @@ header {
     inset 0 1px 0 rgba(255, 255, 255, 0.12);
   font-family: var(--font-des);
   font-weight: 600;
-  font-size: 13px;
+  font-size: .8rem;
   letter-spacing: 0.04em;
   color: var(--putih);
 }
@@ -585,14 +585,14 @@ header {
 
 .score {
   color: var(--putih);
-  font-family: var(--font-code);
-  font-weight: 500;
+  font-family: var(--font-nunito);
+  font-weight: 400;
   font-size: 2.5rem;
 }
 
 .nama-score {
-  font-family: var(--font-nunito);
-  font-weight: 500;
+  font-family: var(--font-code);
+  font-weight: 400;
   font-size: 0.9rem;
   /* color: rgb(203, 158, 238); */
   color: rgb(170, 238, 239);
@@ -626,7 +626,7 @@ header {
 
 .about-title p {
   font-family: var(--font-code);
-  font-weight: 500;
+  font-weight: 300;
   color: rgb(226, 226, 226);
   font-size: 1.1rem;
   max-width: 50%;
@@ -717,93 +717,6 @@ header {
   color: rgb(255 255 255 / 0.7);
   max-width: 55ch;
 }
-
-/* .kelebihan-teks h4 {
-  font-family: var(--font-nunito);
-  font-weight: 600;
-  font-size: 1.5rem;
-  color: var(--putih);
-} */
-
-/* .kelebihan-teks p {
-  font-family: var(--font-code);
-  font-weight: 500;
-  font-size: 1rem;
-  color: var(--putih);
-} */
-
-/* kelebihan section */
-/* .kelebihan-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-}
-
-.kelebihan-content {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  padding: 3rem;
-  background: radial-gradient(
-      circle at top left,
-      rgb(168 85 247 / 0.14),
-      transparent 60%
-    )
-    rgb(255 255 255 / 0.02);
-  transition: background-color 0.3s ease;
-}
-
-.kelebihan-content:nth-child(odd) {
-  border-right: 1px solid var(--warna-line);
-}
-
-.kelebihan-content:nth-child(-n + 2) {
-  border-bottom: 1px solid var(--warna-line);
-}
-
-.kelebihan-content:hover {
-  background-color: rgb(168 85 247 / 0.08);
-}
-
-.icon-header {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-.icon-header h4 {
-  font-family: var(--font-nunito);
-  font-weight: 600;
-  font-size: 1.4rem;
-  color: var(--putih);
-}
-
-.icon-header .icon-kelebihan {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  width: 48px;
-  height: 48px;
-  flex-shrink: 0;
-  font-size: 20px;
-  color: #d8b4fe;
-  background-color: rgb(168 85 247 / 0.15);
-  border: 1px solid rgb(168 85 247 / 0.4);
-  border-radius: 12px;
-  transition: 0.3s ease;
-}
-
-.kelebihan-content:hover .icon-kelebihan {
-  color: var(--putih);
-  background-color: #a855f7;
-}
-
-.kelebihan-des {
-  font-family: var(--font-nunito);
-  font-size: 1rem;
-  line-height: 1.8;
-  color: rgb(255 255 255 / 0.7);
-  max-width: 55ch;
-} */
 
 @media (max-width: 768px) {
   .kelebihan-grid {
