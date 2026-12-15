@@ -8,7 +8,7 @@ filterToggles.forEach((toggle) => {
   });
 });
 
-// Pagination ebook (6 kartu per halaman)
+// Pagination ebook 
 function initEbookPagination() {
   const list = document.querySelector("#ebookList");
   const pagination = document.querySelector("#ebookPagination");

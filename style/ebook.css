@@ -258,19 +258,16 @@ main {
   align-items: start;
 }
 
-/* Filter */
 .ebook-filter {
   border: 1px solid var(--warna-line);
   border-radius: 8px;
   min-height: 500px;
 }
 
-/* Content */
 .ebook-content {
   min-width: 0;
 }
 
-/* Search */
 .ebook-search {
   display: flex;
   align-items: center;
@@ -300,7 +297,6 @@ main {
   color: var(--abu-abu);
 }
 
-/* Search Button */
 .search-button {
   width: 76px;
   height: 46px;
@@ -320,14 +316,12 @@ main {
   background-color: var(--ungu-search-hover);
 }
 
-/* Course */
 .ebook-kursus-list {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 24px;
 }
 
-/* Card ala SantriKoding: cover portrait + judul tengah + info bawah */
 .ebook-kursus-card {
   display: flex;
   flex-direction: column;
@@ -351,7 +345,7 @@ main {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 3 / 4; /* cover buku, lebih panjang ke bawah */
+  aspect-ratio: 3 / 4;
   object-fit: cover;
   border: 1px solid rgb(255 255 255 / 0.1);
   border-radius: 12px;
@@ -386,7 +380,6 @@ main {
   color: rgb(255 255 255 / 0.65);
 }
 
-/* hover: card sedikit terangkat + gambar zoom */
 .ebook-kursus-card:hover {
   transform: translateY(-4px) scale(1.02);
   border-color: rgb(168 85 247 / 0.6);
@@ -447,7 +440,6 @@ main {
 
 /* ebook filter start */
 
-/* Kotak Filter */
 .ebook-filter {
   width: 100%;
   min-height: 400px;
@@ -465,19 +457,16 @@ main {
   margin-bottom: 15px;
 }
 
-/* Kelompok Filter */
 .filter-group {
   display: flex;
   flex-direction: column;
 }
 
-/* Setiap pilihan */
 .filter-item {
   border-bottom: 1px solid var(--abu-abu-muda);
   padding: 12px 0;
 }
 
-/* Tombol Dropdown */
 .filter-toggle {
   width: 100%;
   display: flex;
@@ -497,7 +486,6 @@ main {
   cursor: pointer;
 }
 
-/* Ikon panah */
 .filter-toggle::after {
   content: "+";
   font-size: 20px;
@@ -505,14 +493,12 @@ main {
   transition: transform 0.3s ease, margin-top 0.3s ease;
 }
 
-/* Panah ketika dropdown terbuka */
 .filter-item.active .filter-toggle::after {
   transform: rotate(180deg);
   margin-top: 3px;
   content: "-";
 }
 
-/* Isi Dropdown */
 .filter-dropdown {
   display: flex;
   flex-direction: column;
@@ -531,7 +517,6 @@ main {
     padding 0.4s ease;
 }
 
-/* Dropdown Aktif */
 .filter-item.active .filter-dropdown {
   max-height: 200px;
   opacity: 1;
@@ -540,7 +525,6 @@ main {
   padding: 15px 5px 5px;
 }
 
-/* Label dan Checkbox */
 .filter-dropdown label {
   display: flex;
   align-items: center;
