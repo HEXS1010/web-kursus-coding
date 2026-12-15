@@ -75,19 +75,18 @@ main {
   align-items: center;
   text-align: center;
   position: relative;
-
 }
 
-/* background glow (lebih lebar & lebih banyak dari hero index) */
-.hero-glow {
+/* background glow khusus hero ebook */
+.ebook-hero-section .hero-glow {
   position: absolute;
-  top: -80px;
+  inset: 0;
   left: 50%;
-  width: 150vw;
-  height: 1100px;
+  width: 100vw;
   transform: translateX(-50%);
   z-index: -1;
   pointer-events: none;
+  overflow: hidden;
 
   /* lapisan wash ungu paling dasar */
   background: radial-gradient(
@@ -97,14 +96,14 @@ main {
   );
 }
 
-.hero-glow canvas {
+.ebook-hero-section .hero-glow canvas {
   display: block;
   width: 100%;
   height: 100%;
 }
 
-.hero-glow::before,
-.hero-glow::after {
+.ebook-hero-section .hero-glow::before,
+.ebook-hero-section .hero-glow::after {
   content: "";
   position: absolute;
   inset: -30% -12%;
@@ -112,7 +111,7 @@ main {
   will-change: transform;
 }
 
-.hero-glow::before {
+.ebook-hero-section .hero-glow::before {
   background:
     radial-gradient(
       ellipse 24% 8% at 5% 42%,
@@ -147,7 +146,7 @@ main {
   animation: aurora-1 16s ease-in-out infinite alternate;
 }
 
-.hero-glow::after {
+.ebook-hero-section .hero-glow::after {
   background:
     radial-gradient(
       ellipse 26% 7% at 12% 66%,
@@ -202,8 +201,8 @@ main {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-glow::before,
-  .hero-glow::after {
+  .ebook-hero-section .hero-glow::before,
+  .ebook-hero-section .hero-glow::after {
     animation: none;
   }
 }
@@ -396,6 +395,54 @@ main {
 
 .ebook-kursus-card:hover img {
   transform: scale(1.03);
+}
+
+.ebook-kursus-card.is-hidden {
+  display: none;
+}
+
+.ebook-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.ebook-pagination:empty {
+  display: none;
+}
+
+.page-btn {
+  min-width: 40px;
+  height: 40px;
+  padding: 0 0.7rem;
+  border-radius: 10px;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  background: rgb(13 2 34 / 0.72);
+  color: var(--putih);
+  font-family: var(--font-des);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, opacity 0.25s ease;
+}
+
+.page-btn:hover:not(:disabled):not(.active) {
+  color: var(--biru);
+  border-color: rgb(130 255 210 / 0.5);
+  background: rgb(130 255 210 / 0.12);
+}
+
+.page-btn.active {
+  color: #06121a;
+  background: linear-gradient(135deg, #b9ffe9, var(--biru));
+  border-color: transparent;
+}
+
+.page-btn:disabled {
+  opacity: 0.32;
+  cursor: default;
 }
 
 /* ebook filter start */
