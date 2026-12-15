@@ -461,9 +461,10 @@ header {
   margin-top: 1rem;
   /* text-align: center; */
   max-width: 60%;
+  margin-bottom: 2rem;
 }
 
-/* rail full-bleed: keluar dari batas main-container */
+/* kursus card start */
 .course-rail {
   width: 100vw;
   margin-inline: calc(50% - 50vw);
@@ -491,7 +492,7 @@ header {
   user-select: none;
 }
 
-/* tombol panah rail */
+/* tombol panah cardnya */
 .rail-nav {
   display: flex;
   flex-shrink: 0;
@@ -535,7 +536,7 @@ header {
   cursor: default;
 }
 
-/* kartu kursus: image-led, beda dari card kelebihan */
+/* card mainnya */
 .course-card {
   flex: 0 0 clamp(260px, 26vw, 340px);
   scroll-snap-align: start;
@@ -705,4 +706,13 @@ header {
   outline-offset: 3px;
   border-radius: 4px;
 }
+/* kursus card end */
 /* course end */
+
+/* beasiswa start */
+  
+/* beasiswa end */
+
+/* beasiswa start */
+
+/* beasiswa end */
