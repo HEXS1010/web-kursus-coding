@@ -6,13 +6,13 @@
     <title>Nexcode</title>
 
     <!-- css file -->
-    <link rel="stylesheet" href="../style/style.css" />
-    <link rel="stylesheet" href="../style/responsif.css" />
+    <link rel="stylesheet" href="style/style.css" />
+    <link rel="stylesheet" href="style/responsif.css" />
 
     <!-- icon -->
     <link
       rel="stylesheet"
-      href="../node_modules/@fortawesome/fontawesome-free/css/all.min.css"
+      href="node_modules/@fortawesome/fontawesome-free/css/all.min.css"
     />
   </head>
   <body>
@@ -374,8 +374,72 @@
           <div class="event-header">
             <label-com>event</label-com>
             <h6>Jadilah yang teratas dari yang lain</h6>
-            <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Eveniet, repudiandae soluta dignissimos non et maxime ipsam error illum iste id!</p>
+            <p>
+              Tiga member dengan poin belajar tertinggi bulan ini. Selesaikan
+              materi dan latihan secara konsisten untuk naik ke podium.
+            </p>
           </div>
+
+          <!-- Podium juara: ganti nama, skor, dan src avatar sesuai data -->
+          <div class="podium-wrap" aria-label="Podium tiga besar member NexCode bulan ini">
+            <!-- juara 2 -->
+            <article class="podium-kolom podium-2">
+              <div class="podium-profil">
+                <div class="podium-avatar-wrap">
+                  <img
+                    class="podium-avatar"
+                    src="assets/img/avatar-2.svg"
+                    alt="Avatar Bela Kirana"
+                  />
+                </div>
+                <p class="podium-nama">Bela Kirana</p>
+                <p class="podium-skor">2.180 poin</p>
+              </div>
+              <div class="podium-batang">
+                <span class="podium-peringkat">2</span>
+              </div>
+            </article>
+
+            <!-- juara 1 -->
+            <article class="podium-kolom podium-1">
+              <div class="podium-profil">
+                <div class="podium-avatar-wrap">
+                  <img
+                    class="podium-avatar"
+                    src="assets/img/avatar-1.svg"
+                    alt="Avatar Arka Pradana"
+                  />
+                  <span class="podium-medali" aria-hidden="true">
+                    <i class="fa-solid fa-trophy"></i>
+                  </span>
+                </div>
+                <p class="podium-nama">Arka Pradana</p>
+                <p class="podium-skor">2.450 poin</p>
+              </div>
+              <div class="podium-batang">
+                <span class="podium-peringkat">1</span>
+              </div>
+            </article>
+
+            <!-- juara 3 -->
+            <article class="podium-kolom podium-3">
+              <div class="podium-profil">
+                <div class="podium-avatar-wrap">
+                  <img
+                    class="podium-avatar"
+                    src="assets/img/avatar-3.svg"
+                    alt="Avatar Nadia Safira"
+                  />
+                </div>
+                <p class="podium-nama">Nadia Safira</p>
+                <p class="podium-skor">1.965 poin</p>
+              </div>
+              <div class="podium-batang">
+                <span class="podium-peringkat">3</span>
+              </div>
+            </article>
+          </div>
+
           <span class="dot-left"></span>
           <span class="dot-right"></span>
         </section>
@@ -388,9 +452,9 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
-    <script src="../js/main.js"></script>
-    <script src="../js/glow.js"></script>
-    <script src="../js/label-componen.js"></script>
-    <script src="../js/navbar-componen.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/glow.js"></script>
+    <script src="js/label-componen.js"></script>
+    <script src="js/navbar-componen.js"></script>
   </body>
 </html>

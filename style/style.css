@@ -741,5 +741,148 @@ header {
   max-width: 60%;
 }
 
+/* podium juara start */
+.podium-wrap {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: end;
+  gap: 1.5rem;
+  max-width: 48rem;
+  margin: 3.5rem auto 0;
+  border-bottom: 2px solid var(--warna-line);
+}
+
+/* Kolom punya tinggi tetap sejak awal: panggungnya tidak berubah,
+   sehingga garis bawah podium diam dan tumpukan terlihat naik ke atas. */
+.podium-kolom {
+  --tinggi: 7rem;
+  --ruang-profil: 12rem;
+  height: calc(var(--tinggi) + var(--ruang-profil));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.podium-profil {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+  padding-inline: 0.25rem;
+  text-align: center;
+}
+
+.podium-avatar-wrap {
+  position: relative;
+}
+
+.podium-avatar {
+  display: block;
+  width: 5.25rem;
+  height: 5.25rem;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid var(--putih);
+  background-color: var(--ungu2);
+  box-shadow: 0 0.75rem 1.5rem rgb(0 0 0 / 35%);
+}
+
+.podium-1 .podium-avatar {
+  width: 6.25rem;
+  height: 6.25rem;
+  border-color: var(--pink);
+}
+
+.podium-2 .podium-avatar {
+  border-color: var(--biru);
+}
+
+.podium-3 .podium-avatar {
+  border-color: var(--ungu2);
+}
+
+.podium-medali {
+  position: absolute;
+  top: -0.55rem;
+  right: -0.55rem;
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  background-color: var(--biru);
+  color: var(--ungu-gelap);
+  font-size: 0.85rem;
+  box-shadow: 0 0.35rem 0.9rem rgb(0 0 0 / 35%);
+}
+
+.podium-nama {
+  font-family: var(--font-nunito);
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.2;
+  color: var(--putih);
+  overflow-wrap: anywhere;
+}
+
+.podium-skor {
+  font-family: var(--font-code);
+  font-size: 0.85rem;
+  color: var(--abu-p);
+}
+
+/* Batang podium: tingginya dianimasikan GSAP dari 0 ke --tinggi.
+   overflow hidden menahan angka peringkat tetap di batas atas batang. */
+.podium-batang {
+  height: var(--tinggi);
+  width: 100%;
+  max-width: 11rem;
+  overflow: hidden;
+  border-radius: 0.75rem 0.75rem 0 0;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 35%);
+}
+
+.podium-kolom.podium-1 {
+  --tinggi: 14.5rem;
+}
+
+.podium-1 .podium-batang {
+  background: linear-gradient(180deg, var(--pink), var(--ungu));
+  color: var(--putih);
+}
+
+.podium-kolom.podium-2 {
+  --tinggi: 9.5rem;
+}
+
+.podium-2 .podium-batang {
+  background: linear-gradient(180deg, var(--biru), var(--ungu2));
+  color: var(--ungu-gelap);
+}
+
+.podium-kolom.podium-3 {
+  --tinggi: 6.75rem;
+}
+
+.podium-3 .podium-batang {
+  background: linear-gradient(180deg, var(--ungu2), var(--ungu-gelap));
+  color: var(--putih);
+}
+
+/* Angka ikut naik menempel di batas atas batang. */
+.podium-peringkat {
+  display: block;
+  padding-top: 1rem;
+  text-align: center;
+  font-family: var(--font-nunito);
+  font-weight: 800;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+/* podium juara end */
 
 /* event end */
