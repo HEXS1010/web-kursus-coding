@@ -153,8 +153,8 @@ header {
 
 .img-hero-button {
   display: flex;
-  flex-wrap: wrap; 
-  gap: 16px; 
+  flex-wrap: wrap;
+  gap: 16px;
   margin-top: 24px;
 }
 
@@ -251,7 +251,7 @@ header {
     ellipse 84% 84% at 50% 50%,
     black 38%,
     transparent 100%
-    );
+  );
 }
 
 /* gumpalan cahaya memanjang (dibuat oleh js/glow.js) */
@@ -710,9 +710,36 @@ header {
 /* course end */
 
 /* beasiswa start */
-  
+.beasiswa-section {
+  padding: 3rem 3rem;
+}
 /* beasiswa end */
 
-/* beasiswa start */
+/* event start */
+.event-section {
+  padding: 3rem 3rem;
+}
 
-/* beasiswa end */
+.event-header {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.event-header h6 {
+  font-family: var(--font-nunito);
+  font-weight: 500;
+  font-size: 3rem;
+  color: var(--putih);
+}
+
+.event-header p {
+  font-family: var(--font-code);
+  font-weight: 400;
+  font-size: 1.1rem;
+  color: var(--abu-p);
+  max-width: 60%;
+}
+
+
+/* event end */
