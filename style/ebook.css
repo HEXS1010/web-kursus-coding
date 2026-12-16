@@ -44,7 +44,7 @@
 }
 
 /* Glow bulat di antara header dan gambar */
-.ebook-glow {
+/* .ebook-glow {
   position: relative;
   z-index: 0;
   height: 0;
@@ -70,7 +70,7 @@
     color-mix(in srgb, var(--ungu2) 30%, transparent) 75%,
     transparent 100%
   );
-}
+} */
 
 .img-ebook {
   position: relative;
