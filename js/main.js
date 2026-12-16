@@ -157,6 +157,66 @@ function initStatistik() {
 
 initStatistik();
 
+// animasi podium event: batang naik saat section terlihat
+function initPodium() {
+  const wrap = document.querySelector(".podium-wrap");
+  if (!wrap) return;
+
+  const batangs = Array.from(wrap.querySelectorAll(".podium-batang"));
+  if (!batangs.length) return;
+
+  const kurangiGerak = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+
+  // Tanpa GSAP / user minta minim gerak: tampilkan tinggi akhir dari CSS.
+  if (kurangiGerak || typeof gsap === "undefined") return;
+
+  const tinggiTujuan = (el) =>
+    window.getComputedStyle(el).getPropertyValue("--tinggi").trim();
+
+  // Batang mulai dari garis bawah (tinggi 0); profil terlihat di garis bawah
+  // dan ikut terdorong naik oleh layout seiring batang tumbuh.
+  batangs.forEach((el) => {
+    el.style.height = "0px";
+  });
+
+  const jalankan = () => {
+    gsap.to(batangs, {
+      // Berhenti tepat di tinggi akhir CSS, sama dengan batas atas batang.
+      height: (indeks, el) => tinggiTujuan(el),
+      duration: 1.8,
+      ease: "power2.inOut",
+      stagger: 0.25,
+      onComplete: () => {
+        // Kembalikan kontrol tinggi ke CSS agar responsif tetap bekerja.
+        batangs.forEach((el) => {
+          el.style.height = "";
+        });
+      },
+    });
+  };
+
+  // Browser lama tanpa IntersectionObserver: langsung animasikan.
+  if (!("IntersectionObserver" in window)) {
+    jalankan();
+    return;
+  }
+
+  const pengamat = new IntersectionObserver(
+    (entries, observer) => {
+      if (!entries[0].isIntersecting) return;
+      observer.disconnect();
+      jalankan();
+    },
+    { threshold: 0.35 },
+  );
+
+  pengamat.observe(wrap);
+}
+
+initPodium();
+
 // ===== Rail kursus: drag, wheel, dan tombol panah =====
 function initCourseRail() {
   const rail = document.querySelector("#courseRail");
