@@ -1,12 +1,5 @@
 .ebook-section{
-  /* width: 100%;
-  min-height: 350px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  position: relative; */
+  position: relative;
   padding: 2rem 3rem;
 }
 
