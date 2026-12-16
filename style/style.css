@@ -717,20 +717,23 @@ header {
 
 /* event start */
 .event-section {
-  padding: 3rem 3rem;
+  padding: 5rem 3rem;
 }
 
 .event-header {
   display: flex;
   flex-direction: column;
+  justify-content: center;
+  align-items: center;
   gap: 1rem;
 }
 
 .event-header h6 {
   font-family: var(--font-nunito);
-  font-weight: 500;
-  font-size: 3rem;
+  font-weight: 600;
+  font-size: 3.5rem;
   color: var(--putih);
+  text-align: center;
 }
 
 .event-header p {
@@ -739,6 +742,7 @@ header {
   font-size: 1.1rem;
   color: var(--abu-p);
   max-width: 60%;
+  text-align: center;
 }
 
 /* podium juara start */
