@@ -1,20 +1,22 @@
 .ebook-section{
-  width: 100%;
+  /* width: 100%;
   min-height: 350px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
-  position: relative;
+  position: relative; */
+  padding: 2rem 3rem;
 }
 
-.ebook-section {
+.ebook-header {
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   gap: 1rem;
+  margin-top: 4rem;
 }
 
 .ebook-section h1 {
@@ -25,7 +27,8 @@
   color: var(--putih);
   line-height: 1.15;
   max-width: 1000px;
-  margin-top: 90px;
+  text-align: center;
+  /* margin-top: 90px; */
 }
 
 .ebook-section p {
