@@ -1,243 +1,269 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>E-Book | Nexcode</title>
 
-    <link rel="stylesheet" href="style/ebook.css">
-    <link rel="stylesheet" href="style/style.css">
-    <link rel="stylesheet" href="style/responsif.css">
+    <link rel="stylesheet" href="style/ebook.css" />
+    <link rel="stylesheet" href="style/style.css" />
+    <link rel="stylesheet" href="style/responsif.css" />
 
     <link
       rel="stylesheet"
       href="node_modules/@fortawesome/fontawesome-free/css/all.min.css"
     />
-</head>
+  </head>
 
-<body>
-   <header>
-    <navbar-com></navbar-com>
-   </header>
-  
-<main>
-  <div class="main-container">
+  <body>
+    <header>
+      <navbar-com></navbar-com>
+    </header>
 
-    <!-- Hero Start -->
-    <section class="ebook-hero-section full-line">
+    <main>
+      <div class="main-container">
+        <!-- Hero Start -->
+        <section class="ebook-hero-section full-line">
+          <div class="hero-glow" aria-hidden="true"></div>
+          <label-com>E-Book</label-com>
+          <h1>
+            Belajar Teknologi Lebih Fleksibel <br />
+            Lewat <span class="title-logo">E-Book</span>
+          </h1>
 
-      <div class="hero-glow" aria-hidden="true"></div>
+          <div class="ebook-des-hero">
+            <p>
+              Pelajari keterampilan web development dan software engineering
+              yang paling dicari industri saat ini.
+            </p>
+          </div>
 
-      <h1>E-Book</h1>
+          <span class="dot-left"></span>
+          <span class="dot-right"></span>
+        </section>
+        <!-- Hero End -->
 
-      <div class="ebook-des-hero">
-        <p>
-          Pelajari keterampilan web development dan software engineering
-          yang paling dicari industri saat ini.
-        </p>
+        <!-- Catalog Start -->
+        <div class="catalog">
+          <section class="ebook-catalog">
+            <!-- Filter -->
+            <aside class="ebook-filter">
+              <h2>Filter</h2>
+
+              <div class="filter-group">
+                <!-- Tipe -->
+                <div class="filter-item">
+                  <button type="button" class="filter-toggle">Tipe</button>
+
+                  <div class="filter-dropdown">
+                    <label>
+                      <input type="checkbox" value="gratis" />
+                      Gratis
+                    </label>
+
+                    <label>
+                      <input type="checkbox" value="berbayar" />
+                      Berbayar
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Urutkan -->
+                <div class="filter-item">
+                  <button type="button" class="filter-toggle">Urutkan</button>
+
+                  <div class="filter-dropdown">
+                    <label>
+                      <input type="checkbox" value="populer" />
+                      Populer
+                    </label>
+
+                    <label>
+                      <input type="checkbox" value="terbaru" />
+                      Terbaru
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Kategori -->
+                <div class="filter-item">
+                  <button type="button" class="filter-toggle">Kategori</button>
+
+                  <div class="filter-dropdown">
+                    <label>
+                      <input type="checkbox" value="html" />
+                      HTML & CSS
+                    </label>
+
+                    <label>
+                      <input type="checkbox" value="javascript" />
+                      JavaScript
+                    </label>
+
+                    <label>
+                      <input type="checkbox" value="python" />
+                      Python
+                    </label>
+
+                    <label>
+                      <input type="checkbox" value="cpp" />
+                      C++
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </aside>
+
+            <!-- Course Content -->
+            <div class="ebook-content">
+              <div class="ebook-search">
+                <input
+                  type="text"
+                  placeholder="Apa yang ingin Anda pelajari?"
+                />
+                <button type="button" class="search-button">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Kursus -->
+              <div class="ebook-kursus-list" id="ebookList">
+                <div class="ebook-kursus-card">
+                  <img src="assets/img/html_css.jpeg" alt="Course" />
+                  <h3>HTML & CSS</h3>
+                  <p>Belajar dasar web development.</p>
+                </div>
+
+                <div class="ebook-kursus-card">
+                  <img src="assets/img/js.jpeg" alt="Course" />
+                  <h3>JavaScript</h3>
+                  <p>Belajar pemrograman JavaScript.</p>
+                </div>
+
+                <div class="ebook-kursus-card">
+                  <img src="assets/img/python.jpeg" alt="Course" />
+                  <h3>Python</h3>
+                  <p>Belajar dasar pemrograman Python.</p>
+                </div>
+
+                <div class="ebook-kursus-card">
+                  <img
+                    src="assets/img/cybhersecurity.jpeg"
+                    alt="Cybersecurity"
+                  />
+                  <h3>Cybersecurity</h3>
+                  <p>
+                    Belajar dasar keamanan siber untuk melindungi sistem dan
+                    data.
+                  </p>
+                </div>
+
+                <div class="ebook-kursus-card">
+                  <img src="assets/img/frontend.jpeg" alt="Frontend" />
+                  <h3>Frontend</h3>
+                  <p>
+                    Belajar membangun tampilan web yang interaktif dan
+                    responsif.
+                  </p>
+                </div>
+
+                <div class="ebook-kursus-card">
+                  <img src="assets/img/backend.jpeg" alt="Backend" />
+                  <h3>Backend</h3>
+                  <p>
+                    Belajar logika server, API, dan pengelolaan data aplikasi.
+                  </p>
+                </div>
+
+                <div class="ebook-kursus-card">
+                  <img src="assets/img/fullstack.jpeg" alt="Fullstack" />
+                  <h3>Fullstack</h3>
+                  <p>
+                    Belajar pengembangan web dari sisi frontend hingga backend.
+                  </p>
+                </div>
+
+                <div class="ebook-kursus-card">
+                  <img src="assets/img/network.jpeg" alt="Network Engineer" />
+                  <h3>Network Engineer</h3>
+                  <p>
+                    Belajar dasar jaringan komputer, konfigurasi, dan
+                    troubleshooting.
+                  </p>
+                </div>
+
+                <div class="ebook-kursus-card">
+                  <img
+                    src="assets/img/cloud computating.jpeg"
+                    alt="Cloud Computing"
+                  />
+                  <h3>Cloud Computing</h3>
+                  <p>
+                    Belajar konsep cloud, deployment, dan pengelolaan layanan
+                    awan.
+                  </p>
+                </div>
+
+                <div class="ebook-kursus-card">
+                  <img
+                    src="assets/img/devops &automatisasion.jpeg"
+                    alt="DevOps dan Automasi"
+                  />
+                  <h3>DevOps &amp; Automasi</h3>
+                  <p>
+                    Belajar CI/CD, deployment, dan otomatisasi alur kerja
+                    development.
+                  </p>
+                </div>
+
+                <div class="ebook-kursus-card">
+                  <img
+                    src="assets/img/data science & ai.jpeg"
+                    alt="Data Science dan AI"
+                  />
+                  <h3>Data Science &amp; AI</h3>
+                  <p>Belajar analisis data, machine learning, dan dasar AI.</p>
+                </div>
+
+                <div class="ebook-kursus-card">
+                  <img
+                    src="assets/img/mobile app development.jpeg"
+                    alt="Mobile App Development"
+                  />
+                  <h3>Mobile App Development</h3>
+                  <p>Belajar membuat aplikasi mobile untuk Android dan iOS.</p>
+                </div>
+              </div>
+
+              <nav
+                class="ebook-pagination"
+                id="ebookPagination"
+                aria-label="Halaman ebook"
+              ></nav>
+            </div>
+          </section>
+        </div>
+        <!-- Catalog End -->
       </div>
+    </main>
 
-      <span class="dot-left"></span>
-      <span class="dot-right"></span>
-
-    </section>
-    <!-- Hero End -->
-
-
-    <!-- Catalog Start -->
-    <div class="catalog">
-
-      <section class="ebook-catalog">
-
-        <!-- Filter -->
-        <aside class="ebook-filter">
-          <h2>Filter</h2>
-
-          <div class="filter-group">
-
-            <!-- Tipe -->
-            <div class="filter-item">
-              <button type="button" class="filter-toggle">
-                Tipe
-              </button>
-
-              <div class="filter-dropdown">
-                <label>
-                  <input type="checkbox" value="gratis">
-                  Gratis
-                </label>
-
-                <label>
-                  <input type="checkbox" value="berbayar">
-                  Berbayar
-                </label>
-              </div>
-            </div>
-
-            <!-- Urutkan -->
-            <div class="filter-item">
-              <button type="button" class="filter-toggle">
-                Urutkan
-              </button>
-
-              <div class="filter-dropdown">
-                <label>
-                  <input type="checkbox" value="populer">
-                  Populer
-                </label>
-
-                <label>
-                  <input type="checkbox" value="terbaru">
-                  Terbaru
-                </label>
-              </div>
-            </div>
-
-            <!-- Kategori -->
-            <div class="filter-item">
-              <button type="button" class="filter-toggle">
-                Kategori
-              </button>
-
-              <div class="filter-dropdown">
-                <label>
-                  <input type="checkbox" value="html">
-                  HTML & CSS
-                </label>
-
-                <label>
-                  <input type="checkbox" value="javascript">
-                  JavaScript
-                </label>
-
-                <label>
-                  <input type="checkbox" value="python">
-                  Python
-                </label>
-
-                <label>
-                  <input type="checkbox" value="cpp">
-                  C++
-                </label>
-              </div>
-            </div>
-
-          </div>
-        </aside>
-
-        <!-- Course Content -->
-       <div class="ebook-content">
-        <div class="ebook-search">
-            <input
-              type="text"
-              placeholder="Apa yang ingin Anda pelajari?"
-            />
-            <button type="button" class="search-button">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <circle cx="11" cy="11" r="8"></circle>
-                <path d="m21 21-4.35-4.35"></path>
-              </svg>
-            </button>
-
-        </div>
-
-          <!-- Kursus -->
-          <div class="ebook-kursus-list" id="ebookList">
-
-            <div class="ebook-kursus-card">
-              <img src="assets/img/html_css.jpeg" alt="Course">
-              <h3>HTML & CSS</h3>
-              <p>Belajar dasar web development.</p>
-            </div>
-
-            <div class="ebook-kursus-card">
-              <img src="assets/img/js.jpeg" alt="Course">
-              <h3>JavaScript</h3>
-              <p>Belajar pemrograman JavaScript.</p>
-            </div>
-
-            <div class="ebook-kursus-card">
-              <img src="assets/img/python.jpeg" alt="Course">
-              <h3>Python</h3>
-              <p>Belajar dasar pemrograman Python.</p>
-            </div>
-
-            <div class="ebook-kursus-card">
-              <img src="assets/img/cybhersecurity.jpeg" alt="Cybersecurity">
-              <h3>Cybersecurity</h3>
-              <p>Belajar dasar keamanan siber untuk melindungi sistem dan data.</p>
-            </div>
-
-            <div class="ebook-kursus-card">
-              <img src="assets/img/frontend.jpeg" alt="Frontend">
-              <h3>Frontend</h3>
-              <p>Belajar membangun tampilan web yang interaktif dan responsif.</p>
-            </div>
-
-            <div class="ebook-kursus-card">
-              <img src="assets/img/backend.jpeg" alt="Backend">
-              <h3>Backend</h3>
-              <p>Belajar logika server, API, dan pengelolaan data aplikasi.</p>
-            </div>
-
-            <div class="ebook-kursus-card">
-              <img src="assets/img/fullstack.jpeg" alt="Fullstack">
-              <h3>Fullstack</h3>
-              <p>Belajar pengembangan web dari sisi frontend hingga backend.</p>
-            </div>
-
-            <div class="ebook-kursus-card">
-              <img src="assets/img/network.jpeg" alt="Network Engineer">
-              <h3>Network Engineer</h3>
-              <p>Belajar dasar jaringan komputer, konfigurasi, dan troubleshooting.</p>
-            </div>
-
-            <div class="ebook-kursus-card">
-              <img src="assets/img/cloud computating.jpeg" alt="Cloud Computing">
-              <h3>Cloud Computing</h3>
-              <p>Belajar konsep cloud, deployment, dan pengelolaan layanan awan.</p>
-            </div>
-
-            <div class="ebook-kursus-card">
-              <img src="assets/img/devops &automatisasion.jpeg" alt="DevOps dan Automasi">
-              <h3>DevOps &amp; Automasi</h3>
-              <p>Belajar CI/CD, deployment, dan otomatisasi alur kerja development.</p>
-            </div>
-
-            <div class="ebook-kursus-card">
-              <img src="assets/img/data science & ai.jpeg" alt="Data Science dan AI">
-              <h3>Data Science &amp; AI</h3>
-              <p>Belajar analisis data, machine learning, dan dasar AI.</p>
-            </div>
-
-            <div class="ebook-kursus-card">
-              <img src="assets/img/mobile app development.jpeg" alt="Mobile App Development">
-              <h3>Mobile App Development</h3>
-              <p>Belajar membuat aplikasi mobile untuk Android dan iOS.</p>
-            </div>
-          </div>
-
-          <nav class="ebook-pagination" id="ebookPagination" aria-label="Halaman ebook"></nav>
-        </div>
-      </section>
-    </div>
-    <!-- Catalog End -->
-  </div>
-</main>
-
-<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
-<script src="js/ebook.js"></script>
-<script src="js/main.js"></script>
-<script src="js/navbar-componen.js"></script>
-</body>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/glow.js"></script>
+    <script src="js/label-componen.js"></script>
+    <script src="js/navbar-componen.js"></script>
+  </body>
 </html>

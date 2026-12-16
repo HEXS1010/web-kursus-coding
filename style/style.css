@@ -752,8 +752,6 @@ header {
   border-bottom: 2px solid var(--warna-line);
 }
 
-/* Kolom punya tinggi tetap sejak awal: panggungnya tidak berubah,
-   sehingga garis bawah podium diam dan tumpukan terlihat naik ke atas. */
 .podium-kolom {
   --tinggi: 7rem;
   --ruang-profil: 12rem;
@@ -834,8 +832,7 @@ header {
   color: var(--abu-p);
 }
 
-/* Batang podium: tingginya dianimasikan GSAP dari 0 ke --tinggi.
-   overflow hidden menahan angka peringkat tetap di batas atas batang. */
+/*  */
 .podium-batang {
   height: var(--tinggi);
   width: 100%;
