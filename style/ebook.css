@@ -55,10 +55,10 @@
 .ebook-section::before {
   content: "";
   position: absolute;
-  top: 12%;
+  top: 20%;
   left: 1.5rem;
   right: 1.5rem;
-  height: 1000px;
+  height: 900px;
   z-index: 0;
   border-radius: 24px;
   pointer-events: none;
