@@ -249,9 +249,10 @@ header {
   z-index: -1;
   pointer-events: none;
   overflow: hidden;
+  /* [DIUBAH] ellipse statis diperkecil (sebelumnya: ellipse 65% 55%) & lebih terang (riwayat: / 0.14 → / 0.18 → / 0.22) */
   background: radial-gradient(
-    ellipse 65% 55% at 50% 55%,
-    rgb(139 92 246 / 0.14),
+    ellipse 50% 42% at 50% 55%,
+    rgb(139 92 246 / 0.22),
     transparent 72%
   );
   -webkit-mask-image: radial-gradient(
