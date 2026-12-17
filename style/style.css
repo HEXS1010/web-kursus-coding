@@ -926,5 +926,34 @@ header {
 }
 
 /* podium juara end */
-
 /* event end */
+
+/* partner start */
+.partner-section {
+  padding: 3rem 3rem;
+}
+
+.partner-header {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+
+.partner-header h6 {
+  font-family: var(--font-nunito);
+  font-weight: 700;
+  font-size: 3rem;
+  color: var(--putih);
+}
+
+.partner-header p {
+  font-family: var(--font-code);
+  font-weight: 400;
+  font-size: 1.1rem;
+  color: var(--abu-p);
+}
+
+
+/* partner end */
