@@ -3,7 +3,7 @@
   const container = document.querySelector(".hero-glow");
   if (!container) return;
   if (typeof gsap === "undefined") {
-    console.error("GSAP is not loaded! Check the <script> order.");
+    console.error("GSAP belum dimuat! Cek urutan <script>.");
     return;
   }
 
@@ -13,13 +13,13 @@
   const isSmallScreen = window.matchMedia("(max-width: 768px)").matches;
 
   // Glow config
-  // Gumpalan dibuat lebih kecil dan lebih banyak jumlahnya (history desktop: 8 -> 16 -> 20 -> 28, mobile: 6 -> 10 -> 12 -> 16)
+  // Gumpalan dibuat lebih kecil dan lebih banyak jumlahnya (riwayat desktop: 8 -> 16 -> 20 -> 28, mobile: 6 -> 10 -> 12 -> 16)
   const BLOB_COUNT = isSmallScreen ? 16 : 28;
-  // Lebar dikurangi (previously: [90, 170] mobile / [120, 250] desktop)
-  const WIDTH_RANGE = isSmallScreen ? [50, 100] : [70, 140]; // blob width (px)
-  // Tinggi dikurangi (previously: [240, 460] mobile / [320, 660] desktop)
-  const HEIGHT_RANGE = isSmallScreen ? [140, 270] : [180, 380]; // blob height (px) -> elongated
-  // Opasitas ditingkatkan kembali untuk mencerahkan kilau (history: [0.5, 0.8] -> [0.35, 0.6] -> [0.45, 0.7] -> [0.55, 0.85])
+  // Lebar dikurangi (sebelumnya: [90, 170] mobile / [120, 250] desktop)
+  const WIDTH_RANGE = isSmallScreen ? [50, 100] : [70, 140]; // lebar blob (px)
+  // Tinggi dikurangi (sebelumnya: [240, 460] mobile / [320, 660] desktop)
+  const HEIGHT_RANGE = isSmallScreen ? [140, 270] : [180, 380]; // tinggi blob (px) -> lonjong
+  // Opasitas ditingkatkan kembali untuk mencerahkan kilau (riwayat: [0.5, 0.8] -> [0.35, 0.6] -> [0.45, 0.7] -> [0.55, 0.85])
   const OPACITY_RANGE = [0.55, 0.85];
   const DURATION_RANGE = [9, 14]; // detik per kenaikan
   const pink =
@@ -40,7 +40,7 @@
 
   const random = gsap.utils.random;
 
-  // start penugasan color 
+  // start penugasan warna 
   const colorList = [];
   const shuffledColors = gsap.utils.shuffle(BASE_COLORS.slice());
   for (let i = 0; i < BLOB_COUNT; i++) {
@@ -51,7 +51,7 @@
   if (greenIndex === blueIndex) greenIndex = (greenIndex + 1) % BLOB_COUNT;
   colorList[blueIndex] = BLUE;
   colorList[greenIndex] = GREEN;
-  // end penugasan color
+  // end penugasan warna
 
   // start Pembuatan blob 
   const blobs = [];
@@ -66,7 +66,7 @@
     const height = random(HEIGHT_RANGE[0], HEIGHT_RANGE[1]);
     const color = colorList[i];
 
-    // Horizontal spread
+    // Penyebaran horizontal
     const spread = i / Math.max(BLOB_COUNT - 1, 1);
     const left = -5 + spread * 110 + random(-6, 6);
 
@@ -91,20 +91,20 @@
   }
   // end Pembuatan blob 
 
-  // start draw (per-frame rendering) 
+  // start draw (rendering per frame) 
   const draw = (time) => {
     const currentHeight = containerHeight;
     for (let i = 0; i < blobs.length; i++) {
       const blob = blobs[i];
       const progress = (((time / blob.duration + blob.startOffset) % 1) + 1) % 1;
 
-      // Center moves from the bottom of the hero to the top
+      // Bagian tengah bergerak dari bawah hero ke atas hero
       const yStart = currentHeight + blob.height;
       const yEnd = -blob.height;
       const y = yStart + (yEnd - yStart) * progress;
       const x = Math.sin(time * blob.swayX + blob.phaseX) * blob.amplitudeX;
 
-      // Fade: rises quickly from below, fades out slowly near the top
+      // Fade: muncul cepat dari bawah, memudar pelan di dekat atas
       const fadeIn = Math.min(progress / 0.12, 1);
       const fadeOut = 1 - Math.pow(progress, 1.5);
       const envelope = Math.min(fadeIn, fadeOut);
@@ -113,14 +113,14 @@
       blob.element.style.opacity = (envelope * blob.opacity).toFixed(3);
     }
   };
-  // END SECTION: Draw 
+  // end draw 
 
-  // Initial render (also the static view for reduced-motion users)
+  // Render awal (juga tampilan statis untuk pengguna reduced-motion)
   draw(0);
 
   if (reduceMotion) return;
 
-  // SECTION: Animation loop 
+  // start animation loop 
   let elapsedTime = 0;
   let lastTime = performance.now();
   let isVisible = true;
@@ -137,9 +137,9 @@
   window.addEventListener("resize", () => {
     containerHeight = container.offsetHeight || window.innerHeight;
   });
-  // END SECTION: Animation loop 
+  // end animation loop 
 
-  //  SECTION: Pause when off-screen 
+  // start pause saat glow di luar viewport 
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -150,7 +150,7 @@
     );
     observer.observe(container);
   }
-  // Pause when off-screen 
+  // end pause saat glow di luar viewport 
 
   gsap.ticker.add(animate);
 })();
