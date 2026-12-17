@@ -22,7 +22,7 @@
 
 .ebook-section h1 {
   font-family: var(--font-nunito);
-  font-weight: 600;
+  font-weight: 700;
   font-size: clamp(2rem, 5vw, 55px);
   margin-bottom: 12px;
   color: var(--putih);
@@ -34,7 +34,7 @@
 
 .ebook-section p {
   font-family: var(--font-code);
-  font-weight: 300;
+  font-weight: 4  00;
   font-size: 16px;
   max-width: 900px;
   color: var(--putih);
