@@ -159,15 +159,12 @@ header {
 }
 
 /* hero img */
-.img-hero {
+/* .img-hero {
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
   gap: 40px;
   padding-inline: 4rem;
-  /* margin-top: 10rem; */
-  /* background-color: #6333b0ad; */
-  /* background-color: #662fbfad; */
   margin-top: 4rem;
   background-color: rgb(255 255 255 / 0.06);
   border: 1px solid rgb(255 255 255 / 0.14);
@@ -202,7 +199,22 @@ header {
   font-family: var(--font-code);
   font-weight: 500;
   font-size: 1.1rem;
+} */
+
+.img-home {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin-inline: auto;
+  margin-top: 3rem;
 }
+
+.img-home img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 
 .dot-left {
   position: absolute;
