@@ -930,7 +930,7 @@ header {
 
 /* partner start */
 .partner-section {
-  padding: 3rem 3rem;
+  padding-top: 4rem;
 }
 
 .partner-header {
@@ -939,6 +939,8 @@ header {
   justify-content: center;
   align-items: center;
   gap: 1rem;
+  margin-bottom: 6rem;
+  padding-inline: 2rem;
 }
 
 .partner-header h6 {
@@ -956,4 +958,78 @@ header {
 }
 
 
+/* [DIUBAH] header section partner yang sudah ada, sebelumnya belum ada style */
+
+
+/* [DIUBAH] grid logo 3 kolom, tanpa gap: sel menyambung jadi satu tabel */
+.partner-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: stretch;
+  justify-items: center;
+  /* [DIUBAH] border luar grid hanya atas & bawah; kiri-kanan memakai border .main-container sendiri */
+  border-top: 1px solid var(--warna-line);
+  border-bottom: 1px solid var(--warna-line);
+  gap: 0;
+}
+
+.partner-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 1.5rem 1rem;
+  /* [DIUBAH] border hanya kanan & bawah (mengikuti pola .kelebihan-content),
+     jadi antar-sel terbentuk satu garis, bukan border rangkap dua */
+  border-right: 1px solid var(--warna-line);
+  border-bottom: 1px solid var(--warna-line);
+  box-sizing: border-box;
+  gap: 0.75rem;
+  color: var(--abu-abu);
+  font-family: var(--font-nunito);
+  font-weight: 700;
+  font-size: 1.25rem;
+  opacity: 0.65;
+  transition:
+    color 0.25s ease,
+    opacity 0.25s ease,
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+/* [DIUBAH] kolom terakhir (item 3, 6, 9) tidak perlu border kanan */
+.partner-logo:nth-child(3n) {
+  border-right: none;
+}
+
+/* [DIUBAH] baris terakhir (item 7, 8, 9) tidak perlu border bawah */
+.partner-logo:nth-child(n + 7) {
+  border-bottom: none;
+}
+
+.partner-logo i {
+  font-size: 1.75rem;
+}
+
+.partner-logo:hover {
+  /* [DIUBAH] border menyala mint saat hover (tanpa geser posisi, supaya sel tetap menyambung) */
+  border-color: var(--biru);
+  background-color: rgb(130 255 210 / 0.06);
+  color: var(--putih);
+  opacity: 1;
+}
+
+/* [DIUBAH] siap untuk logo <img> asli nanti: grayscale, berwarna saat hover */
+.partner-logo img {
+  max-height: 2rem;
+  width: auto;
+  filter: grayscale(1);
+  opacity: 0.65;
+}
+
+.partner-logo:hover img {
+  filter: none;
+  opacity: 1;
+}
 /* partner end */

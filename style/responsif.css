@@ -149,6 +149,88 @@
 }
 /* responsif statistik end */
 
+/* [DIUBAH] responsif partner / logo perusahaan start */
+@media (max-width: 768px) {
+  /* [DIUBAH] tetap full width: padding hanya atas/bawah */
+  .partner-section {
+    padding: 3rem 0;
+  }
+
+  .partner-header {
+    padding-inline: 1.5rem;
+  }
+
+  .partner-header h6 {
+    font-size: 2rem;
+  }
+
+  .partner-header p {
+    max-width: 90%;
+    font-size: 0.9rem;
+  }
+
+  .partner-logo {
+    font-size: 1.05rem;
+  }
+}
+
+@media (max-width: 480px) {
+  /* [DIUBAH] tetap full width: padding hanya atas/bawah */
+  .partner-section {
+    padding: 2.5rem 0;
+  }
+
+  .partner-header {
+    padding-inline: 1rem;
+  }
+
+  .partner-header h6 {
+    font-size: 1.6rem;
+  }
+
+  .partner-header p {
+    max-width: 100%;
+    font-size: 0.8rem;
+  }
+
+  /* [DIUBAH] grid turun jadi 2 kolom di mobile, tetap tanpa gap */
+  .partner-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0;
+  }
+
+  .partner-logo {
+    /* [DIUBAH] padding kotak logo dikecilkan di mobile */
+    padding: 1rem 0.5rem;
+    font-size: 0.95rem;
+    gap: 0.5rem;
+  }
+
+  /* [DIUBAH] penyesuaian border untuk 2 kolom: kelipatan 3 bukan kolom terakhir lagi */
+  .partner-logo:nth-child(3n) {
+    border-right: 1px solid var(--warna-line);
+  }
+
+  .partner-logo:nth-child(even) {
+    border-right: none;
+  }
+
+  /* [DIUBAH] baris terakhir sekarang hanya item ke-9 */
+  .partner-logo:nth-child(n + 7) {
+    border-bottom: 1px solid var(--warna-line);
+  }
+
+  .partner-logo:nth-child(9) {
+    border-right: none;
+    border-bottom: none;
+  }
+
+  .partner-logo i {
+    font-size: 1.4rem;
+  }
+}
+/* [DIUBAH] responsif partner / logo perusahaan end */
+
 /* reponsif about start */
 @media (max-width: 768px) {
   .about-title h3 {
