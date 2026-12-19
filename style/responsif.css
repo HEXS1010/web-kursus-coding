@@ -18,6 +18,21 @@
 /* responsif announcement-bar end */
 
 /* responsif hero start */
+/* hero: teks & gambar ditumpuk di tablet/mobile */
+@media (max-width: 1024px) {
+  .layout-header {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding-inline: 1.5rem;
+  }
+
+  .img-home {
+    width: 100%;
+    max-width: 640px;
+    margin-inline: auto;
+  }
+}
+
 @media (max-width: 768px) {
   .main-container {
     max-width: 700px;
@@ -61,6 +76,10 @@
 @media (max-width: 480px) {
   .hero-section {
     padding-top: 1.5rem;
+  }
+
+  .layout-header {
+    padding-inline: 0;
   }
 
   .title-hero {

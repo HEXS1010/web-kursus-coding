@@ -50,10 +50,11 @@ header {
 
 .layout-header {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: 1.05fr 0.95fr;
   align-items: center;
-  gap: 1rem;
+  gap: 3rem;
   padding-inline: 3rem;
+  width: 100%;
 }
 
 .title-left {
@@ -67,8 +68,7 @@ header {
 .title-left h1 {
   font-family: var(--font-nunito);
   font-weight: 600;
-  /* font-size: clamp(2rem, 5vw, 55px); */
-  font-size: 3rem;
+  font-size: clamp(2.25rem, 4.2vw, 3rem);
   /* margin-bottom: 15px; */
   color: var(--putih);
   line-height: 1.15;
@@ -84,31 +84,22 @@ header {
   width: 100%;
 } */
 
-.title-right {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  /* justify-content: center; */
-}
-
-.title-right > p {
+.hero-desc {
   font-family: var(--font-code);
   font-weight: 400;
   font-size: 1.1rem;
-  /* max-width: 70%; */
   line-height: 1.6;
   color: var(--abu-p);
   text-align: left;
-  margin-top: 4rem;
+  max-width: 52ch;
 }
 
 .hero-button {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 30px;
 }
 
 /* dasar kedua tombol biar konsisten */
@@ -230,15 +221,17 @@ header {
 .img-home {
   position: relative;
   z-index: 1;
-  max-width: 1200px;
-  margin-inline: auto;
-  margin-top: 3rem;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--warna-line);
+  border-radius: 16px;
+  overflow: hidden;
 }
 
 .img-home img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
 }
 
 
