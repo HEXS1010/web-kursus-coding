@@ -1032,9 +1032,8 @@ header {
 }
 
 .partner-logo:hover {
-  /* [DIUBAH] border menyala mint saat hover (tanpa geser posisi, supaya sel tetap menyambung) */
-  border-color: var(--biru);
-  background-color: rgb(130 255 210 / 0.06);
+  /* tanpa glow hijau: logo putih + efek push saja */
+  box-shadow: none;
   color: var(--putih);
   opacity: 1;
 }
