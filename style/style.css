@@ -1054,7 +1054,7 @@ header {
 }
 
 .partner-logo:hover img {
-  filter: none;
+  filter: brightness(0) invert(1); /* logo jadi putih saat hover */
   opacity: 1;
   transform: translateY(2px) scale(0.94); /* efek push/tertekan saat hover */
 }
