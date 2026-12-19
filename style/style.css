@@ -1047,10 +1047,15 @@ header {
   object-fit: contain;
   filter: grayscale(1);
   opacity: 0.65;
+  transition:
+    transform 0.25s ease,
+    filter 0.25s ease,
+    opacity 0.25s ease;
 }
 
 .partner-logo:hover img {
   filter: none;
   opacity: 1;
+  transform: translateY(2px) scale(0.94); /* efek push/tertekan saat hover */
 }
 /* partner end */
