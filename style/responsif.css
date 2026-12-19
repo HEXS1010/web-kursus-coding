@@ -239,7 +239,9 @@
     border-bottom: 1px solid var(--warna-line);
   }
 
+  /* item terakhir mengambil sisa kolom: tidak ada celah kosong di baris akhir */
   .partner-logo:nth-child(9) {
+    grid-column: 1 / -1;
     border-right: none;
     border-bottom: none;
   }
