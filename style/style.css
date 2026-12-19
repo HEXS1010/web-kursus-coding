@@ -1041,8 +1041,10 @@ header {
 
 /* [DIUBAH] siap untuk logo <img> asli nanti: grayscale, berwarna saat hover */
 .partner-logo img {
-  max-height: 2rem;
-  width: auto;
+  width: 11rem;
+  max-width: 100%;
+  height: 2rem;
+  object-fit: contain;
   filter: grayscale(1);
   opacity: 0.65;
 }
