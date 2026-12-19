@@ -976,11 +976,6 @@ header {
   color: var(--abu-p);
 }
 
-
-/* [DIUBAH] header section partner yang sudah ada, sebelumnya belum ada style */
-
-
-/* [DIUBAH] grid logo 3 kolom, tanpa gap: sel menyambung jadi satu tabel */
 .partner-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1011,12 +1006,10 @@ header {
     background-color 0.25s ease;
 }
 
-/* [DIUBAH] kolom terakhir (item 3, 6, 9) tidak perlu border kanan */
 .partner-logo:nth-child(3n) {
   border-right: none;
 }
 
-/* [DIUBAH] baris terakhir (item 7, 8, 9) tidak perlu border bawah */
 .partner-logo:nth-child(n + 7) {
   border-bottom: none;
 }
@@ -1030,7 +1023,7 @@ header {
 .partner-logo img {
   width: 18rem;
   max-width: 100%;
-  height: 3.5rem;
+  height: 3rem;
   object-fit: contain;
   filter: grayscale(1);
   opacity: 0.65;
@@ -1041,8 +1034,8 @@ header {
 }
 
 .partner-logo:hover img {
-  filter: brightness(0) invert(1); /* logo jadi putih saat hover */
+  filter: brightness(0) invert(1);
   opacity: 1;
-  transform: translateY(2px) scale(0.94); /* efek push/tertekan saat hover */
+  transform: translateY(2px) scale(0.94); 
 }
 /* partner end */
