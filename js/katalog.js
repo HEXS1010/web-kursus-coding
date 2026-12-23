@@ -30,11 +30,25 @@
 
   const POPULER = ["javascript", "python", "html", "php"];
   const LAINNYA = ["css", "java", "sql", "c++"];
+
+  // ikon per bahasa (Font Awesome)
+  const IKON = {
+    html: "fa-brands fa-html5",
+    css: "fa-brands fa-css3-alt",
+    javascript: "fa-brands fa-js",
+    python: "fa-brands fa-python",
+    php: "fa-brands fa-php",
+    java: "fa-brands fa-java",
+    sql: "fa-solid fa-database",
+    "c++": "fa-solid fa-code",
+  };
   // end data
 
   // start render
-  const kotakBahasa = (bahasa) =>
-    `<button class="katalog-box" data-bahasa="${bahasa}">${bahasa}</button>`;
+  const kotakBahasa = (bahasa) => `
+    <button class="katalog-box" data-bahasa="${bahasa}">
+      <i class="${IKON[bahasa]}" aria-hidden="true"></i> ${bahasa}
+    </button>`;
 
   const kartu = (id) => `
     <article class="katalog-kursus">
