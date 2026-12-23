@@ -37,13 +37,13 @@
   gap: 0.5rem;
   padding: 1.25rem 1rem;
   border-right: 1px solid var(--hitam);
+  background-color: var(--abu-p);
 }
 
 .katalog-menu-item {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
+  gap: 0.6rem;
   padding: 0.75rem 1rem;
   border: 1px solid var(--hitam);
   border-radius: 10px;
@@ -65,6 +65,16 @@
 .katalog-menu-item.is-active {
   background-color: var(--hitam);
   color: var(--putih);
+}
+
+/* ikon di samping label menu */
+.katalog-menu-item i {
+  font-size: 0.9rem;
+}
+
+.katalog-menu-label {
+  flex: 1;
+  text-align: left;
 }
 
 /* segitiga menghadap kanan */
