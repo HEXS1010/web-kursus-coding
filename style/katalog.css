@@ -144,8 +144,8 @@
 
 .katalog-box:hover {
   background-color: #f1f1f1;
-  border-color: var(--biru);
-  color: var(--biru);
+  border-color: #2563eb; /* biru terang: border */
+  color: #2563eb; /* biru terang: teks + ikon */
 }
 
 /* kartu kursus */
