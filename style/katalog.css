@@ -58,15 +58,15 @@
     color 0.2s ease;
 }
 
-/* hover halus: hanya penanda bisa diklik */
+/* hover halus: hanya penanda bisa diklik, lebih tipis dari aktif */
 .katalog-menu-item:hover {
-  background-color: #f3f3f3;
+  background-color: #fafafa;
 }
 
-/* yang diklik tetap paling menonjol */
+/* yang diklik tetap paling menonjol: ungu muda lembut */
 .katalog-menu-item.is-active {
-  background-color: var(--putih); /* penuh sampai pinggir kotak */
-  color: #2563eb;
+  background-color: #f5f3ff;
+  color: var(--ungu);
 }
 
 /* ikon di samping label menu */
@@ -90,7 +90,7 @@
 }
 
 .katalog-menu-item.is-active .katalog-segitiga {
-  border-left-color: #2563eb;
+  border-left-color: var(--ungu);
 }
 
 /* kolom kanan: konten yang berganti */
@@ -163,8 +163,8 @@
 
 .katalog-box:hover {
   /* background-color: var(--soft); */
-  border-color: #2563eb;
-  color: #2563eb;
+  border-color: var(--ungu);
+  color: var(--ungu);
 }
 
 /* kartu kursus */
