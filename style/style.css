@@ -49,6 +49,42 @@ header {
   height: 600px;
 }
 
+/* teks di atas mosaic */
+.hero-mosaic-content {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1.25rem;
+  padding-inline: 2rem;
+  text-align: center;
+  pointer-events: none; /* biarkan canvas tetap bisa diakses */
+}
+
+.hero-mosaic-content a {
+  pointer-events: auto;
+}
+
+.hero-mosaic-content h1 {
+  font-family: var(--font-nunito);
+  font-weight: 600;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 1.15;
+  color: var(--putih);
+  max-width: 20ch;
+}
+
+.hero-mosaic-content p {
+  font-family: var(--font-code);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--abu-p);
+  max-width: 55ch;
+}
+
 #mosaic {
   display: block;
   position: relative;
