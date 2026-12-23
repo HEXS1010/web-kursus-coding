@@ -61,7 +61,7 @@ header {
   align-items: center;
   gap: 1.5rem;
   width: 100%;
-  padding: 7rem 2rem 5rem;
+  padding: 10rem 2rem 7rem;
   text-align: center;
   pointer-events: none; /* biarkan canvas tetap bisa diakses */
 }
@@ -69,7 +69,8 @@ header {
 /* media di bawah teks (foto dulu, nanti gif) */
 .mosaic-media {
   display: block;
-  width: min(780px, 100%);
+  width: min(1280px, 100%);
+  margin-top: 5rem;
   border-radius: 16px;
   border: 1px solid rgb(255 255 255 / 0.15);
   box-shadow: 0 20px 50px rgb(0 0 0 / 0.4);
