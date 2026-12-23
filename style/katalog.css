@@ -6,8 +6,8 @@
   left: 0;
   z-index: 200;
   display: grid;
-  grid-template-columns: 15rem 1fr;
-  width: min(1150px, calc(100vw - 3rem));
+  grid-template-columns: 20rem 1fr;
+  width: min(1350px, calc(100vw - 3rem));
   margin-top: 10px;
   background-color: var(--putih);
   color: var(--hitam);
@@ -95,8 +95,8 @@
 /* kolom kanan: konten yang berganti */
 .katalog-content {
   padding: 1.25rem 1.5rem;
-  min-height: 26rem;
-  max-height: 75vh;
+  min-height: 32rem;
+  max-height: 80vh;
   overflow-y: auto;
 }
 
@@ -124,16 +124,16 @@
 .katalog-box {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
-  padding: 0.6rem 0.5rem;
+  justify-content: flex-start;
+  gap: 0.6rem;
+  padding: 0.8rem 1rem;
   border: 1px solid var(--hitam);
   border-radius: 10px;
   background-color: var(--putih);
   color: var(--hitam);
   font-family: var(--font-nunito);
   font-weight: 700;
-  font-size: 0.8rem;
+  font-size: 0.95rem;
   text-transform: uppercase;
   cursor: pointer;
   transition:
@@ -219,8 +219,8 @@
   }
 
   .katalog-box {
-    padding: 0.45rem 0.25rem;
-    font-size: 0.68rem;
+    padding: 0.6rem 0.5rem;
+    font-size: 0.75rem;
   }
 
   .katalog-kursus-grid {
