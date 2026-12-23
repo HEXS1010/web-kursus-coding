@@ -7,7 +7,7 @@
 /* announcement-bar start */
 header {
   position: sticky;
-  top: -45px;
+  top: -55px;
   z-index: 999;
 }
 
@@ -15,16 +15,27 @@ header {
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: var(--ungu);
-  height: 45px;
+  gap: 1rem;
+  background-color: var(--kuning);
+  height: 55px;
   padding-block: 20px;
 }
 
 .announcement-bar > p {
   font-family: var(--font-code);
-  font-size: 14px;
-  color: var(--putih);
+  font-size: 1.1rem;
+  color: var(--hitam);
   font-weight: 400;
+}
+
+.announ-button {
+  padding: 10px 20px;
+  background-color: var(--hitam);
+  color: var(--putih);
+  border: none;
+  font-family: var(--font-code);
+  font-weight: 600;
+  font-size: 16px;
 }
 /* announcement-bar end */
 /* header end */
