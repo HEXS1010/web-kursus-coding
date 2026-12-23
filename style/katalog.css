@@ -36,7 +36,7 @@
   flex-direction: column;
   gap: 0.5rem;
   padding: 1.25rem 1rem;
-  background-color: var(--soft);
+  background-color: var(--putih);
 }
 
 .katalog-menu-item {
@@ -60,10 +60,10 @@
     color 0.2s ease;
 }
 
-.katalog-menu-item:hover,
+/* hanya yang diklik (aktif) yang diberi gaya, tanpa efek hover */
 .katalog-menu-item.is-active {
-  background-color: var(--hitam);
-  color: var(--putih);
+  background-color: var(--abu-abu-muda);
+  color: var(--ungu);
 }
 
 /* ikon di samping label menu */
@@ -86,9 +86,8 @@
   border-left: 7px solid var(--hitam);
 }
 
-.katalog-menu-item:hover .katalog-segitiga,
 .katalog-menu-item.is-active .katalog-segitiga {
-  border-left-color: var(--putih);
+  border-left-color: var(--ungu);
 }
 
 /* kolom kanan: konten yang berganti */
