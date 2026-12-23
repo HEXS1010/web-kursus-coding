@@ -51,7 +51,11 @@ header {
 
 #mosaic {
   display: block;
-  width: 100%;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100vw; /* full lebar layar, tidak dibatasi main-container */
+  max-width: none;
   height: 100%;
   -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent);
   mask-image: linear-gradient(to bottom, #000 30%, transparent);
