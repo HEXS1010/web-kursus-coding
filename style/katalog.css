@@ -45,15 +45,13 @@
   gap: 0.6rem;
   padding: 0.75rem 1rem;
   border: none;
-  border-radius: 10px;
   background-color: var(--putih);
   color: var(--hitam);
-  font-family: var(--font-nunito);
-  font-weight: 800;
-  font-size: 0.8rem;
+  font-family: var(--font-code);
+  font-weight: 700;
+  font-size: 1.2rem;
   letter-spacing: 0.02em;
   text-align: left;
-  text-transform: uppercase;
   cursor: pointer;
   transition:
     background-color 0.2s ease,
@@ -68,7 +66,7 @@
 
 /* ikon di samping label menu */
 .katalog-menu-item i {
-  font-size: 0.9rem;
+  font-size: 1.1rem;
 }
 
 .katalog-menu-label {
