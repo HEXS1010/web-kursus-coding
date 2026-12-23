@@ -66,7 +66,7 @@
 /* yang diklik tetap paling menonjol */
 .katalog-menu-item.is-active {
   background-color: var(--putih); /* penuh sampai pinggir kotak */
-  color: var(--ungu);
+  color: #2563eb;
 }
 
 /* ikon di samping label menu */
@@ -90,7 +90,7 @@
 }
 
 .katalog-menu-item.is-active .katalog-segitiga {
-  border-left-color: var(--ungu);
+  border-left-color: #2563eb;
 }
 
 /* kolom kanan: konten yang berganti */
@@ -163,8 +163,8 @@
 
 .katalog-box:hover {
   /* background-color: var(--soft); */
-  border-color: #7C3AED; 
-  color: #7C3AED; 
+  border-color: #2563eb;
+  color: #2563eb;
 }
 
 /* kartu kursus */
