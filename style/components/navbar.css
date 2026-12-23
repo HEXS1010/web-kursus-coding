@@ -6,13 +6,13 @@
   padding-inline: 5rem;
   font-family: var(--font-des);
   /* background-color: var(--hitam); */
-  background-color: rgba(13, 2, 34, 0.14);
-  backdrop-filter: blur(12px);
+  background-color: var(--biru);
+  /* backdrop-filter: blur(12px); */
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 2rem;
-  border-block: 1px solid var(--hitam);
+  border-block: 1px solid var(--putih);
 }
 
 .navbar img {
