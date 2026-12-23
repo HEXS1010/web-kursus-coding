@@ -7,7 +7,7 @@
   z-index: 200;
   display: grid;
   grid-template-columns: 15rem 1fr;
-  width: min(1050px, calc(100vw - 3rem));
+  width: min(1150px, calc(100vw - 3rem));
   margin-top: 10px;
   background-color: var(--putih);
   color: var(--hitam);
@@ -95,6 +95,7 @@
 /* kolom kanan: konten yang berganti */
 .katalog-content {
   padding: 1.25rem 1.5rem;
+  min-height: 26rem;
   max-height: 75vh;
   overflow-y: auto;
 }
@@ -198,6 +199,7 @@
   }
 
   .katalog-content {
+    min-height: 0;
     max-height: none;
   }
 }
