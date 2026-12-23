@@ -62,7 +62,8 @@
 
 /* hanya yang diklik (aktif) yang diberi gaya, tanpa efek hover */
 .katalog-menu-item.is-active {
-  background-color: var(--abu-abu-muda);
+  background-color: var(--abu-abu-muda); /* penuh sampai pinggir kotak */
+  border-color: transparent;
   color: var(--ungu);
 }
 
