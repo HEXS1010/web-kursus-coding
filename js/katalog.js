@@ -58,6 +58,8 @@
 
   const tampilBahasa = () => {
     content.innerHTML = `
+      <h4 class="title-topik">Kursus Topik</h4>
+      <p>Jelajahi kursus gratis maupun berbayar, pilih kursus sesuai minat anda lewat bahasa pemrograman atau menu Kursus Lengkap.</p>
       <h4>Bahasa Pemrograman Populer</h4>
       <div class="katalog-bahasa-grid">${POPULER.map(kotakBahasa).join("")}</div>
       <h4>Lainnya</h4>

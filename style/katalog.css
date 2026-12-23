@@ -94,7 +94,7 @@
 /* kolom kanan: konten yang berganti */
 .katalog-content {
   padding: 1.25rem 1.5rem;
-  min-height: 32rem;
+  min-height: 40rem;
   max-height: 80vh;
   overflow-y: auto;
 }
@@ -104,8 +104,27 @@
   margin-bottom: 0.75rem;
   font-family: var(--font-code);
   font-size: 1.2rem;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.03em;
+}
+
+.katalog-content h4.title-topik {
+  margin-top: 5rem;
+  /* margin-bottom: 3rem; */
+  font-family: var(--font-code);
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.katalog-content p {
+  margin-top: 1rem;
+  margin-bottom: 2rem;
+  font-family: var(--font-des);
+  font-size: 1.1rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  max-width: 80%;
 }
 
 .katalog-content h4:first-child {
