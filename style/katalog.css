@@ -9,7 +9,7 @@
   grid-template-columns: 20rem 1fr;
   width: min(1350px, calc(100vw - 3rem));
   margin-top: 10px;
-  background-color: var(--putih);
+  background-color: var(--soft-cream);
   color: var(--hitam);
   border: 1px solid var(--hitam);
   border-radius: 16px;
@@ -36,7 +36,7 @@
   flex-direction: column;
   gap: 0.5rem;
   padding-top: 1.25rem;
-  background-color: var(--putih);
+  border-right: 1px solid black;
 }
 
 .katalog-menu-item {
@@ -45,7 +45,7 @@
   gap: 0.6rem;
   padding: 0.75rem 1rem;
   border: none;
-  background-color: var(--putih);
+  background-color: transparent;
   color: var(--hitam);
   font-family: var(--font-code);
   font-weight: 700;
@@ -58,9 +58,14 @@
     color 0.2s ease;
 }
 
-/* hanya yang diklik (aktif) yang diberi gaya, tanpa efek hover */
+/* hover halus: hanya penanda bisa diklik */
+.katalog-menu-item:hover {
+  background-color: #f3f3f3;
+}
+
+/* yang diklik tetap paling menonjol */
 .katalog-menu-item.is-active {
-  background-color: var(--abu-abu-muda); /* penuh sampai pinggir kotak */
+  background-color: var(--putih); /* penuh sampai pinggir kotak */
   color: var(--ungu);
 }
 
@@ -143,7 +148,7 @@
   padding: 0.9rem 1.1rem;
   border: 1px solid var(--hitam);
   border-radius: 10px;
-  background-color: var(--putih);
+  background-color: transparent;
   color: var(--hitam);
   font-family: var(--font-code);
   font-weight: 500;
@@ -157,7 +162,7 @@
 }
 
 .katalog-box:hover {
-  background-color: var(--soft);
+  /* background-color: var(--soft); */
   border-color: #7C3AED; 
   color: #7C3AED; 
 }
