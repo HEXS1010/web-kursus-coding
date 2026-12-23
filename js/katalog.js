@@ -1,8 +1,7 @@
 (() => {
-  const grid = document.querySelector("#katalogGrid");
-  const side = document.querySelector(".katalog-side");
+  const menu = document.querySelector(".katalog-menu");
   const content = document.querySelector("#katalogContent");
-  if (!grid || !side || !content) return;
+  if (!menu || !content) return;
 
   // start data
   const KURSUS = {
@@ -34,8 +33,8 @@
   // end data
 
   // start render
-  const chip = (bahasa) =>
-    `<button class="katalog-chip" data-bahasa="${bahasa}">${bahasa}</button>`;
+  const kotakBahasa = (bahasa) =>
+    `<button class="katalog-box" data-bahasa="${bahasa}">${bahasa}</button>`;
 
   const kartu = (id) => `
     <article class="katalog-kursus">
@@ -43,15 +42,15 @@
       <h5>${KURSUS[id].judul}</h5>
     </article>`;
 
-  const renderAwal = () => {
+  const tampilBahasa = () => {
     content.innerHTML = `
       <h4>Bahasa Pemrograman Populer</h4>
-      <div class="katalog-chip-grid">${POPULER.map(chip).join("")}</div>
+      <div class="katalog-bahasa-grid">${POPULER.map(kotakBahasa).join("")}</div>
       <h4>Lainnya</h4>
-      <div class="katalog-chip-grid">${LAINNYA.map(chip).join("")}</div>`;
+      <div class="katalog-bahasa-grid">${LAINNYA.map(kotakBahasa).join("")}</div>`;
   };
 
-  const renderKursus = (judul, ids) => {
+  const tampilKursus = (judul, ids) => {
     content.innerHTML = `
       <h4>${judul}</h4>
       <div class="katalog-kursus-grid">${ids.map(kartu).join("")}</div>`;
@@ -60,29 +59,28 @@
   // end render
 
   // start interaksi
-  const tampil = (key) => {
-    side.querySelectorAll(".is-active").forEach((el) => el.classList.remove("is-active"));
-    side.querySelector(`[data-kategori="${key}"]`)?.classList.add("is-active");
+  const pilihMenu = (key) => {
+    menu.querySelectorAll(".is-active").forEach((el) => el.classList.remove("is-active"));
+    menu.querySelector(`[data-menu="${key}"]`)?.classList.add("is-active");
 
     if (key === "lengkap") {
-      renderKursus("Kursus Lengkap", Object.keys(KURSUS));
+      tampilKursus("Kursus Lengkap", Object.keys(KURSUS));
     } else {
-      renderKursus(key, BAHASA[key] || []);
+      tampilBahasa();
     }
   };
 
-  // klik kotak bahasa atau "Kursus Lengkap" (seluruh kolom kiri)
-  side.addEventListener("click", (e) => {
-    const box = e.target.closest("[data-kategori]");
-    if (box) tampil(box.dataset.kategori);
+  menu.addEventListener("click", (e) => {
+    const item = e.target.closest("[data-menu]");
+    if (item) pilihMenu(item.dataset.menu);
   });
 
-  // klik chip bahasa di panel kanan
+  // klik kotak bahasa di content kanan
   content.addEventListener("click", (e) => {
-    const bahasa = e.target.closest("[data-bahasa]");
-    if (bahasa) tampil(bahasa.dataset.bahasa);
+    const box = e.target.closest("[data-bahasa]");
+    if (box) tampilKursus(box.dataset.bahasa, BAHASA[box.dataset.bahasa] || []);
   });
   // end interaksi
 
-  renderAwal();
+  pilihMenu("bahasa");
 })();

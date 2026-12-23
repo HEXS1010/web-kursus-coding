@@ -6,7 +6,7 @@
   left: 0;
   z-index: 200;
   display: grid;
-  grid-template-columns: 55fr 45fr;
+  grid-template-columns: 15rem 1fr;
   width: min(1050px, calc(100vw - 3rem));
   margin-top: 10px;
   background-color: var(--putih);
@@ -30,48 +30,30 @@
   pointer-events: auto;
 }
 
-/* kolom kiri: daftar bahasa berbentuk kotak-kotak */
-.katalog-side {
-  padding: 1.25rem 1.5rem;
+/* kolom kiri: menu label saja */
+.katalog-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.25rem 1rem;
   border-right: 1px solid var(--hitam);
 }
 
-.katalog-judul {
+.katalog-menu-item {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 0.5rem;
-  margin-bottom: 1rem;
-  font-family: var(--font-nunito);
-  font-size: 0.95rem;
-  font-weight: 800;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-}
-
-/* segitiga menghadap kanan */
-.katalog-segitiga {
-  width: 0;
-  height: 0;
-  border-top: 5px solid transparent;
-  border-bottom: 5px solid transparent;
-  border-left: 7px solid var(--hitam);
-}
-
-.katalog-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.6rem;
-}
-
-.katalog-box {
-  padding: 0.55rem 0.4rem;
+  padding: 0.75rem 1rem;
   border: 1px solid var(--hitam);
   border-radius: 10px;
   background-color: var(--putih);
   color: var(--hitam);
   font-family: var(--font-nunito);
-  font-weight: 700;
+  font-weight: 800;
   font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  text-align: left;
   text-transform: uppercase;
   cursor: pointer;
   transition:
@@ -79,16 +61,25 @@
     color 0.2s ease;
 }
 
-.katalog-box:hover,
-.katalog-box.is-active {
+.katalog-menu-item:hover,
+.katalog-menu-item.is-active {
   background-color: var(--hitam);
   color: var(--putih);
 }
 
-.katalog-lengkap {
-  width: 100%;
-  margin-top: 1rem;
-  border-radius: 10px;
+/* segitiga menghadap kanan */
+.katalog-segitiga {
+  flex-shrink: 0;
+  width: 0;
+  height: 0;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 7px solid var(--hitam);
+}
+
+.katalog-menu-item:hover .katalog-segitiga,
+.katalog-menu-item.is-active .katalog-segitiga {
+  border-left-color: var(--putih);
 }
 
 /* kolom kanan: konten yang berganti */
@@ -104,29 +95,30 @@
   font-family: var(--font-nunito);
   font-size: 1rem;
   font-weight: 800;
-  text-transform: uppercase;
   letter-spacing: 0.03em;
+  text-transform: uppercase;
 }
 
 .katalog-content h4:first-child {
   margin-top: 0;
 }
 
-.katalog-chip-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+/* grid bahasa pemrograman: 3 kolom */
+.katalog-bahasa-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
 }
 
-.katalog-chip {
-  padding: 0.45rem 0.9rem;
+.katalog-box {
+  padding: 0.6rem 0.5rem;
   border: 1px solid var(--hitam);
-  border-radius: 999px;
+  border-radius: 10px;
   background-color: var(--putih);
   color: var(--hitam);
   font-family: var(--font-nunito);
-  font-weight: 600;
-  font-size: 0.75rem;
+  font-weight: 700;
+  font-size: 0.8rem;
   text-transform: uppercase;
   cursor: pointer;
   transition:
@@ -134,11 +126,12 @@
     color 0.2s ease;
 }
 
-.katalog-chip:hover {
+.katalog-box:hover {
   background-color: var(--hitam);
   color: var(--putih);
 }
 
+/* kartu kursus */
 .katalog-kursus-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -165,7 +158,7 @@
   color: var(--hitam);
 }
 
-/* mobile: panel menumpuk di bawah menu, satu kolom */
+/* mobile: panel menumpuk satu kolom */
 @media (max-width: 1023px) {
   .katalog-panel {
     position: static;
@@ -179,9 +172,15 @@
     max-height: 2000px;
   }
 
-  .katalog-side {
+  .katalog-menu {
+    flex-direction: row;
     border-right: none;
     border-bottom: 1px solid var(--hitam);
+  }
+
+  .katalog-menu-item {
+    flex: 1;
+    justify-content: center;
   }
 
   .katalog-content {
@@ -189,20 +188,27 @@
   }
 }
 
-/* kotak bahasa tetap 3 kolom, hanya mengecil di layar sempit */
+/* layar sempit: kotak bahasa tetap 3 kolom, hanya mengecil */
 @media (max-width: 480px) {
-  .katalog-side,
+  .katalog-menu {
+    flex-direction: column;
+  }
+
   .katalog-content {
     padding: 1rem;
   }
 
-  .katalog-grid {
+  .katalog-bahasa-grid {
     gap: 0.4rem;
   }
 
   .katalog-box {
     padding: 0.45rem 0.25rem;
     font-size: 0.68rem;
+  }
+
+  .katalog-kursus-grid {
+    grid-template-columns: 1fr;
   }
 }
 /* katalog end */
