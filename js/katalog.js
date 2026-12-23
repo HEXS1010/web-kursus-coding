@@ -28,19 +28,19 @@
     "c++": ["cyber", "network"],
   };
 
-  const POPULER = ["javascript", "python", "html", "php"];
-  const LAINNYA = ["css", "java", "sql", "c++"];
+  const POPULER = ["Javascript", "Python", "HTML", "PHP"];
+  const LAINNYA = ["CSS", "Java", "SQL", "C++"];
 
   // ikon per bahasa (Font Awesome)
   const IKON = {
-    html: "fa-brands fa-html5",
-    css: "fa-brands fa-css3-alt",
-    javascript: "fa-brands fa-js",
-    python: "fa-brands fa-python",
-    php: "fa-brands fa-php",
-    java: "fa-brands fa-java",
-    sql: "fa-solid fa-database",
-    "c++": "fa-solid fa-code",
+    HTML: "fa-brands fa-html5",
+    CSS: "fa-brands fa-css3-alt",
+    Javascript: "fa-brands fa-js",
+    Python: "fa-brands fa-python",
+    PHP: "fa-brands fa-php",
+    Java: "fa-brands fa-java",
+    SQL: "fa-solid fa-database",
+    "C++": "fa-solid fa-code",
   };
   // end data
 
