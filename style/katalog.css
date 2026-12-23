@@ -59,9 +59,9 @@
 }
 
 /* hover halus: hanya penanda bisa diklik, lebih tipis dari aktif */
-.katalog-menu-item:hover {
+/* .katalog-menu-item:hover {
   background-color: #fafafa;
-}
+} */
 
 /* yang diklik tetap paling menonjol: ungu muda lembut */
 .katalog-menu-item.is-active {
