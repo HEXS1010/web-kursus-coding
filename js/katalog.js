@@ -28,26 +28,68 @@
     "c++": ["cyber", "network"],
   };
 
-  const POPULER = ["Javascript", "Python", "HTML", "PHP"];
-  const LAINNYA = ["CSS", "Java", "SQL", "C++"];
+  // semua bahasa masuk grup populer
+  const POPULER = [
+    "javascript",
+    "python",
+    "html",
+    "php",
+    "css",
+    "java",
+    "sql",
+    "c++",
+  ];
 
-  // ikon per bahasa (Font Awesome)
-  const IKON = {
-    HTML: "fa-brands fa-html5",
-    CSS: "fa-brands fa-css3-alt",
-    Javascript: "fa-brands fa-js",
-    Python: "fa-brands fa-python",
-    PHP: "fa-brands fa-php",
-    Java: "fa-brands fa-java",
-    SQL: "fa-solid fa-database",
-    "C++": "fa-solid fa-code",
+  // topik populer -> kursus yang cocok
+  const TOPIK = {
+    cybersecurity: ["cyber"],
+    ai: ["data"],
+    "web design": ["frontend"],
+    cloud: ["cloud"],
+    mobile: ["mobile"],
+    devops: ["devops"],
+    network: ["network"],
   };
+
+  // ikon (Font Awesome)
+  const IKON = {
+    html: "fa-brands fa-html5",
+    css: "fa-brands fa-css3-alt",
+    javascript: "fa-brands fa-js",
+    python: "fa-brands fa-python",
+    php: "fa-brands fa-php",
+    java: "fa-brands fa-java",
+    sql: "fa-solid fa-database",
+    "c++": "fa-solid fa-code",
+    cybersecurity: "fa-solid fa-shield-halved",
+    ai: "fa-solid fa-brain",
+    "web design": "fa-solid fa-pen-ruler",
+    cloud: "fa-solid fa-cloud",
+    mobile: "fa-solid fa-mobile-screen",
+    devops: "fa-solid fa-gears",
+    network: "fa-solid fa-network-wired",
+  };
+
+  // nama tampilan yang kapitalnya khusus
+  const LABEL = {
+    javascript: "JavaScript",
+    html: "HTML",
+    css: "CSS",
+    php: "PHP",
+    sql: "SQL",
+    "c++": "C++",
+    ai: "AI",
+    devops: "DevOps",
+  };
+
+  const label = (key) =>
+    LABEL[key] ?? key.replace(/\b\w/g, (huruf) => huruf.toUpperCase());
   // end data
 
   // start render
-  const kotakBahasa = (bahasa) => `
-    <button class="katalog-box" data-bahasa="${bahasa}">
-      <i class="${IKON[bahasa]}" aria-hidden="true"></i> ${bahasa}
+  const kotakBahasa = (key) => `
+    <button class="katalog-box" data-bahasa="${key}">
+      <i class="${IKON[key]}" aria-hidden="true"></i> ${label(key)}
     </button>`;
 
   const kartu = (id) => `
@@ -62,8 +104,8 @@
       <p>Jelajahi kursus gratis maupun berbayar, pilih kursus sesuai minat anda lewat bahasa pemrograman atau menu Kursus Lengkap.</p>
       <h4>Bahasa Pemrograman Populer</h4>
       <div class="katalog-bahasa-grid">${POPULER.map(kotakBahasa).join("")}</div>
-      <h4>Lainnya</h4>
-      <div class="katalog-bahasa-grid">${LAINNYA.map(kotakBahasa).join("")}</div>`;
+      <h4>Topik Populer</h4>
+      <div class="katalog-bahasa-grid">${Object.keys(TOPIK).map(kotakBahasa).join("")}</div>`;
   };
 
   const tampilKursus = (judul, ids) => {
@@ -91,10 +133,14 @@
     if (item) pilihMenu(item.dataset.menu);
   });
 
-  // klik kotak bahasa di content kanan
+  // klik kotak bahasa/topik di content kanan
   content.addEventListener("click", (e) => {
     const box = e.target.closest("[data-bahasa]");
-    if (box) tampilKursus(box.dataset.bahasa, BAHASA[box.dataset.bahasa] || []);
+    if (!box) return;
+    const key = box.dataset.bahasa;
+    // stop: content dirender ulang, jangan sampai main.js menutup panel
+    e.stopPropagation();
+    tampilKursus(label(key), BAHASA[key] || TOPIK[key] || []);
   });
   // end interaksi
 
