@@ -9,7 +9,7 @@
   grid-template-columns: 20rem 1fr;
   width: min(1350px, calc(100vw - 3rem));
   margin-top: 10px;
-  background-color: var(--soft-cream);
+  background-color: var(--putih);
   color: var(--hitam);
   border: 1px solid var(--hitam);
   border-radius: 16px;
@@ -57,11 +57,6 @@
     background-color 0.2s ease,
     color 0.2s ease;
 }
-
-/* hover halus: hanya penanda bisa diklik, lebih tipis dari aktif */
-/* .katalog-menu-item:hover {
-  background-color: #fafafa;
-} */
 
 /* yang diklik tetap paling menonjol: ungu muda lembut */
 .katalog-menu-item.is-active {
@@ -112,7 +107,6 @@
 
 .katalog-content h4.title-topik {
   margin-top: 5rem;
-  /* margin-bottom: 3rem; */
   font-family: var(--font-code);
   font-size: 1.8rem;
   font-weight: 700;
