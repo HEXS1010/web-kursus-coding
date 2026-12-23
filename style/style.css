@@ -43,6 +43,21 @@ header {
 /* #e5e7eb */
 
 /* Hero Section */
+/* mosaic start */
+.hero-mosaic {
+  position: relative;
+  height: 600px;
+}
+
+#mosaic {
+  display: block;
+  width: 100%;
+  height: 100%;
+  -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent);
+  mask-image: linear-gradient(to bottom, #000 30%, transparent);
+}
+/* mosaic end */
+
 .hero-section {
   position: relative;
   padding: 60px 30px;
@@ -225,7 +240,6 @@ header {
   width: 100%;
   height: auto;
 }
-
 
 .dot-left {
   position: absolute;
@@ -968,9 +982,7 @@ header {
   color: var(--abu-p);
 }
 
-
 /* [DIUBAH] header section partner yang sudah ada, sebelumnya belum ada style */
-
 
 /* [DIUBAH] grid logo 3 kolom, tanpa gap: sel menyambung jadi satu tabel */
 .partner-grid {

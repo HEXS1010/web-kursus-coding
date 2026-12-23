@@ -80,6 +80,40 @@ if (customElements.get("navbar-com")) {
   customElements.whenDefined("navbar-com").then(initNavbar);
 }
 
+// mosaic
+(() => {
+  const canvas = document.getElementById("mosaic");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+
+  const SQUARE_SIZE = 9; // besar kotak
+  const GRID_GAP = 17; // jarak dari kotak ke kotak berikutnya
+  const COLORS = ["168,85,247", "130,255,210", "255,255,255"]; // ungu, mint, putih
+  const MIN_OPACITY = 0.03;
+  const OPACITY_RANGE = 0.15;
+
+  function drawMosaic() {
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+    const pixelRatio = window.devicePixelRatio || 1;
+
+    canvas.width = width * pixelRatio;
+    canvas.height = height * pixelRatio;
+    ctx.scale(pixelRatio, pixelRatio);
+
+    for (let x = 0; x < width; x += GRID_GAP) {
+      for (let y = 0; y < height; y += GRID_GAP) {
+        const color = COLORS[Math.floor(Math.random() * COLORS.length)];
+        const opacity = MIN_OPACITY + Math.random() * OPACITY_RANGE;
+        ctx.fillStyle = `rgba(${color}, ${opacity})`;
+        ctx.fillRect(x, y, SQUARE_SIZE, SQUARE_SIZE);
+      }
+    }
+  }
+
+  new ResizeObserver(drawMosaic).observe(canvas);
+})();
+
 // animasi statistik
 function initStatistik() {
   const skor = Array.from(document.querySelectorAll(".score"));
@@ -100,9 +134,7 @@ function initStatistik() {
 
     const format = (nilai) => {
       const bulat = Math.round(nilai);
-      const teks = pakaiTitik
-        ? bulat.toLocaleString("id-ID")
-        : String(bulat);
+      const teks = pakaiTitik ? bulat.toLocaleString("id-ID") : String(bulat);
       return teks + sufiks;
     };
 

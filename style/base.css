@@ -3,6 +3,7 @@
 :root {
   /* warna */
   --kuning: #FFD300;
+  --kuning-600: #d19c00;
   --biru: #030038;
   --soft: #f0f0f0;
   --soft-cream: #FFF5E1;
@@ -13,7 +14,7 @@
   --warna-line: #5a5a5a76;
   --pink: #fd44b0;
   --ungu2: #6061b6;
-  --bg-full: #0d0222;
+  --bg-full: #080015;
   --hitam: black;
   --putih: white;
   --abu-p: rgb(205, 205, 205);

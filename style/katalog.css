@@ -147,7 +147,6 @@
   font-family: var(--font-code);
   font-weight: 500;
   font-size: 1.15rem;
-  /* text-transform: uppercase; */
   cursor: pointer;
   transition:
     background-color 0.2s ease,
@@ -156,7 +155,6 @@
 }
 
 .katalog-box:hover {
-  /* background-color: var(--soft); */
   border-color: var(--ungu);
   color: var(--ungu);
 }
