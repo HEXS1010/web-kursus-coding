@@ -8,6 +8,7 @@
     <!-- css file -->
     <link rel="stylesheet" href="style/style.css" />
     <link rel="stylesheet" href="style/responsif.css" />
+    <link rel="stylesheet" href="style/katalog.css" />
 
     <!-- icon -->
     <link
@@ -27,8 +28,35 @@
         <img src="assets/img/logo.png" alt="gambar logo" />
         <div class="nav-menu" id="navMenu">
           <ul class="nav-menu-list">
-            <li>
-              <a href="index.html">Beranda <i></i></a>
+            <li class="dropdown">
+              <a href="#" class="dropdown-toggle">
+                Katalog <i class="arrow"></i>
+              </a>
+
+              <div class="katalog-panel">
+                <aside class="katalog-side">
+                  <h3 class="katalog-judul">
+                    Bahasa Pemrograman <span class="katalog-segitiga"></span>
+                  </h3>
+
+                  <div class="katalog-grid" id="katalogGrid">
+                    <button class="katalog-box" data-kategori="html">HTML</button>
+                    <button class="katalog-box" data-kategori="css">CSS</button>
+                    <button class="katalog-box" data-kategori="javascript">JavaScript</button>
+                    <button class="katalog-box" data-kategori="python">Python</button>
+                    <button class="katalog-box" data-kategori="php">PHP</button>
+                    <button class="katalog-box" data-kategori="java">Java</button>
+                    <button class="katalog-box" data-kategori="sql">SQL</button>
+                    <button class="katalog-box" data-kategori="c++">C++</button>
+                  </div>
+
+                  <button class="katalog-box katalog-lengkap" data-kategori="lengkap">
+                    Kursus Lengkap
+                  </button>
+                </aside>
+
+                <div class="katalog-content" id="katalogContent"></div>
+              </div>
             </li>
 
             <li class="dropdown">
@@ -541,5 +569,6 @@
     <script src="js/glow.js"></script>
     <script src="js/label-componen.js"></script>
     <script src="js/navbar-componen.js"></script>
+    <script src="js/katalog.js"></script>
   </body>
 </html>

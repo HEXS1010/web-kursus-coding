@@ -1,0 +1,208 @@
+/* katalog start */
+/* panel turun dari menu navbar: kotak putih, teks hitam */
+.katalog-panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 200;
+  display: grid;
+  grid-template-columns: 55fr 45fr;
+  width: min(1050px, calc(100vw - 3rem));
+  margin-top: 10px;
+  background-color: var(--putih);
+  color: var(--hitam);
+  border: 1px solid var(--hitam);
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgb(0 0 0 / 0.35);
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    max-height 0.45s ease,
+    opacity 0.35s ease,
+    margin-top 0.35s ease;
+}
+
+.dropdown.active .katalog-panel {
+  max-height: 85vh;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* kolom kiri: daftar bahasa berbentuk kotak-kotak */
+.katalog-side {
+  padding: 1.25rem 1.5rem;
+  border-right: 1px solid var(--hitam);
+}
+
+.katalog-judul {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  font-family: var(--font-nunito);
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* segitiga menghadap kanan */
+.katalog-segitiga {
+  width: 0;
+  height: 0;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 7px solid var(--hitam);
+}
+
+.katalog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+}
+
+.katalog-box {
+  padding: 0.55rem 0.4rem;
+  border: 1px solid var(--hitam);
+  border-radius: 10px;
+  background-color: var(--putih);
+  color: var(--hitam);
+  font-family: var(--font-nunito);
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.katalog-box:hover,
+.katalog-box.is-active {
+  background-color: var(--hitam);
+  color: var(--putih);
+}
+
+.katalog-lengkap {
+  width: 100%;
+  margin-top: 1rem;
+  border-radius: 10px;
+}
+
+/* kolom kanan: konten yang berganti */
+.katalog-content {
+  padding: 1.25rem 1.5rem;
+  max-height: 75vh;
+  overflow-y: auto;
+}
+
+.katalog-content h4 {
+  margin-top: 1rem;
+  margin-bottom: 0.75rem;
+  font-family: var(--font-nunito);
+  font-size: 1rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.katalog-content h4:first-child {
+  margin-top: 0;
+}
+
+.katalog-chip-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.katalog-chip {
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--hitam);
+  border-radius: 999px;
+  background-color: var(--putih);
+  color: var(--hitam);
+  font-family: var(--font-nunito);
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.katalog-chip:hover {
+  background-color: var(--hitam);
+  color: var(--putih);
+}
+
+.katalog-kursus-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+.katalog-kursus {
+  border: 1px solid var(--hitam);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.katalog-kursus img {
+  display: block;
+  width: 100%;
+  height: 90px;
+  object-fit: cover;
+}
+
+.katalog-kursus h5 {
+  padding: 0.5rem 0.6rem;
+  font-family: var(--font-nunito);
+  font-size: 0.8rem;
+  color: var(--hitam);
+}
+
+/* mobile: panel menumpuk di bawah menu, satu kolom */
+@media (max-width: 1023px) {
+  .katalog-panel {
+    position: static;
+    width: 100%;
+    grid-template-columns: 1fr;
+    margin-top: 0;
+    border-radius: 12px;
+  }
+
+  .dropdown.active .katalog-panel {
+    max-height: 2000px;
+  }
+
+  .katalog-side {
+    border-right: none;
+    border-bottom: 1px solid var(--hitam);
+  }
+
+  .katalog-content {
+    max-height: none;
+  }
+}
+
+/* kotak bahasa tetap 3 kolom, hanya mengecil di layar sempit */
+@media (max-width: 480px) {
+  .katalog-side,
+  .katalog-content {
+    padding: 1rem;
+  }
+
+  .katalog-grid {
+    gap: 0.4rem;
+  }
+
+  .katalog-box {
+    padding: 0.45rem 0.25rem;
+    font-size: 0.68rem;
+  }
+}
+/* katalog end */
