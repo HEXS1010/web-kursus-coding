@@ -49,8 +49,8 @@ header {
   height: 600px;
 }
 
-/* teks di atas mosaic */
-.hero-mosaic-content {
+/* teks hero di atas mosaic (gaya baru) */
+.mosaic-hero {
   position: absolute;
   inset: 0;
   z-index: 1;
@@ -58,31 +58,95 @@ header {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 1.25rem;
+  gap: 1.5rem;
   padding-inline: 2rem;
   text-align: center;
   pointer-events: none; /* biarkan canvas tetap bisa diakses */
 }
 
-.hero-mosaic-content a {
+.mosaic-hero a {
   pointer-events: auto;
 }
 
-.hero-mosaic-content h1 {
-  font-family: var(--font-nunito);
-  font-weight: 600;
-  font-size: clamp(2rem, 4vw, 3.5rem);
-  line-height: 1.15;
-  color: var(--putih);
-  max-width: 20ch;
+.mosaic-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-code);
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--abu-p);
 }
 
-.hero-mosaic-content p {
-  font-family: var(--font-code);
+.mosaic-eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--kuning);
+  box-shadow: 0 0 10px var(--kuning);
+}
+
+.mosaic-title {
+  font-family: var(--font-nunito);
+  font-weight: 800;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--putih);
+  max-width: 18ch;
+}
+
+.mosaic-highlight {
+  color: var(--kuning);
+}
+
+.mosaic-desc {
+  font-family: var(--font-des);
   font-size: 1rem;
-  line-height: 1.6;
+  line-height: 1.7;
   color: var(--abu-p);
-  max-width: 55ch;
+  max-width: 52ch;
+}
+
+.mosaic-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.8rem;
+}
+
+.mosaic-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.6rem;
+  border-radius: 999px;
+  font-family: var(--font-nunito);
+  font-weight: 800;
+  font-size: 0.9rem;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.mosaic-btn:hover {
+  transform: translateY(-2px);
+}
+
+.mosaic-btn-primary {
+  background-color: var(--kuning);
+  color: #111;
+}
+
+.mosaic-btn-ghost {
+  border: 1px solid rgb(255 255 255 / 0.35);
+  color: var(--putih);
+}
+
+.mosaic-btn-ghost:hover {
+  background-color: rgb(255 255 255 / 0.1);
 }
 
 #mosaic {
