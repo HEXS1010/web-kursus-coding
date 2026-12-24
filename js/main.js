@@ -381,7 +381,8 @@ if (
       const track = section.querySelector(".xp-track");
       const slides = gsap.utils.toArray(".xp-slide", section);
       const bars = section.querySelectorAll(".xp-bars span");
-      const navHeight = () => document.querySelector(".navbar").offsetHeight;
+      const navHeight = () =>
+        document.querySelector(".navbar")?.offsetHeight ?? 0;
       // jarak geser = posisi slide terakhir dikurangi slide pertama
       const distance = () =>
         slides[slides.length - 1].offsetLeft - slides[0].offsetLeft;
