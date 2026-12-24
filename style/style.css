@@ -748,6 +748,7 @@ header {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
   overflow: hidden;
   margin: 0.5rem 0 0;
   font-family: var(--font-code);
