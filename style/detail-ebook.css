@@ -2,12 +2,6 @@
 @import url(./font.css);
 @import url(./components/navbar.css);
 
-body {
-  background: var(--bg-full);
-  font-family: var(--font-des);
-}
-
-
 
 .language-navbar {
   width: 100%;
