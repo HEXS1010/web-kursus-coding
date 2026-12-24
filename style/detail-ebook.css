@@ -2,8 +2,10 @@
 @import url(./font.css);
 @import url(./components/navbar.css);
 
-
-
+/* latar halaman detail ebook */
+body {
+  background-color: var(--soft-cream);
+}
 
 .tutorial-layout {
   display: grid;
@@ -12,7 +14,7 @@
 }
 
 .tutorial-sidebar {
-  background: rgba(91, 33, 182, 0.2);
+  background: var(--putih);
   border-right: 1px solid var(--warna-line);
   height: calc(100vh - 45px);
   position: sticky;
@@ -24,7 +26,7 @@
 .tutorial-sidebar h3 {
   font-size: 14px;
   font-weight: 600;
-  color: var(--putih);
+  color: var(--hitam);
   padding: 0 15px;
   margin-bottom: 10px;
 }
@@ -97,13 +99,14 @@
 }
 
 .tutorial-hero {
-  background:
+  /* background:
     linear-gradient(
       135deg,
       rgb(168 85 247 / 0.22),
       rgb(130 255 210 / 0.12)
     ),
-    rgb(13 2 34 / 0.72);
+    rgb(13 2 34 / 0.72); */
+  background-color: var(--soft-cream);
   border: 1px solid rgb(255 255 255 / 0.12);
   border-radius: 16px;
   margin-inline: 24px;
