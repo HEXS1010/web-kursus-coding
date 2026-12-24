@@ -1,12 +1,41 @@
 class Navbar extends HTMLElement {
   connectedCallback() {
     this.innerHTML = `
+      <div class="announcement-bar">
+        <p>Jangan Sampai ketinggalan promo 11.11 di web kursus</p>
+        <button class="announ-button">join NextPlus</button>
+      </div>
+
       <nav class="navbar">
         <img src="assets/img/logo.png" alt="gambar logo" />
         <div class="nav-menu" id="navMenu">
           <ul class="nav-menu-list">
-            <li>
-              <a href="index.html">Beranda <i></i></a>
+            <li class="dropdown">
+              <a href="#" class="dropdown-toggle">
+                Katalog <i class="arrow"></i>
+              </a>
+
+              <div class="katalog-panel">
+                <nav class="katalog-menu" aria-label="Menu katalog">
+                  <button
+                    class="katalog-menu-item is-active"
+                    data-menu="bahasa"
+                  >
+                    <i class="fa-solid fa-code" aria-hidden="true"></i>
+                    <span class="katalog-menu-label">Kursus Topik</span>
+                    <span class="katalog-segitiga"></span>
+                  </button>
+                  <button class="katalog-menu-item" data-menu="lengkap">
+                    <i
+                      class="fa-solid fa-graduation-cap"
+                      aria-hidden="true"
+                    ></i>
+                    <span class="katalog-menu-label">Kursus Lengkap</span>
+                  </button>
+                </nav>
+
+                <div class="katalog-content" id="katalogContent"></div>
+              </div>
             </li>
 
             <li class="dropdown">
