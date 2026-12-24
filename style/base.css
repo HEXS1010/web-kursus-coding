@@ -2,18 +2,17 @@
 
 :root {
   /* warna */
-  --kuning: #FFD300;
+  --kuning: #ffd300;
   --kuning-600: #d19c00;
-  --biru: #030038;
+  --navy: #030038;
   --soft: #f0f0f0;
-  --soft-cream: #FFF5E1;
-  --hijau: aquamarine;
-  --ungu: #5b21b6;
-  --ungu-950: #3f0566;
-  --ungu-gelap: #2e1065;
+  --hijau: #b2ea3a;
+  --biru: #66c1fb;
+  --merah: #dd5879;
+  --soft-cream: #fff5e1;
+
   --warna-line: #5a5a5a76;
   --pink: #fd44b0;
-  --ungu2: #6061b6;
   --bg-full: #080015;
   --hitam: black;
   --putih: white;
