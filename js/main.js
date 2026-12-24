@@ -365,44 +365,50 @@ function initCourseRail() {
 
 initCourseRail();
 
-gsap.registerPlugin(ScrollTrigger);
+if (
+  document.querySelector("#xp") &&
+  typeof gsap !== "undefined" &&
+  typeof ScrollTrigger !== "undefined"
+) {
+  gsap.registerPlugin(ScrollTrigger);
 
-const xpMedia = gsap.matchMedia();
+  const xpMedia = gsap.matchMedia();
 
-xpMedia.add(
-  "(min-width: 900px) and (prefers-reduced-motion: no-preference)",
-  () => {
-    const section = document.querySelector("#xp");
-    const track = section.querySelector(".xp-track");
-    const slides = gsap.utils.toArray(".xp-slide", section);
-    const bars = section.querySelectorAll(".xp-bars span");
-    const navHeight = () => document.querySelector(".navbar").offsetHeight;
-    // jarak geser = posisi slide terakhir dikurangi slide pertama
-    const distance = () =>
-      slides[slides.length - 1].offsetLeft - slides[0].offsetLeft;
+  xpMedia.add(
+    "(min-width: 900px) and (prefers-reduced-motion: no-preference)",
+    () => {
+      const section = document.querySelector("#xp");
+      const track = section.querySelector(".xp-track");
+      const slides = gsap.utils.toArray(".xp-slide", section);
+      const bars = section.querySelectorAll(".xp-bars span");
+      const navHeight = () => document.querySelector(".navbar").offsetHeight;
+      // jarak geser = posisi slide terakhir dikurangi slide pertama
+      const distance = () =>
+        slides[slides.length - 1].offsetLeft - slides[0].offsetLeft;
 
-    gsap.to(track, {
-      x: () => -distance(),
-      ease: "none",
-      scrollTrigger: {
-        trigger: section,
-        start: () => "top " + navHeight() + "px",
-        end: () => "+=" + distance(),
-        pin: true,
-        scrub: 0.6,
-        snap: {
-          snapTo: 1 / (slides.length - 1),
-          duration: { min: 0.2, max: 0.6 },
-          inertia: false,
+      gsap.to(track, {
+        x: () => -distance(),
+        ease: "none",
+        scrollTrigger: {
+          trigger: section,
+          start: () => "top " + navHeight() + "px",
+          end: () => "+=" + distance(),
+          pin: true,
+          scrub: 0.6,
+          snap: {
+            snapTo: 1 / (slides.length - 1),
+            duration: { min: 0.2, max: 0.6 },
+            inertia: false,
+          },
+          invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            const active = Math.round(self.progress * (slides.length - 1));
+            bars.forEach((bar, i) =>
+              bar.classList.toggle("is-active", i === active),
+            );
+          },
         },
-        invalidateOnRefresh: true,
-        onUpdate: (self) => {
-          const active = Math.round(self.progress * (slides.length - 1));
-          bars.forEach((bar, i) =>
-            bar.classList.toggle("is-active", i === active),
-          );
-        },
-      },
-    });
-  },
-);
+      });
+    },
+  );
+}

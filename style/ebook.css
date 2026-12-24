@@ -82,6 +82,8 @@
   display: block;
   width: 100%;
   height: auto;
+  border-radius: 20px;
+  margin-bottom: 90px;
 }
 
 .dot-left {
@@ -244,6 +246,11 @@
 
 .ebook-kursus-card:hover img {
   transform: scale(1.03);
+}
+
+.ebook-kursus-card:focus-visible {
+  outline: 2px solid var(--biru);
+  outline-offset: 3px;
 }
 
 .ebook-kursus-card.is-hidden {

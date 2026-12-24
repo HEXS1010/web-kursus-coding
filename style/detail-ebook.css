@@ -1,0 +1,302 @@
+@import url(./base.css);
+@import url(./font.css);
+@import url(./components/navbar.css);
+
+body {
+  background: var(--bg-full);
+  font-family: var(--font-des);
+}
+
+/* announcement-bar (sama seperti index.html) */
+.announcement-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  background-color: var(--kuning);
+  height: 55px;
+  padding-block: 20px;
+}
+
+.announcement-bar > p {
+  font-family: var(--font-code);
+  font-size: 1.1rem;
+  color: var(--hitam);
+  font-weight: 400;
+}
+
+.announ-button {
+  padding: 10px 20px;
+  background-color: var(--hitam);
+  color: var(--putih);
+  border: none;
+  font-family: var(--font-code);
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.language-navbar {
+  width: 100%;
+  height: 45px;
+  background: var(--navy);
+  border-bottom: 1px solid var(--warna-line);
+  overflow-x: auto;
+  scrollbar-width: none;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.language-navbar::-webkit-scrollbar {
+  display: none;
+}
+
+.language-menu {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  width: max-content;
+}
+
+.language-menu a {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 17px;
+
+  color: var(--abu-p);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 500;
+
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.language-menu a:hover {
+  background: rgb(168 85 247 / 0.25);
+  color: var(--putih);
+}
+
+.language-menu a.language-active {
+  background: linear-gradient(135deg, #b9ffe9, var(--biru));
+  color: #06121a;
+  font-weight: 700;
+}
+
+.tutorial-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  min-height: calc(100vh - 175px);
+}
+
+.tutorial-sidebar {
+  background: rgba(91, 33, 182, 0.2);
+  border-right: 1px solid var(--warna-line);
+  height: calc(100vh - 45px);
+  position: sticky;
+  top: 45px;
+  overflow-y: auto;
+  padding: 15px 0;
+}
+
+.tutorial-sidebar h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--putih);
+  padding: 0 15px;
+  margin-bottom: 10px;
+}
+
+.tutorial-menu {
+  display: flex;
+  flex-direction: column;
+}
+
+.tutorial-menu a {
+  text-decoration: none;
+  color: var(--abu-p);
+  padding: 6px 15px;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.tutorial-menu a:hover {
+  background: rgb(255 255 255 / 0.08);
+  color: var(--putih);
+}
+
+.tutorial-menu a.active {
+  background: linear-gradient(135deg, #b9ffe9, var(--biru));
+  color: #06121a;
+  font-weight: 600;
+}
+
+.tutorial-content {
+  min-width: 0;
+  background: transparent;
+}
+
+.tutorial-heading {
+  padding: 40px 24px 15px;
+}
+
+.tutorial-heading h1 {
+  font-size: 36px;
+  font-weight: 400;
+  color: var(--putih);
+  margin-bottom: 20px;
+}
+
+.tutorial-navigation {
+  display: flex;
+  justify-content: space-between;
+}
+
+.tutorial-navigation button {
+  background: linear-gradient(135deg, #b9ffe9, var(--biru));
+  color: #06121a;
+  font-weight: 600;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tutorial-navigation button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgb(130 255 210 / 0.2);
+}
+
+.tutorial-navigation button:disabled {
+  opacity: 0.32;
+  cursor: default;
+}
+
+.tutorial-hero {
+  background:
+    linear-gradient(
+      135deg,
+      rgb(168 85 247 / 0.22),
+      rgb(130 255 210 / 0.12)
+    ),
+    rgb(13 2 34 / 0.72);
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 16px;
+  margin-inline: 24px;
+  padding: 35px 24px;
+  min-height: 220px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+}
+
+.hero-text {
+  max-width: 600px;
+}
+
+.hero-text h2 {
+  font-size: 25px;
+  font-weight: 600;
+  color: var(--putih);
+  margin-bottom: 15px;
+}
+
+.hero-text h3 {
+  font-size: 17px;
+  color: var(--putih);
+  margin-bottom: 15px;
+}
+
+.hero-text p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--abu-p);
+  margin-bottom: 10px;
+}
+
+.hero-text button {
+  background: linear-gradient(135deg, #b9ffe9, var(--biru));
+  color: #06121a;
+  font-weight: 700;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 18px;
+  margin-top: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hero-text button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgb(130 255 210 / 0.24);
+}
+
+.hero-image {
+  width: 100px;
+  height: 100px;
+  flex-shrink: 0;
+  background: #fff000;
+  border: 1px solid rgb(255 255 255 / 0.15);
+  border-radius: 12px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-image span {
+  font-size: 35px;
+  font-weight: bold;
+}
+
+.tutorial-lesson {
+  padding: 30px 24px 60px;
+  border-top: 1px solid var(--warna-line);
+  margin-top: 35px;
+}
+
+.tutorial-lesson h2 {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--putih);
+  margin-bottom: 12px;
+}
+
+.tutorial-lesson p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--abu-p);
+  max-width: 70ch;
+}
+
+@media (max-width: 768px) {
+  .tutorial-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .tutorial-sidebar {
+    display: none;
+  }
+
+  .tutorial-heading {
+    padding: 25px 18px;
+  }
+
+  .tutorial-hero {
+    margin-inline: 18px;
+    padding: 25px 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .tutorial-hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

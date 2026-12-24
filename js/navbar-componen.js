@@ -1,12 +1,6 @@
 class Navbar extends HTMLElement {
   connectedCallback() {
     this.innerHTML = `
-     <div class="announcement-bar">
-     div
-     
-        <p>Jangan Sampai ketinggalan promo 11.11 di web kursus</p>
-      </div>
-
       <nav class="navbar">
         <img src="assets/img/logo.png" alt="gambar logo" />
         <div class="nav-menu" id="navMenu">
