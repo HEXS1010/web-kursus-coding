@@ -39,8 +39,6 @@ header {
 /* announcement-bar end */
 /* header end */
 
-/* #e5e7eb */
-
 /* Hero Section */
 /* mosaic start */
 .hero-mosaic {
@@ -50,7 +48,6 @@ header {
   align-items: center;
 }
 
-/* teks hero di atas mosaic (gaya baru) */
 .mosaic-hero {
   position: relative;
   z-index: 1;
@@ -217,8 +214,8 @@ header {
 
 .score {
   color: var(--putih);
-  font-family: var(--font-nunito);
-  font-weight: 600;
+  font-family: var(--font-des);
+  font-weight: 500;
   font-size: 2.5rem;
 }
 
@@ -226,7 +223,7 @@ header {
   font-family: var(--font-code);
   font-weight: 500;
   font-size: 0.9rem;
-  /* color: rgb(203, 158, 238); */
+  letter-spacing: 0.09rem;
   color: rgb(170, 238, 239);
 }
 /* statistik end */
@@ -244,26 +241,26 @@ header {
 }
 
 .about-title h3 {
-  font-family: var(--font-nunito);
-  font-weight: 800;
+  font-family: var(--font-code);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
   color: var(--putih);
   font-size: 3rem;
 }
 
-.title-logo {
-  background-image: linear-gradient(90deg, #cd68e4, #a855f7, #7de8ea);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+.logo-color {
+  color: var(--kuning);
 }
 
 .about-title p {
-  font-family: var(--font-code);
+  font-family: var(--font-des);
   font-weight: 400;
+  letter-spacing: 0.08rem;
   /* color: rgb(226, 226, 226); */
-  color: var(--abu-p);
+  color: #B0B0B0;
   font-size: 1.1rem;
-  max-width: 50%;
+  max-width: 60%;
   line-height: 2rem;
 }
 /* about end */
