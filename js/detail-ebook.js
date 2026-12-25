@@ -367,7 +367,6 @@
   const data = TUTORIALS[slug] || TUTORIALS["html-css"];
 
   const el = (id) => document.getElementById(id);
-  const tutorialHeading = el("tutorialHeading");
   const tutorialMenu = el("tutorialMenu");
   const prevBtn = el("prevBtn");
   const nextBtn = el("nextBtn");
@@ -376,7 +375,6 @@
   const lessonBox = el("lessonBox");
 
   document.title = `${data.label} Tutorial | NextCode`;
-  tutorialHeading.textContent = `${data.label} Tutorial`;
 
   document.querySelectorAll("#languageMenu a").forEach((link) => {
     link.classList.toggle("language-active", link.dataset.tab === data.tab);
@@ -457,6 +455,7 @@
   function pilihMateri(index) {
     activeIndex = Math.min(Math.max(0, index), lastIndex);
     const judul = data.menu[activeIndex];
+    const home = activeIndex === 0;
 
     links.forEach((link, i) => {
       link.classList.toggle("active", i === activeIndex);
@@ -464,13 +463,15 @@
     bukaTutup(links[activeIndex].closest(".menu-group"), false);
 
     lessonTitle.textContent = judul;
-    lessonText.textContent =
-      activeIndex === 0
-        ? `Selamat datang di tutorial ${data.label}. Pilih materi di sidebar atau klik "Next ❯" untuk mulai belajar.`
-        : `Materi ${judul} — pelajari konsep dan contoh penerapannya dalam tutorial ${data.label} ini.`;
+    lessonText.innerHTML =
+      MATERI[judul] ||
+      (home
+        ? `<p>Selamat datang di tutorial ${data.label}. Pilih materi di sidebar untuk mulai belajar.</p>`
+        : `<p>Materi ${judul} belum ditulis.</p>`);
 
-    prevBtn.disabled = activeIndex === 0;
-    nextBtn.textContent = activeIndex === lastIndex ? "Selesai ✔" : "Next ❯";
+    prevBtn.disabled = home;
+    nextBtn.textContent =
+      activeIndex === lastIndex ? "Selesai ✔" : "Complete & Continue →";
     nextBtn.disabled = activeIndex === lastIndex && selesai.has(judul);
   }
 
@@ -495,28 +496,25 @@
     } catch (e) {}
     updateProgress();
     pilihMateri(activeIndex + 1);
+    window.scrollTo({ top: 0 });
   });
 
   prevBtn.addEventListener("click", () => pilihMateri(0));
-  startBtn.addEventListener("click", () => {
-    pilihMateri(1);
-    lessonBox.scrollIntoView({ behavior: "smooth", block: "start" });
+
+  // tombol copy kode
+  lessonBox.addEventListener("click", async (e) => {
+    const tombol = e.target.closest(".copy-btn");
+    if (!tombol) return;
+    const teks = tombol.parentElement.querySelector("code").textContent;
+    const ikon = tombol.querySelector("i");
+    try {
+      await navigator.clipboard.writeText(teks);
+      ikon.className = "fa-solid fa-check";
+      setTimeout(() => (ikon.className = "fa-regular fa-copy"), 1500);
+    } catch (err) {
+      alert("Gagal menyalin kode");
+    }
   });
-
-  const home = activeIndex === 0;
-  document.querySelector(".tutorial-heading").style.display = home
-    ? ""
-    : "none";
-  document.querySelector(".tutorial-hero").style.display = home ? "" : "none";
-
-  lessonText.innerHTML =
-    MATERI[judul] ||
-    (home
-      ? `<p>Selamat datang di tutorial ${data.label}. Pilih materi di sidebar untuk mulai belajar.</p>`
-      : `<p>Materi ${judul} belum ditulis.</p>`);
-
-  nextBtn.textContent =
-    activeIndex === lastIndex ? "Selesai ✔" : "Complete & Continue →";
 
   updateProgress();
   pilihMateri(0);
