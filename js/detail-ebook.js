@@ -369,13 +369,6 @@
   const el = (id) => document.getElementById(id);
   const tutorialHeading = el("tutorialHeading");
   const tutorialMenu = el("tutorialMenu");
-  const heroTitle = el("heroTitle");
-  const heroSubtitle = el("heroSubtitle");
-  const heroDesc1 = el("heroDesc1");
-  const heroDesc2 = el("heroDesc2");
-  const startBtn = el("startBtn");
-  const heroImage = el("heroImage");
-  const heroBadge = el("heroBadge");
   const prevBtn = el("prevBtn");
   const nextBtn = el("nextBtn");
   const lessonTitle = el("lessonTitle");
@@ -384,14 +377,6 @@
 
   document.title = `${data.label} Tutorial | NextCode`;
   tutorialHeading.textContent = `${data.label} Tutorial`;
-  heroTitle.textContent = `Learn ${data.label}`;
-  heroSubtitle.textContent = data.subtitle;
-  heroDesc1.textContent = data.desc1;
-  heroDesc2.textContent = data.desc2;
-  startBtn.textContent = `Start learning ${data.label} now »`;
-  heroBadge.textContent = data.badge;
-  heroImage.style.background = data.color;
-  heroBadge.style.color = data.badgeColor || "#fff";
 
   document.querySelectorAll("#languageMenu a").forEach((link) => {
     link.classList.toggle("language-active", link.dataset.tab === data.tab);
