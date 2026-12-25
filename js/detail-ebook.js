@@ -10,7 +10,6 @@
       desc1: "HTML is the standard markup language for creating Web pages.",
       desc2: "This tutorial will teach you everything about HTML & CSS.",
       menu: [
-        "HTML Home",
         "HTML Introduction",
         "HTML Editors",
         "HTML Basic Examples",
@@ -473,6 +472,10 @@
     nextBtn.textContent =
       activeIndex === lastIndex ? "Selesai ✔" : "Complete & Continue →";
     nextBtn.disabled = activeIndex === lastIndex && selesai.has(judul);
+
+    lessonText.querySelectorAll("pre code").forEach((blok) => {
+      hljs.highlightElement(blok);
+    });
   }
 
   tutorialMenu.addEventListener("click", (e) => {

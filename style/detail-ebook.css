@@ -152,10 +152,29 @@ body {
   padding: 30px 32px;
 }
 
+/* ini paragraf materi */
 .tutorial-lesson p {
   max-width: none;
-  font-size: 17px;
-  margin-bottom: 20px;
+  font-size: 1.0625rem;
+  font-family: var(--font-des);
+  line-height: 1.7;
+  margin-bottom: 1rem;
+}
+
+/* teks judul menu sidebar */
+.tutorial-lesson h2 {
+  font-family: var(--font-code);
+  font-weight: 700;
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+/* judul materinya kayak subnya lah gitu */
+.tutorial-lesson h3 {
+  font-family: var(--font-code);
+  font-weight: 600;
+  font-size: 1.375rem;
+  margin: 2rem 0 0.75rem;
 }
 
 .tutorial-lesson :not(pre) > code {
@@ -177,6 +196,12 @@ body {
   margin: 0;
   padding: 20px 60px 20px 16px;
   overflow-x: auto;
+}
+
+/* ini buat yang contoh kode gitu yang bisa di copy */
+.code-box pre code {
+  font-size: 0.9375rem; 
+  line-height: 1.6;
 }
 
 .copy-btn {
@@ -222,6 +247,10 @@ body {
   padding: 12px 24px;
 }
 
+.code-box pre code.hljs {
+  background: transparent;
+  padding: 0;
+}
 @media (max-width: 768px) {
   .tutorial-layout {
     grid-template-columns: 1fr;
