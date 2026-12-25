@@ -159,12 +159,12 @@ header {
 
 #mosaic {
   display: block;
-  position: absolute; /* ikut tinggi section, tanpa ikut menentukan tingginya */
+  position: absolute;
   top: 0;
   bottom: 0;
   left: 50%;
   transform: translateX(-50%);
-  width: 100vw; /* full lebar layar, tidak dibatasi main-container */
+  width: 100vw;
   max-width: none;
   -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent);
   mask-image: linear-gradient(to bottom, #000 30%, transparent);
@@ -407,6 +407,20 @@ header {
   background: #fff;
 }
 
+/* bingkai diam: titik-titik tidak ikut bergeser */
+.xp-viewport {
+  overflow-x: clip;
+  background-image: radial-gradient(
+    rgb(255 255 255 / 0.18) 1px,
+    transparent 1.5px
+  );
+  background-size: 20px 20px;
+}
+
+.xp-track {
+  will-change: transform;
+}
+
 .xp-track {
   display: flex;
 }
@@ -420,11 +434,11 @@ header {
   gap: 3rem;
   padding: 1.5rem 1.7rem;
   /* latar titik-titik */
-  background-image: radial-gradient(
+  /* background-image: radial-gradient(
     rgb(255 255 255 / 0.18) 1px,
     transparent 1.5px
   );
-  background-size: 20px 20px;
+  background-size: 20px 20px; */
 }
 
 .xp-text {

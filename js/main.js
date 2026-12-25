@@ -395,7 +395,9 @@ if (
           start: () => "top " + navHeight() + "px",
           end: () => "+=" + distance(),
           pin: true,
-          scrub: 0.6,
+          anticipatePin: 1,
+          scrub: 1.5, 
+          invalidateOnRefresh: true,
           snap: {
             snapTo: 1 / (slides.length - 1),
             duration: { min: 0.2, max: 0.6 },
