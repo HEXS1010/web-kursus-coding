@@ -367,7 +367,6 @@
   const data = TUTORIALS[slug] || TUTORIALS["html-css"];
 
   const el = (id) => document.getElementById(id);
-  const sidebarTitle = el("sidebarTitle");
   const tutorialHeading = el("tutorialHeading");
   const tutorialMenu = el("tutorialMenu");
   const heroTitle = el("heroTitle");
@@ -384,7 +383,6 @@
   const lessonBox = el("lessonBox");
 
   document.title = `${data.label} Tutorial | NextCode`;
-  sidebarTitle.textContent = `${data.label.toUpperCase()} TUTORIAL`;
   tutorialHeading.textContent = `${data.label} Tutorial`;
   heroTitle.textContent = `Learn ${data.label}`;
   heroSubtitle.textContent = data.subtitle;
