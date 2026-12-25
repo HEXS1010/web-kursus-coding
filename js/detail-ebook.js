@@ -518,6 +518,21 @@
     lessonBox.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
+  const home = activeIndex === 0;
+  document.querySelector(".tutorial-heading").style.display = home
+    ? ""
+    : "none";
+  document.querySelector(".tutorial-hero").style.display = home ? "" : "none";
+
+  lessonText.innerHTML =
+    MATERI[judul] ||
+    (home
+      ? `<p>Selamat datang di tutorial ${data.label}. Pilih materi di sidebar untuk mulai belajar.</p>`
+      : `<p>Materi ${judul} belum ditulis.</p>`);
+
+  nextBtn.textContent =
+    activeIndex === lastIndex ? "Selesai ✔" : "Complete & Continue →";
+
   updateProgress();
   pilihMateri(0);
 })();
