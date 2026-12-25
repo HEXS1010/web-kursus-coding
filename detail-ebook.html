@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Tutorial | NextCode</title>
 
-    <link rel="stylesheet" href="style/style.css">
+    <link rel="stylesheet" href="style/style.css" />
     <link rel="stylesheet" href="style/responsif.css" />
     <link rel="stylesheet" href="style/detail-ebook.css" />
     <link rel="stylesheet" href="style/katalog.css" />
@@ -23,6 +23,15 @@
     <main class="tutorial-layout">
       <aside class="tutorial-sidebar">
         <h3 id="sidebarTitle">HTML TUTORIAL</h3>
+
+        <div class="course-progress">
+          <div class="progress-top">
+            <span>Course Progress</span>
+            <span class="progress-percent" id="progressPercent">0%</span>
+          </div>
+          <div class="progress-bar"><div id="progressFill"></div></div>
+          <small id="progressText"></small>
+        </div>
 
         <div class="tutorial-menu" id="tutorialMenu"></div>
       </aside>
@@ -47,9 +56,13 @@
               HTML is the standard markup language for creating Web pages.
             </p>
 
-            <p id="heroDesc2">This tutorial will teach you everything about HTML.</p>
+            <p id="heroDesc2">
+              This tutorial will teach you everything about HTML.
+            </p>
 
-            <button type="button" id="startBtn">Start learning HTML now »</button>
+            <button type="button" id="startBtn">
+              Start learning HTML now »
+            </button>
           </div>
 
           <div class="hero-image" id="heroImage">
