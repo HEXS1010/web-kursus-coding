@@ -9,6 +9,7 @@
   --hijau: #b2ea3a;
   --biru: #66c1fb;
   --merah: #dd5879;
+  --ungu: #A77BFA;
   --soft-cream: #fff5e1;
 
   --warna-line: #5a5a5a76;
@@ -17,6 +18,7 @@
   --hitam: black;
   --putih: white;
   --abu-p: rgb(205, 205, 205);
+  --abu-2: rgb(245, 245, 245);
 
   /* font */
   --font-code: "source-code-pro", monospace;

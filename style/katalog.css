@@ -33,6 +33,7 @@
 /* kolom kiri: menu label saja */
 .katalog-menu {
   display: flex;
+  background-color: var(--abu-2);
   flex-direction: column;
   gap: 0.5rem;
   padding-top: 1.25rem;
@@ -60,7 +61,7 @@
 
 /* yang diklik tetap paling menonjol: ungu muda lembut */
 .katalog-menu-item.is-active {
-  background-color: #f5f3ff;
+  background-color: var(--putih);
   color: var(--ungu);
 }
 
@@ -140,7 +141,7 @@
   justify-content: flex-start;
   gap: 0.7rem;
   padding: 0.9rem 1.1rem;
-  border: 1px solid var(--hitam);
+  border: 2px solid var(--abu-p);
   border-radius: 10px;
   background-color: transparent;
   color: var(--hitam);
@@ -151,12 +152,17 @@
   transition:
     background-color 0.2s ease,
     border-color 0.2s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease,
     color 0.2s ease;
 }
 
 .katalog-box:hover {
+  background-color: var(--abu-2);
   border-color: var(--ungu);
   color: var(--ungu);
+  box-shadow: 4px 4px 0 0 var(--hitam);
+  transform: translate(-4px, -4px);
 }
 
 /* kartu kursus */
