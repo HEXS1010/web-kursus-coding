@@ -334,19 +334,19 @@ header {
 }
 
 .kelebihan-content:nth-child(1) .icon-kelebihan {
-  --warna-icon: var(--kuning);
+  --warna-icon: var(--kuning-500);
 }
 
 .kelebihan-content:nth-child(2) .icon-kelebihan {
-  --warna-icon: var(--hijau);
+  --warna-icon: var(--hijau-400);
 }
 
 .kelebihan-content:nth-child(3) .icon-kelebihan {
-  --warna-icon: var(--merah);
+  --warna-icon: var(--merah-500);
 }
 
 .kelebihan-content:nth-child(4) .icon-kelebihan {
-  --warna-icon: var(--biru);
+  --warna-icon: var(--biru-300);
 }
 
 .kelebihan-des {

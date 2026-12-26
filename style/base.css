@@ -1,11 +1,24 @@
 @import url(font.css);
 
 :root {
-  /* warna */
-  --kuning: #ffd300;
-  --kuning-600: #d19c00;
+
+  /* warna navbar */
   --navy: #030038;
   --soft: #f0f0f0;
+
+  /* kuning */
+  --kuning-50: #ffffe7;
+  --kuning-100: #fffec1;
+  --kuning-200: #fff986;
+  --kuning-300: #ffee41;
+  --kuning-400: #ffe00d;
+  --kuning-500: #ffd300; /* warna acuan */
+  --kuning-600: #d19c00;
+  --kuning-700: #a66f02;
+  --kuning-800: #89560a;
+  --kuning-900: #74460f;
+  --kuning-950: #442404;
+
 
   /* hijau */
   --hijau-50: #f8fee7;
