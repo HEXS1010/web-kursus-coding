@@ -9,61 +9,36 @@
 
   // level & jam masih contoh, ganti dengan data asli
   const KURSUS = {
-    frontend: {
-      judul: "Frontend Developer",
-      gambar: "assets/img/kursus/frontend.jpeg",
-      level: "Pemula",
-      jam: 40,
-    },
-    backend: {
-      judul: "Backend Developer",
-      gambar: "assets/img/kursus/backend.jpeg",
-      level: "Pemula",
-      jam: 45,
-    },
-    fullstack: {
-      judul: "Fullstack Developer",
-      gambar: "assets/img/kursus/fullstack.jpeg",
-      level: "Menengah",
-      jam: 90,
-    },
-    cloud: {
-      judul: "Cloud Computing",
-      gambar: "assets/img/kursus/cloud computating.jpeg",
-      level: "Menengah",
-      jam: 35,
-    },
-    cyber: {
-      judul: "Cyber Security",
-      gambar: "assets/img/kursus/cybhersecurity.jpeg",
-      level: "Pemula",
-      jam: 30,
-    },
-    data: {
-      judul: "Data Science & AI",
-      gambar: "assets/img/kursus/data science & ai.jpeg",
-      level: "Menengah",
-      jam: 55,
-    },
-    devops: {
-      judul: "DevOps & Automation",
-      gambar: "assets/img/kursus/devops &automatisasion.jpeg",
-      level: "Menengah",
-      jam: 38,
-    },
-    mobile: {
-      judul: "Mobile App Development",
-      gambar: "assets/img/kursus/mobile app development.jpeg",
-      level: "Pemula",
-      jam: 48,
-    },
-    network: {
-      judul: "Network Engineer",
-      gambar: "assets/img/kursus/network.jpeg",
-      level: "Pemula",
-      jam: 32,
-    },
+    frontend: { judul: "Frontend Developer", gambar: "assets/img/kursus/frontend.jpeg", level: "Pemula", jam: 40 },
+    backend: { judul: "Backend Developer", gambar: "assets/img/kursus/backend.jpeg", level: "Pemula", jam: 45 },
+    fullstack: { judul: "Fullstack Developer", gambar: "assets/img/kursus/fullstack.jpeg", level: "Menengah", jam: 90 },
+    cloud: { judul: "Cloud Computing", gambar: "assets/img/kursus/cloud computating.jpeg", level: "Menengah", jam: 35 },
+    cyber: { judul: "Cyber Security", gambar: "assets/img/kursus/cybhersecurity.jpeg", level: "Pemula", jam: 30 },
+    data: { judul: "Data Science & AI", gambar: "assets/img/kursus/data science & ai.jpeg", level: "Menengah", jam: 55 },
+    devops: { judul: "DevOps & Automation", gambar: "assets/img/kursus/devops &automatisasion.jpeg", level: "Menengah", jam: 38 },
+    mobile: { judul: "Mobile App Development", gambar: "assets/img/kursus/mobile app development.jpeg", level: "Pemula", jam: 48 },
+    network: { judul: "Network Engineer", gambar: "assets/img/kursus/network.jpeg", level: "Pemula", jam: 32 },
   };
+
+  // tujuan saat kotak provider / tombol sertifikasi diklik
+  const LINK_SERTIFIKASI = "sertifikasi.html";
+
+  // provider sertifikasi (isi sesuai yang benar-benar ada di webmu)
+  // mau pakai logo? tambahkan: logo: "assets/img/provider/nama.png"
+  const PROVIDER = [
+    { id: "microsoft", nama: "Microsoft" },
+    { id: "comptia", nama: "CompTIA" },
+    { id: "isc2", nama: "ISC2" },
+    { id: "aws", nama: "AWS" },
+    { id: "google", nama: "Google" },
+    { id: "cisco", nama: "Cisco" },
+    { id: "iiba", nama: "IIBA" },
+    { id: "istqb", nama: "ISTQB" },
+    { id: "isaca", nama: "ISACA" },
+    { id: "kubernetes", nama: "Kubernetes" },
+    { id: "oracle", nama: "Oracle" },
+    { id: "pmi", nama: "PMI" },
+  ];
 
   // bahasa pemrograman -> kursus yang cocok
   const BAHASA = {
@@ -186,7 +161,7 @@
 
   const tampilLengkap = () => {
     content.innerHTML = `
-      <h4 class="kursus-lengkap">Kursus Lengkap</h4>
+      <h4 class="title-lengkap">Kursus Lengkap</h4>
       <p>Pilih jalur belajar sesuai tujuanmu. Setiap kursus disusun bertahap supaya skill barumu bisa langsung dipraktikkan.</p>
       <div class="katalog-path-grid">${Object.keys(KURSUS).map(kotakKursus).join("")}</div>
       <a class="katalog-semua" href="${LINK_SEMUA}">
@@ -195,17 +170,35 @@
       </a>`;
     content.scrollTop = 0;
   };
+  // kotak provider: tampilkan logo kalau ada, kalau tidak namanya
+  const kotakProvider = ({ id, nama, logo }) => `
+    <a class="katalog-provider" href="${LINK_SERTIFIKASI}?provider=${id}">
+      ${logo ? `<img src="${logo}" alt="${nama}" />` : nama}
+    </a>`;
+
+  const tampilSertifikasi = () => {
+    content.innerHTML = `
+      <h4 class="title-lengkap">Jalur Sertifikasi</h4>
+      <p>Persiapkan diri untuk sertifikasi industri dengan jalur belajar terarah, lengkap dengan materi, proyek, dan latihan soal.</p>
+      <h4>Provider</h4>
+      <div class="katalog-provider-grid">${PROVIDER.map(kotakProvider).join("")}</div>
+      <a class="katalog-semua" href="${LINK_SERTIFIKASI}">
+        Jelajahi semua sertifikasi
+        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+      </a>`;
+    content.scrollTop = 0;
+  };
   // end render
 
   // start interaksi
   const pilihMenu = (key) => {
-    menu
-      .querySelectorAll(".is-active")
-      .forEach((el) => el.classList.remove("is-active"));
+    menu.querySelectorAll(".is-active").forEach((el) => el.classList.remove("is-active"));
     menu.querySelector(`[data-menu="${key}"]`)?.classList.add("is-active");
 
     if (key === "lengkap") {
       tampilLengkap();
+    } else if (key === "sertifikat") {
+      tampilSertifikasi();
     } else {
       tampilBahasa();
     }

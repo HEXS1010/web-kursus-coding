@@ -31,6 +31,17 @@ class Navbar extends HTMLElement {
                       aria-hidden="true"
                     ></i>
                     <span class="katalog-menu-label">Kursus Lengkap</span>
+                    <span class="katalog-segitiga" aria-hidden="true"></span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="katalog-menu-item"
+                    data-menu="sertifikat"
+                  >
+                    <i class="fa-solid fa-certificate" aria-hidden="true"></i>
+                    <span class="katalog-menu-label">Sertifikasi</span>
+                    <span class="katalog-segitiga" aria-hidden="true"></span>
                   </button>
                 </nav>
 
