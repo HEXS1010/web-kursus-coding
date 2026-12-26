@@ -6,20 +6,72 @@
   --kuning-600: #d19c00;
   --navy: #030038;
   --soft: #f0f0f0;
-  --hijau: #b2ea3a;
-  --biru: #66c1fb;
-  --merah: #dd5879;
-  --ungu: #A77BFA;
-  --soft-cream: #fff5e1;
 
-  --warna-line: #5a5a5a76;
-  --pink: #fd44b0;
-  --pink2: #F47AB5;
-  --bg-full: #080015;
-  --hitam: black;
+  /* hijau */
+  --hijau-50: #f8fee7;
+  --hijau-100: #effdca;
+  --hijau-200: #dffb9b;
+  --hijau-300: #c8f561;
+  --hijau-400: #b2ea3a; /* warna acuan */ 
+  --hijau-500: #90cf13;
+  --hijau-600: #6fa60a;
+  --hijau-700: #547e0d;
+  --hijau-800: #446311;
+  --hijau-900: #3a5413;
+  --hijau-950: #1d2f04;
+
+  /* biru */
+  --biru-50: #f0f8ff;
+  --biru-100: #e0f0fe;
+  --biru-200: #bae2fd;
+  --biru-300: #66c1fb; /* warna acuan */
+  --biru-400: #39b0f7;
+  --biru-500: #0f96e8;
+  --biru-600: #0377c6;
+  --biru-700: #035fa1;
+  --biru-800: #075185;
+  --biru-900: #0c436e;
+  --biru-950: #082b49;
+
+  /* merah */
+  --merah-50: #fdf3f4;
+  --merah-100: #fce7ea;
+  --merah-200: #f8d3da;
+  --merah-300: #f2afbc;
+  --merah-400: #e9839a;
+  --merah-500: #dd5879; /* warna acuan */
+  --merah-600: #c83661;
+  --merah-700: #a82851;
+  --merah-800: #8d2449;
+  --merah-900: #792243;
+  --merah-950: #430e21;
+
+  /* ungu */
+  --ungu-50: #e6e4ff;
+  --ungu-100: #d3cfff;
+  --ungu-200: #b2a8ff;
+  --ungu-300: #8874ff;
+  --ungu-400: #6a3eff;
+  --ungu-500: #5913ff;
+  --ungu-600: #6000ff;
+  --ungu-700: #6400ff;
+  --ungu-800: #5600e4;
+  --ungu-900: #3e00b0;
+  --ungu-950: #080015; /* ungu bg dan sebagai acuan */
+  
+  
+  /* netral  */
   --putih: white;
   --abu-p: rgb(205, 205, 205);
   --abu-2: rgb(245, 245, 245);
+  
+  /* warna coba coba */
+  --ungu: #A77BFA;
+  --warna-line: #5a5a5a76;
+  --pink: #fd44b0;
+  --pink2: #F47AB5;
+  --hitam: black;
+  --soft-cream: #fff5e1;
 
   /* font */
   --font-code: "source-code-pro", monospace;
@@ -30,10 +82,6 @@
   --abu-abu-muda: #f2f2f2;
   --abu-abu: #858585;
   --abu-abu-gelap: #333333;
-
-  /* Warna ungu */
-  --ungu-search: #5b21b6;
-  --ungu-search-hover: #4c1d95;
 }
 
 * {
@@ -47,7 +95,7 @@ html {
 }
 
 body {
-  background-color: var(--bg-full);
+  background-color: var(--ungu-950);
 }
 
 a {
