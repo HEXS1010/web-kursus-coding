@@ -186,7 +186,7 @@
 
   const tampilLengkap = () => {
     content.innerHTML = `
-      <h4>Kursus Lengkap</h4>
+      <h4 class="kursus-lengkap">Kursus Lengkap</h4>
       <p>Pilih jalur belajar sesuai tujuanmu. Setiap kursus disusun bertahap supaya skill barumu bisa langsung dipraktikkan.</p>
       <div class="katalog-path-grid">${Object.keys(KURSUS).map(kotakKursus).join("")}</div>
       <a class="katalog-semua" href="${LINK_SEMUA}">

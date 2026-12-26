@@ -200,6 +200,13 @@
   gap: 1rem;
 }
 
+.katalog-content h4.kursus-lengkap {
+  font-family: var(--font-code);
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
 .katalog-path {
   display: flex;
   flex-direction: column;
@@ -222,8 +229,9 @@
 }
 
 .katalog-path h5 {
-  font-family: var(--font-nunito);
-  font-size: 1rem;
+  font-family: var(--font-code);
+  font-weight: 600;
+  font-size: 1.2rem;
   color: var(--hitam);
 }
 
