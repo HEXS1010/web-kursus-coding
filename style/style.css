@@ -530,7 +530,7 @@ header {
   font-family: var(--font-code);
   font-weight: 600;
   font-size: 2.6rem;
-  color: var(--hijau);
+  color: var(--hijau-400);
   /* text-align: center; */
   margin: 0;
 }
@@ -609,7 +609,7 @@ header {
 }
 
 .rail-btn:focus-visible {
-  outline: 2px solid var(--biru);
+  outline: 2px solid var(--biru-300);
   outline-offset: 3px;
 }
 
@@ -788,7 +788,7 @@ header {
 
 .course-meta li i {
   font-size: 0.65rem;
-  color: var(--biru);
+  color: var(--biru-300);
 }
 
 .course-link {
@@ -800,7 +800,7 @@ header {
   font-family: var(--font-des);
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--biru);
+  color: var(--biru-300);
 }
 
 .course-link i {
@@ -813,7 +813,7 @@ header {
 }
 
 .course-link:focus-visible {
-  outline: 2px solid var(--biru);
+  outline: 2px solid var(--biru-300);
   outline-offset: 3px;
   border-radius: 4px;
 }
