@@ -534,23 +534,23 @@ header {
 }
 
 .course-title h5 {
-  font-family: var(--font-nunito);
-  font-weight: 800;
-  font-size: 3rem;
-  color: var(--putih);
+  font-family: var(--font-code);
+  font-weight: 600;
+  font-size: 2.6rem;
+  color: var(--hijau);
   /* text-align: center; */
   margin: 0;
 }
 
 .course-title p {
-  font-family: var(--font-code);
+  font-family: var(--font-des);
   font-weight: 400;
-  font-size: 1rem;
+  font-size: 1.2rem;
   color: var(--abu-p);
   margin-top: 1rem;
-  /* text-align: center; */
-  max-width: 60%;
+  max-width: 50%;
   margin-bottom: 2rem;
+  line-height: .8cm;
 }
 
 /* kursus card start */
