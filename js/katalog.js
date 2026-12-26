@@ -4,16 +4,65 @@
   if (!menu || !content) return;
 
   // start data
+  // tujuan tombol bawah di Kursus Lengkap (ganti sesuai halamanmu)
+  const LINK_SEMUA = "kursus.html";
+
+  // level & jam masih contoh, ganti dengan data asli
   const KURSUS = {
-    frontend: { judul: "Frontend Developer", gambar: "assets/img/kursus/frontend.jpeg" },
-    backend: { judul: "Backend Developer", gambar: "assets/img/kursus/backend.jpeg" },
-    fullstack: { judul: "Fullstack Developer", gambar: "assets/img/kursus/fullstack.jpeg" },
-    cloud: { judul: "Cloud Computing", gambar: "assets/img/kursus/cloud computating.jpeg" },
-    cyber: { judul: "Cyber Security", gambar: "assets/img/kursus/cybhersecurity.jpeg" },
-    data: { judul: "Data Science & AI", gambar: "assets/img/kursus/data science & ai.jpeg" },
-    devops: { judul: "DevOps & Automation", gambar: "assets/img/kursus/devops &automatisasion.jpeg" },
-    mobile: { judul: "Mobile App Development", gambar: "assets/img/kursus/mobile app development.jpeg" },
-    network: { judul: "Network Engineer", gambar: "assets/img/kursus/network.jpeg" },
+    frontend: {
+      judul: "Frontend Developer",
+      gambar: "assets/img/kursus/frontend.jpeg",
+      level: "Pemula",
+      jam: 40,
+    },
+    backend: {
+      judul: "Backend Developer",
+      gambar: "assets/img/kursus/backend.jpeg",
+      level: "Pemula",
+      jam: 45,
+    },
+    fullstack: {
+      judul: "Fullstack Developer",
+      gambar: "assets/img/kursus/fullstack.jpeg",
+      level: "Menengah",
+      jam: 90,
+    },
+    cloud: {
+      judul: "Cloud Computing",
+      gambar: "assets/img/kursus/cloud computating.jpeg",
+      level: "Menengah",
+      jam: 35,
+    },
+    cyber: {
+      judul: "Cyber Security",
+      gambar: "assets/img/kursus/cybhersecurity.jpeg",
+      level: "Pemula",
+      jam: 30,
+    },
+    data: {
+      judul: "Data Science & AI",
+      gambar: "assets/img/kursus/data science & ai.jpeg",
+      level: "Menengah",
+      jam: 55,
+    },
+    devops: {
+      judul: "DevOps & Automation",
+      gambar: "assets/img/kursus/devops &automatisasion.jpeg",
+      level: "Menengah",
+      jam: 38,
+    },
+    mobile: {
+      judul: "Mobile App Development",
+      gambar: "assets/img/kursus/mobile app development.jpeg",
+      level: "Pemula",
+      jam: 48,
+    },
+    network: {
+      judul: "Network Engineer",
+      gambar: "assets/img/kursus/network.jpeg",
+      level: "Pemula",
+      jam: 32,
+    },
   };
 
   // bahasa pemrograman -> kursus yang cocok
@@ -98,6 +147,23 @@
       <h5>${KURSUS[id].judul}</h5>
     </article>`;
 
+  // kotak kursus tanpa gambar (menu Kursus Lengkap)
+  const kotakKursus = (id) => `
+    <article class="katalog-path">
+      <h5>${KURSUS[id].judul}</h5>
+      <div class="katalog-path-info">
+        <span><i class="fa-solid fa-signal" aria-hidden="true"></i> ${KURSUS[id].level}</span>
+        <span>${KURSUS[id].jam} jam</span>
+      </div>
+    </article>`;
+
+  // tombol bawah di Kursus Topik -> pindah ke Kursus Lengkap
+  const tombolSemua = () => `
+    <button type="button" class="katalog-semua" data-semua>
+      Lihat semua ${Object.keys(KURSUS).length} kursus
+      <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+    </button>`;
+
   const tampilBahasa = () => {
     content.innerHTML = `
       <h4 class="title-topik">Kursus Topik</h4>
@@ -105,24 +171,41 @@
       <h4>Bahasa Pemrograman Populer</h4>
       <div class="katalog-bahasa-grid">${POPULER.map(kotakBahasa).join("")}</div>
       <h4>Topik Populer</h4>
-      <div class="katalog-bahasa-grid">${Object.keys(TOPIK).map(kotakBahasa).join("")}</div>`;
+      <div class="katalog-bahasa-grid">${Object.keys(TOPIK).map(kotakBahasa).join("")}</div>
+      ${tombolSemua()}`;
+    content.scrollTop = 0;
   };
 
   const tampilKursus = (judul, ids) => {
     content.innerHTML = `
       <h4>${judul}</h4>
-      <div class="katalog-kursus-grid">${ids.map(kartu).join("")}</div>`;
+      <div class="katalog-kursus-grid">${ids.map(kartu).join("")}</div>
+      ${tombolSemua()}`;
+    content.scrollTop = 0;
+  };
+
+  const tampilLengkap = () => {
+    content.innerHTML = `
+      <h4>Kursus Lengkap</h4>
+      <p>Pilih jalur belajar sesuai tujuanmu. Setiap kursus disusun bertahap supaya skill barumu bisa langsung dipraktikkan.</p>
+      <div class="katalog-path-grid">${Object.keys(KURSUS).map(kotakKursus).join("")}</div>
+      <a class="katalog-semua" href="${LINK_SEMUA}">
+        Jelajahi semua kursus
+        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+      </a>`;
     content.scrollTop = 0;
   };
   // end render
 
   // start interaksi
   const pilihMenu = (key) => {
-    menu.querySelectorAll(".is-active").forEach((el) => el.classList.remove("is-active"));
+    menu
+      .querySelectorAll(".is-active")
+      .forEach((el) => el.classList.remove("is-active"));
     menu.querySelector(`[data-menu="${key}"]`)?.classList.add("is-active");
 
     if (key === "lengkap") {
-      tampilKursus("Kursus Lengkap", Object.keys(KURSUS));
+      tampilLengkap();
     } else {
       tampilBahasa();
     }
@@ -135,6 +218,12 @@
 
   // klik kotak bahasa/topik di content kanan
   content.addEventListener("click", (e) => {
+    if (e.target.closest("[data-semua]")) {
+      e.stopPropagation();
+      pilihMenu("lengkap");
+      return;
+    }
+
     const box = e.target.closest("[data-bahasa]");
     if (!box) return;
     const key = box.dataset.bahasa;

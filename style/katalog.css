@@ -49,7 +49,7 @@
   background-color: transparent;
   color: var(--hitam);
   font-family: var(--font-code);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 1.2rem;
   letter-spacing: 0.02em;
   text-align: left;
@@ -62,7 +62,8 @@
 /* yang diklik tetap paling menonjol: ungu muda lembut */
 .katalog-menu-item.is-active {
   background-color: var(--putih);
-  color: var(--ungu);
+  color: var(--merah);
+  font-weight: 700;
 }
 
 /* ikon di samping label menu */
@@ -159,8 +160,8 @@
 
 .katalog-box:hover {
   background-color: var(--abu-2);
-  border-color: var(--ungu);
-  color: var(--ungu);
+  border-color: var(--pink);
+  color: var(--pink);
   box-shadow: 4px 4px 0 0 var(--hitam);
   transform: translate(-4px, -4px);
 }
@@ -192,6 +193,78 @@
   color: var(--hitam);
 }
 
+/* kotak kursus lengkap: 3 kolom */
+.katalog-path-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.katalog-path {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 8rem;
+  padding: 0.8rem;
+  border: 1px solid var(--abu-p);
+  border-radius: 6px;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.katalog-path:hover {
+  border-color: var(--pink);
+  box-shadow: 4px 4px 0 0 var(--hitam);
+  transform: translate(-4px, -4px);
+}
+
+.katalog-path h5 {
+  font-family: var(--font-nunito);
+  font-size: 1rem;
+  color: var(--hitam);
+}
+
+/* baris level & jam, dipisah garis titik-titik */
+.katalog-path-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.6rem;
+  border-top: 1px dotted var(--hitam);
+  font-family: var(--font-des);
+  font-size: 0.85rem;
+}
+
+/* tombol bawah dengan tanda panah */
+.katalog-semua {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: fit-content;
+  margin: 1.5rem auto 0;
+  padding: 0.5rem;
+  border: none;
+  background-color: transparent;
+  color: var(--merah);
+  font-family: var(--font-code);
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.katalog-semua i {
+  transition: transform 0.2s ease;
+}
+
+.katalog-semua:hover i {
+  transform: translateX(5px);
+}
+
 /* mobile: panel menumpuk satu kolom */
 @media (max-width: 1023px) {
   .katalog-panel {
@@ -221,6 +294,10 @@
     min-height: 0;
     max-height: none;
   }
+
+  .katalog-path-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 /* layar sempit: kotak bahasa tetap 3 kolom, hanya mengecil */
@@ -242,7 +319,8 @@
     font-size: 0.85rem;
   }
 
-  .katalog-kursus-grid {
+  .katalog-kursus-grid,
+  .katalog-path-grid {
     grid-template-columns: 1fr;
   }
 }

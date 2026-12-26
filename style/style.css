@@ -304,13 +304,6 @@ header {
   border-bottom: 1px solid var(--warna-line);
 }
 
-/* .kelebihan-content:hover {
-  transform: translate(-6px, -6px);
-  box-shadow: 6px 6px 0 0 var(--putih);
-  position: relative;
-  z-index: 1;
-} */
-
 .icon-header {
   display: flex;
   align-items: center;
