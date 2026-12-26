@@ -15,7 +15,7 @@ header {
   justify-content: center;
   align-items: center;
   gap: 1rem;
-  background-color: var(--kuning);
+  background-color: var(--kuning-500);
   height: 55px;
   padding-block: 20px;
 }
@@ -92,8 +92,8 @@ header {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background-color: var(--kuning);
-  box-shadow: 0 0 10px var(--kuning);
+  background-color: var(--kuning-500);
+  box-shadow: 0 0 10px var(--kuning-500);
 }
 
 .mosaic-title {
@@ -107,12 +107,12 @@ header {
 }
 
 .mosaic-highlight {
-  color: var(--kuning);
+  color: var(--kuning-500);
 }
 
 .mosaic-desc {
   font-family: var(--font-des);
-  font-size: 1rem;
+  font-size: 1.1rem;
   line-height: 1.7;
   color: var(--abu-p);
   max-width: 52ch;
@@ -144,7 +144,7 @@ header {
 }
 
 .mosaic-btn-primary {
-  background-color: var(--kuning);
+  background-color: var(--kuning-500);
   color: #111;
 }
 
@@ -249,7 +249,7 @@ header {
 }
 
 .logo-color {
-  color: var(--kuning);
+  color: var(--kuning-500);
 }
 
 .about-title p {
@@ -350,7 +350,7 @@ header {
 }
 
 .kelebihan-des {
-  font-family: var(--font-nunito);
+  font-family: var(--font-des);
   font-size: 1.1rem;
   line-height: 1.8;
   /* color: rgb(255 255 255 / 0.7); */
