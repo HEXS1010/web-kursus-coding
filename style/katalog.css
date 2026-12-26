@@ -62,7 +62,7 @@
 /* yang diklik tetap paling menonjol: ungu muda lembut */
 .katalog-menu-item.is-active {
   background-color: var(--putih);
-  color: var(--merah);
+  color: var(--merah-500);
   font-weight: 700;
 }
 
@@ -167,8 +167,8 @@
 
 .katalog-box:hover {
   background-color: var(--abu-2);
-  border-color: var(--merah-gelap);
-  color: var(--merah-gelap);
+  border-color: var(--merah-600);
+  color: var(--merah-600);
   box-shadow: 4px 4px 0 0 var(--hitam);
   transform: translate(-4px, -4px);
 }
@@ -294,7 +294,7 @@
   padding: 0.5rem;
   border: none;
   background-color: transparent;
-  color: var(--merah-gelap);
+  color: var(--merah-600);
   font-family: var(--font-code);
   font-weight: 600;
   font-size: 1rem;

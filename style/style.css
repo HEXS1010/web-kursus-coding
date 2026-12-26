@@ -603,7 +603,7 @@ header {
 }
 
 .rail-btn:hover:not(:disabled) {
-  color: var(--biru);
+  color: var(--biru-300);
   border-color: rgb(130 255 210 / 0.5);
   background: rgb(130 255 210 / 0.12);
 }
@@ -690,7 +690,7 @@ header {
 
 .tag-frontend {
   color: #06121a;
-  background: linear-gradient(135deg, #b9ffe9, var(--biru));
+  background: linear-gradient(135deg, #b9ffe9, var(--biru-300));
   box-shadow: 0 4px 14px rgb(130 255 210 / 0.3);
 }
 
@@ -910,7 +910,7 @@ header {
 }
 
 .podium-2 .podium-avatar {
-  border-color: var(--biru);
+  border-color: var(--biru-300);
 }
 
 .podium-3 .podium-avatar {
@@ -926,7 +926,7 @@ header {
   width: 1.9rem;
   height: 1.9rem;
   border-radius: 50%;
-  background-color: var(--biru);
+  background-color: var(--biru-300);
   color: var(--ungu-gelap);
   font-size: 0.85rem;
   box-shadow: 0 0.35rem 0.9rem rgb(0 0 0 / 35%);
@@ -971,7 +971,7 @@ header {
 }
 
 .podium-2 .podium-batang {
-  background: linear-gradient(180deg, var(--biru), var(--ungu2));
+  background: linear-gradient(180deg, var(--biru-300), var(--ungu2));
   color: var(--putih);
 }
 
@@ -1082,7 +1082,7 @@ header {
 
 .partner-logo:hover {
   /* [DIUBAH] border menyala mint saat hover (tanpa geser posisi, supaya sel tetap menyambung) */
-  border-color: var(--biru);
+  border-color: var(--biru-300);
   background-color: rgb(130 255 210 / 0.06);
   color: var(--putih);
   opacity: 1;
