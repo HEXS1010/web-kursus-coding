@@ -7,7 +7,7 @@ class Navbar extends HTMLElement {
       </div>
 
       <nav class="navbar">
-        <img src="assets/img/Logo/Logo-V3.png" alt="gambar logo" />
+        <img src="assets/img/Logo/Logo-V6.png" alt="gambar logo" />
         <div class="nav-menu" id="navMenu">
           <ul class="nav-menu-list">
             <li class="dropdown">
