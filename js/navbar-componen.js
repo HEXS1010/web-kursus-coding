@@ -63,7 +63,7 @@ class Navbar extends HTMLElement {
 
             <li><a href="ebook.html">Ebook</a></li>
             <li><a href="#">Berlangganan</a></li>
-            <li><a href="#">About</a></li>
+            <li><a href="index.html">About</a></li>
           </ul>
 
           <div class="nav-button">
@@ -84,7 +84,7 @@ class Navbar extends HTMLElement {
           <span></span>
         </button>
       </nav>
-    `;
+    ;`
   }
 }
 
