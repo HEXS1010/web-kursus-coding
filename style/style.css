@@ -833,17 +833,19 @@ header {
 }
 
 .event-header h6 {
-  font-family: var(--font-nunito);
+  font-family: var(--font-code);
   font-weight: 600;
-  font-size: 3.5rem;
-  color: var(--putih);
+  font-size: 3rem;
+  color: var(--biru-300);
   text-align: center;
 }
 
 .event-header p {
-  font-family: var(--font-code);
+  font-family: var(--font-des);
   font-weight: 400;
   font-size: 1.1rem;
+  line-height: .8cm;
+  letter-spacing: 0.2;
   color: var(--abu-p);
   max-width: 60%;
   text-align: center;
@@ -989,6 +991,42 @@ header {
 }
 
 /* podium juara end */
+
+/* pixel gambar event start */
+.pixel-img {
+  position: absolute;
+  height: 4rem;
+  width: auto;
+  max-width: 100%;
+}
+
+.pixel-img--lampu {
+  top: 35%;
+  left: 20%;
+}
+
+.pixel-img--petir {
+  bottom: 15%;
+  left: 10%;
+}
+
+.pixel-img--level-up {
+  /* width: 10%; */
+  top: 5%;
+  right: 10%;
+  transform: rotate(30deg);
+}
+
+.pixel-img--piala {
+  top: 40%;
+  right: 30%;
+}
+
+.pixel-img--toa {
+  top: 24rem;
+  right: 0;
+}
+/* pixel gambar event end */
 /* event end */
 
 /* partner start */
