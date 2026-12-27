@@ -1011,10 +1011,8 @@ header {
 }
 
 .pixel-img--level-up {
-  /* width: 10%; */
   top: 5%;
   right: 10%;
-  transform: rotate(30deg);
 }
 
 .pixel-img--piala {
