@@ -161,6 +161,20 @@ body {
   margin-bottom: 1rem;
 }
 
+.tutorial-lesson ul,
+.tutorial-lesson ol {
+  max-width: none;
+  font-size: 1.0625rem;
+  font-family: var(--font-des);
+  line-height: 1.7;
+  margin: 0 0 1.25rem 1.25rem;
+  padding-left: 1.25rem;
+}
+
+.tutorial-lesson li + li {
+  margin-top: 0.5rem;
+}
+
 /* teks judul menu sidebar */
 .tutorial-lesson h2 {
   font-family: var(--font-code);
@@ -189,7 +203,7 @@ body {
   background: #222;
   color: #eee;
   border-radius: 12px;
-  margin-bottom: 20px;
+  margin: 1.25rem 0 20px;
 }
 
 .code-box pre {
