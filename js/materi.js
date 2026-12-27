@@ -59,9 +59,9 @@ const MATERI = {
       <tr><td>Notepad</td><td>Bawaan Windows</td></tr>
       <tr><td>TextEdit</td><td>Bawaan macOS</td></tr>
     </table>
-
     <p>Untuk belajar, disarankan memakai <strong>Visual Studio Code</strong> (VS Code).</p>
     <h3>Membuat Halaman Pertama di VS Code</h3>
+
     <ol>
       <li>Unduh dan pasang VS Code dari <code>https://code.visualstudio.com</code>.</li>
       <li>Buat folder baru, misalnya <code>belajar-html</code>.</li>
@@ -85,12 +85,22 @@ const MATERI = {
     <ol start="6">
       <li>Buka file <code>index.html</code> di browser dengan klik dua kali pada file tersebut.</li>
     </ol>
-
     <h3>Tips di VS Code</h3>
     <p>Ketik <code>!</code> di file HTML yang masih kosong, lalu tekan <code>Tab</code>. Struktur dasar HTML akan dibuat otomatis.</p>
     <p>Kamu juga bisa memasang ekstensi <strong>Live Server</strong> agar halaman di browser diperbarui otomatis setiap kali file disimpan.</p>
     <h3>Memakai Notepad</h3>
     <p>Tulis kode di Notepad, pilih <strong>Save As</strong>, ubah jenis file menjadi <strong>All Files</strong>, lalu simpan dengan nama <code>index.html</code>.</p>
+    <h3>Video Penjelasan</h3>
+
+    <div class="video-embed">
+      <div class="video-embed-header">
+        <span class="video-embed-dot"></span>
+        <span class="video-embed-title">Cara Download dan Install Visual Studio Code</span>
+      </div>
+      <div class="video-embed-frame">
+        <iframe src="https://www.youtube.com/embed/F3BKQd6QGnA" title="Cara Download dan Install Visual Studio Code" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+    </div>
     <h3>Coba Sendiri</h3>
     <p>Buat file <code>index.html</code>, ganti judulnya dengan namamu, lalu buka di browser.</p>
   `,
@@ -108,21 +118,17 @@ const MATERI = {
     <p>Ini paragraf pertamaku.</p>
   </body>
 </html>`)}
-
     <h3>Judul dan Paragraf</h3>
 
     ${kode(`<h1>Judul Utama</h1>
 <h2>Sub Judul</h2>
 <p>Ini adalah paragraf.</p>`)}
-
     <h3>Link</h3>
 
     ${kode(`<a href="https://www.google.com">Buka Google</a>`)}
-
     <h3>Gambar</h3>
 
     ${kode(`<img src="kucing.jpg" alt="Foto kucing" width="300">`)}
-
     <h3>Tombol</h3>
 
     ${kode(`<button>Klik Saya</button>`)}
@@ -135,7 +141,17 @@ const MATERI = {
       <tr><td><code>&lt;img&gt;</code></td><td>Menampilkan gambar</td></tr>
       <tr><td><code>&lt;button&gt;</code></td><td>Membuat tombol</td></tr>
     </table>
+    <h3>Video Penjelasan</h3>
 
+    <div class="video-embed">
+      <div class="video-embed-header">
+        <span class="video-embed-dot"></span>
+        <span class="video-embed-title">Struktur Dasar HTML</span>
+      </div>
+      <div class="video-embed-frame">
+        <iframe src="https://www.youtube.com/embed/ttaz5sbZxNQ" title="Struktur Dasar HTML" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+    </div>
     <h3>Coba Sendiri</h3>
     <p>Buat file <code>index.html</code> yang berisi satu judul, satu paragraf, dan satu link.</p>
   `,
@@ -152,14 +168,12 @@ const MATERI = {
       <tr><td>Isi</td><td>Aku sedang belajar HTML.</td></tr>
       <tr><td>Tag penutup</td><td><code>&lt;/p&gt;</code></td></tr>
     </table>
-
     <h3>Element Bersarang</h3>
     <p>Element bisa berada di dalam element lain. Ini disebut <em>nested element</em>.</p>
 
     ${kode(`<body>
   <p>Aku <strong>sangat</strong> suka coding.</p>
 </body>`)}
-
     <p>Pada contoh di atas, <code>&lt;strong&gt;</code> berada di dalam <code>&lt;p&gt;</code>, dan <code>&lt;p&gt;</code> berada di dalam <code>&lt;body&gt;</code>. Tag yang dibuka terakhir harus ditutup lebih dulu.</p>
     <h3>Element Kosong</h3>
     <p>Beberapa element tidak punya isi dan tidak butuh tag penutup. Ini disebut <em>void element</em>.</p>
@@ -174,8 +188,18 @@ const MATERI = {
       <tr><td><code>&lt;hr&gt;</code></td><td>Garis pemisah</td></tr>
       <tr><td><code>&lt;img&gt;</code></td><td>Menampilkan gambar</td></tr>
     </table>
-
     <p>HTML tidak membedakan huruf besar dan kecil, tetapi sebaiknya tulis tag dengan huruf kecil agar rapi.</p>
+    <h3>Video Penjelasan</h3>
+
+    <div class="video-embed">
+      <div class="video-embed-header">
+        <span class="video-embed-dot"></span>
+        <span class="video-embed-title">Mengenal Tag, Element, dan Atribut HTML</span>
+      </div>
+      <div class="video-embed-frame">
+        <iframe src="https://www.youtube.com/embed/-JUQkyr99Aw" title="Mengenal Tag, Element, dan Atribut HTML" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+    </div>
     <h3>Coba Sendiri</h3>
     <p>Buat sebuah paragraf yang di dalamnya ada satu kata bercetak tebal.</p>
   `,
@@ -185,7 +209,6 @@ const MATERI = {
     <p><em>Attribute</em> adalah informasi tambahan untuk sebuah element. Attribute ditulis di tag pembuka dengan format <code>nama="nilai"</code>.</p>
 
     ${kode(`<a href="https://www.wikipedia.org">Buka Wikipedia</a>`)}
-
     <p><code>href</code> adalah nama attribute, sedangkan alamat di dalam tanda kutip adalah nilainya.</p>
     <h3>Attribute yang Sering Dipakai</h3>
 
@@ -205,8 +228,18 @@ const MATERI = {
       <tr><td><code>style</code></td><td>Mengatur tampilan</td></tr>
       <tr><td><code>lang</code></td><td>Bahasa halaman</td></tr>
     </table>
-
     <p>Biasakan memakai tanda kutip pada nilai attribute, terutama jika nilainya mengandung spasi.</p>
+    <h3>Video Penjelasan</h3>
+
+    <div class="video-embed">
+      <div class="video-embed-header">
+        <span class="video-embed-dot"></span>
+        <span class="video-embed-title">Attribute pada HTML</span>
+      </div>
+      <div class="video-embed-frame">
+        <iframe src="https://www.youtube.com/embed/ykCg5qwDLdg" title="Attribute pada HTML" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+    </div>
     <h3>Coba Sendiri</h3>
     <p>Tambahkan attribute <code>title</code> pada sebuah judul, lalu arahkan kursor ke judul tersebut.</p>
   `,
@@ -221,7 +254,6 @@ const MATERI = {
 <h4>Heading 4</h4>
 <h5>Heading 5</h5>
 <h6>Heading 6</h6>`)}
-
     <h3>Cara Memakai Heading</h3>
     <p>Gunakan heading secara berurutan agar halaman mudah dibaca, baik oleh pengguna maupun mesin pencari.</p>
 
@@ -236,11 +268,9 @@ const MATERI = {
       <tr><td><code>&lt;h2&gt;</code></td><td>Judul bagian</td></tr>
       <tr><td><code>&lt;h3&gt;</code></td><td>Judul sub bagian</td></tr>
     </table>
-
     <p>Jangan memakai heading hanya untuk membesarkan teks. Untuk mengubah ukuran, gunakan CSS.</p>
 
     ${kode(`<h1 style="font-size: 48px;">Judul Lebih Besar</h1>`)}
-
     <h3>Coba Sendiri</h3>
     <p>Susun judul untuk halaman profilmu memakai <code>&lt;h1&gt;</code>, <code>&lt;h2&gt;</code>, dan <code>&lt;h3&gt;</code>.</p>
   `,
@@ -251,7 +281,6 @@ const MATERI = {
 
     ${kode(`<p>Ini paragraf pertama.</p>
 <p>Ini paragraf kedua.</p>`)}
-
     <h3>Spasi dan Baris Baru</h3>
     <p>Browser menganggap banyak spasi atau enter di dalam kode sebagai satu spasi saja.</p>
 
@@ -260,13 +289,11 @@ const MATERI = {
   di beberapa baris,
   tetapi tampil dalam satu baris.
 </p>`)}
-
     <h3>Pindah Baris dan Garis Pemisah</h3>
 
     ${kode(`<p>Jalan Mawar No. 1<br>Jakarta</p>
 <hr>
 <p>Teks setelah garis pemisah.</p>`)}
-
     <h3>Teks Sesuai Aslinya</h3>
     <p>Gunakan <code>&lt;pre&gt;</code> jika spasi dan baris baru ingin ditampilkan persis seperti yang ditulis.</p>
 
@@ -282,7 +309,6 @@ Kelas : 10
       <tr><td><code>&lt;hr&gt;</code></td><td>Garis pemisah</td></tr>
       <tr><td><code>&lt;pre&gt;</code></td><td>Menampilkan teks sesuai format aslinya</td></tr>
     </table>
-
     <h3>Coba Sendiri</h3>
     <p>Tulis alamatmu dalam satu paragraf yang terdiri dari tiga baris.</p>
   `,
@@ -292,16 +318,13 @@ Kelas : 10
     <p>Attribute <code>style</code> dipakai untuk mengatur tampilan element, seperti warna, ukuran, dan posisi teks.</p>
 
     ${kode(`<tag style="properti: nilai;">Isi</tag>`)}
-
     <h3>Warna Teks dan Latar</h3>
 
     ${kode(`<h1 style="color: blue;">Teks Biru</h1>
 <p style="background-color: yellow;">Latar kuning.</p>`)}
-
     <h3>Font dan Ukuran</h3>
 
     ${kode(`<p style="font-family: Arial; font-size: 20px;">Teks Arial ukuran 20px.</p>`)}
-
     <h3>Perataan Teks</h3>
 
     ${kode(`<h2 style="text-align: center;">Judul di Tengah</h2>`)}
@@ -314,7 +337,6 @@ Kelas : 10
       <tr><td><code>font-size</code></td><td>Ukuran huruf</td></tr>
       <tr><td><code>text-align</code></td><td>Perataan teks</td></tr>
     </table>
-
     <p>Beberapa properti bisa ditulis sekaligus, dipisahkan dengan titik koma <code>;</code>.</p>
     <h3>Coba Sendiri</h3>
     <p>Buat judul berwarna merah yang berada di tengah halaman.</p>
@@ -348,7 +370,6 @@ Kelas : 10
       <tr><td><code>&lt;sub&gt;</code></td><td>Teks bawah</td></tr>
       <tr><td><code>&lt;sup&gt;</code></td><td>Teks atas</td></tr>
     </table>
-
     <p><code>&lt;strong&gt;</code> dan <code>&lt;em&gt;</code> memberi makna pada teks, sedangkan <code>&lt;b&gt;</code> dan <code>&lt;i&gt;</code> terutama untuk tampilan.</p>
     <h3>Coba Sendiri</h3>
     <p>Tulis harga lama yang dicoret, lalu harga baru yang ditebalkan.</p>
@@ -363,16 +384,13 @@ Kelas : 10
     ${kode(`<blockquote cite="https://example.com">
   Belajar sedikit demi sedikit lebih baik daripada tidak sama sekali.
 </blockquote>`)}
-
     <h3>Kutipan Pendek</h3>
     <p><code>&lt;q&gt;</code> dipakai untuk kutipan di dalam kalimat. Browser otomatis menambahkan tanda kutip.</p>
 
     ${kode(`<p>Guru berkata <q>rajinlah berlatih</q> setiap hari.</p>`)}
-
     <h3>Singkatan</h3>
 
     ${kode(`<p><abbr title="HyperText Markup Language">HTML</abbr> mudah dipelajari.</p>`)}
-
     <h3>Alamat dan Judul Karya</h3>
 
     ${kode(`<address>
@@ -390,7 +408,6 @@ Kelas : 10
       <tr><td><code>&lt;address&gt;</code></td><td>Informasi kontak penulis</td></tr>
       <tr><td><code>&lt;cite&gt;</code></td><td>Judul sebuah karya</td></tr>
     </table>
-
     <h3>Coba Sendiri</h3>
     <p>Tulis kata motivasi favoritmu menggunakan <code>&lt;blockquote&gt;</code>.</p>
   `,
@@ -401,7 +418,6 @@ Kelas : 10
 
     ${kode(`<!-- Ini adalah komentar -->
 <p>Teks ini tampil di browser.</p>`)}
-
     <h3>Kegunaan Comment</h3>
     <p>Memberi penjelasan pada bagian kode:</p>
 
@@ -410,13 +426,11 @@ Kelas : 10
 
 <!-- Bagian isi -->
 <p>Selamat datang!</p>`)}
-
     <p>Menyembunyikan kode sementara:</p>
 
     ${kode(`<!--
 <p>Paragraf ini disembunyikan dulu.</p>
 -->`)}
-
     <p>Comment tetap bisa dibaca siapa saja lewat <em>View Page Source</em>. Jangan menyimpan password atau data rahasia di dalamnya.</p>
     <h3>Coba Sendiri</h3>
     <p>Tambahkan comment sebagai penanda pada setiap bagian halamanmu.</p>
@@ -429,7 +443,6 @@ Kelas : 10
     ${kode(`<h1 style="color: tomato;">Warna Teks</h1>
 <p style="background-color: lightblue;">Warna Latar</p>
 <p style="border: 2px solid green;">Warna Garis Tepi</p>`)}
-
     <h3>Cara Menulis Warna</h3>
     <p>Warna yang sama bisa ditulis dengan beberapa cara. Ketiga contoh ini menghasilkan warna merah.</p>
 
@@ -444,12 +457,10 @@ Kelas : 10
       <tr><td>RGB</td><td><code>rgb(255, 0, 0)</code></td><td>Campuran merah, hijau, biru (0 sampai 255)</td></tr>
       <tr><td>HSL</td><td><code>hsl(0, 100%, 50%)</code></td><td>Rona, saturasi, kecerahan</td></tr>
     </table>
-
     <h3>Warna Transparan</h3>
     <p>Gunakan <code>rgba</code> untuk mengatur transparansi. Angka terakhir bernilai 0 (tidak terlihat) sampai 1 (penuh).</p>
 
     ${kode(`<p style="background-color: rgba(255, 0, 0, 0.3);">Latar merah transparan</p>`)}
-
     <h3>Coba Sendiri</h3>
     <p>Buat kotak teks dengan latar gelap dan tulisan terang.</p>
   `,
@@ -462,14 +473,12 @@ Kelas : 10
   color: blue;
   font-size: 18px;
 }`)}
-
     <p><code>p</code> disebut <em>selector</em>, <code>color</code> adalah <em>property</em>, dan <code>blue</code> adalah <em>value</em>.</p>
     <h3>Tiga Cara Memakai CSS</h3>
     <h3>1. Inline CSS</h3>
     <p>Ditulis langsung pada element.</p>
 
     ${kode(`<p style="color: blue;">Teks biru</p>`)}
-
     <h3>2. Internal CSS</h3>
     <p>Ditulis di dalam tag <code>&lt;style&gt;</code> pada bagian <code>&lt;head&gt;</code>.</p>
 
@@ -478,7 +487,6 @@ Kelas : 10
     p { color: blue; }
   </style>
 </head>`)}
-
     <h3>3. External CSS</h3>
     <p>Ditulis di file terpisah, lalu dihubungkan dengan <code>&lt;link&gt;</code>.</p>
 
@@ -492,7 +500,6 @@ Kelas : 10
       <tr><td>Internal</td><td>Satu halaman</td></tr>
       <tr><td>External</td><td>Banyak halaman (paling disarankan)</td></tr>
     </table>
-
     <h3>Jarak dan Garis Tepi</h3>
 
     ${kode(`div {
@@ -500,8 +507,18 @@ Kelas : 10
   padding: 16px;
   margin: 20px;
 }`)}
-
     <p><code>padding</code> adalah jarak di dalam garis tepi, sedangkan <code>margin</code> adalah jarak di luarnya.</p>
+    <h3>Video Penjelasan</h3>
+
+    <div class="video-embed">
+      <div class="video-embed-header">
+        <span class="video-embed-dot"></span>
+        <span class="video-embed-title">3 Cara Menulis CSS: Inline, Internal dan External</span>
+      </div>
+      <div class="video-embed-frame">
+        <iframe src="https://www.youtube.com/embed/oLoNiRE39V8" title="3 Cara Menulis CSS: Inline, Internal dan External" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+    </div>
     <h3>Coba Sendiri</h3>
     <p>Buat file <code>style.css</code>, lalu ubah warna latar halamanmu lewat file tersebut.</p>
   `,
@@ -511,13 +528,11 @@ Kelas : 10
     <p>Link menghubungkan satu halaman ke halaman lain. Link dibuat dengan tag <code>&lt;a&gt;</code> dan attribute <code>href</code>.</p>
 
     ${kode(`<a href="https://www.google.com">Buka Google</a>`)}
-
     <h3>Membuka di Tab Baru</h3>
 
     ${kode(`<a href="https://www.google.com" target="_blank" rel="noopener noreferrer">
   Buka di tab baru
 </a>`)}
-
     <h3>URL Absolut dan Relatif</h3>
 
     ${kode(`<!-- Absolut: alamat lengkap ke website lain -->
@@ -525,17 +540,14 @@ Kelas : 10
 
 <!-- Relatif: halaman di website sendiri -->
 <a href="tentang.html">Tentang Kami</a>`)}
-
     <h3>Link Email</h3>
 
     ${kode(`<a href="mailto:halo@example.com">Kirim Email</a>`)}
-
     <h3>Link ke Bagian Halaman</h3>
 
     ${kode(`<a href="#kontak">Ke bagian kontak</a>
 
 <h2 id="kontak">Kontak</h2>`)}
-
     <h3>Gambar Sebagai Link</h3>
 
     ${kode(`<a href="index.html">
@@ -548,7 +560,6 @@ Kelas : 10
       <tr><td><code>target="_blank"</code></td><td>Membuka link di tab baru</td></tr>
       <tr><td><code>rel="noopener noreferrer"</code></td><td>Keamanan untuk link tab baru</td></tr>
     </table>
-
     <h3>Coba Sendiri</h3>
     <p>Buat dua halaman yang bisa saling berpindah lewat link.</p>
   `,
@@ -558,12 +569,10 @@ Kelas : 10
     <p>Gambar ditampilkan dengan tag <code>&lt;img&gt;</code>. Tag ini tidak butuh tag penutup.</p>
 
     ${kode(`<img src="kucing.jpg" alt="Kucing sedang tidur">`)}
-
     <p><code>src</code> berisi lokasi gambar, sedangkan <code>alt</code> berisi teks pengganti jika gambar gagal tampil. <code>alt</code> juga dibacakan oleh pembaca layar.</p>
     <h3>Mengatur Ukuran</h3>
 
     ${kode(`<img src="kucing.jpg" alt="Kucing" width="300" height="200">`)}
-
     <p>Jika hanya <code>width</code> yang diisi, tinggi gambar menyesuaikan secara proporsional.</p>
     <h3>Lokasi Gambar</h3>
 
@@ -575,7 +584,6 @@ Kelas : 10
 
 <!-- Dari internet -->
 <img src="https://example.com/foto.jpg" alt="Foto">`)}
-
     <h3>Gambar Responsif</h3>
 
     ${kode(`<img src="pantai.jpg" alt="Pantai" style="max-width: 100%; height: auto;">`)}
@@ -588,7 +596,6 @@ Kelas : 10
       <tr><td>SVG</td><td>Logo dan ikon</td></tr>
       <tr><td>WebP</td><td>Gambar web berukuran ringan</td></tr>
     </table>
-
     <h3>Coba Sendiri</h3>
     <p>Tampilkan foto favoritmu dengan lebar 250 dan isi <code>alt</code> yang jelas.</p>
   `,
@@ -625,14 +632,12 @@ Kelas : 10
       <tr><td><code>&lt;th&gt;</code></td><td>Sel judul</td></tr>
       <tr><td><code>&lt;td&gt;</code></td><td>Sel data</td></tr>
     </table>
-
     <h3>Menambahkan Garis</h3>
 
     ${kode(`<style>
   table { border-collapse: collapse; }
   th, td { border: 1px solid black; padding: 8px; }
 </style>`)}
-
     <h3>Menggabungkan Sel</h3>
     <p><code>colspan</code> menggabungkan kolom, sedangkan <code>rowspan</code> menggabungkan baris.</p>
 
@@ -645,7 +650,17 @@ Kelas : 10
     <td>10</td>
   </tr>
 </table>`)}
+    <h3>Video Penjelasan</h3>
 
+    <div class="video-embed">
+      <div class="video-embed-header">
+        <span class="video-embed-dot"></span>
+        <span class="video-embed-title">HTML Dasar: Table</span>
+      </div>
+      <div class="video-embed-frame">
+        <iframe src="https://www.youtube.com/embed/7-QNafrXigs" title="HTML Dasar: Table" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+    </div>
     <h3>Coba Sendiri</h3>
     <p>Buat tabel jadwal pelajaran untuk dua hari.</p>
   `,
@@ -661,7 +676,6 @@ Kelas : 10
   <li>Teh</li>
   <li>Susu</li>
 </ul>`)}
-
     <h3>Ordered List</h3>
     <p>Daftar berurutan, ditandai dengan angka.</p>
 
@@ -670,7 +684,6 @@ Kelas : 10
   <li>Mandi</li>
   <li>Sarapan</li>
 </ol>`)}
-
     <p>Gunakan attribute <code>type</code> untuk mengganti jenis penomoran, misalnya <code>&lt;ol type="A"&gt;</code>.</p>
     <h3>Description List</h3>
     <p>Daftar istilah beserta penjelasannya.</p>
@@ -681,7 +694,6 @@ Kelas : 10
   <dt>CSS</dt>
   <dd>Tampilan halaman web</dd>
 </dl>`)}
-
     <h3>List Bersarang</h3>
 
     ${kode(`<ul>
@@ -702,7 +714,6 @@ Kelas : 10
       <tr><td><code>&lt;dt&gt;</code></td><td>Istilah</td></tr>
       <tr><td><code>&lt;dd&gt;</code></td><td>Penjelasan istilah</td></tr>
     </table>
-
     <h3>Coba Sendiri</h3>
     <p>Buat daftar hobi dengan <code>&lt;ul&gt;</code> dan langkah membuat teh dengan <code>&lt;ol&gt;</code>.</p>
   `,
@@ -720,7 +731,6 @@ Kelas : 10
 
   <button type="submit">Daftar</button>
 </form>`)}
-
     <p><code>action</code> adalah tujuan pengiriman data, sedangkan <code>method</code> adalah cara pengirimannya. Data hanya terkirim jika input memiliki attribute <code>name</code>.</p>
     <h3>Jenis Input</h3>
 
@@ -732,7 +742,6 @@ Kelas : 10
 <input type="radio" name="gender" value="P"> Perempuan
 
 <input type="checkbox" name="hobi" value="membaca"> Membaca`)}
-
     <h3>Textarea dan Select</h3>
 
     ${kode(`<textarea name="pesan" rows="4" cols="30"></textarea>
@@ -751,9 +760,19 @@ Kelas : 10
       <tr><td><code>&lt;select&gt;</code></td><td>Pilihan dropdown</td></tr>
       <tr><td><code>&lt;button&gt;</code></td><td>Tombol kirim</td></tr>
     </table>
-
     <h3>GET dan POST</h3>
     <p><code>get</code> menampilkan data di URL, cocok untuk pencarian. <code>post</code> tidak menampilkannya di URL, sehingga lebih cocok untuk data pribadi (tetap gunakan HTTPS).</p>
+    <h3>Video Penjelasan</h3>
+
+    <div class="video-embed">
+      <div class="video-embed-header">
+        <span class="video-embed-dot"></span>
+        <span class="video-embed-title">Membuat Input Form HTML dan Tipe Input</span>
+      </div>
+      <div class="video-embed-frame">
+        <iframe src="https://www.youtube.com/embed/snY06Cfma6g" title="Membuat Input Form HTML dan Tipe Input" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+    </div>
     <h3>Coba Sendiri</h3>
     <p>Buat form kontak berisi nama, email, pesan, dan tombol kirim.</p>
   `,

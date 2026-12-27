@@ -84,7 +84,7 @@ class Navbar extends HTMLElement {
           <span></span>
         </button>
       </nav>
-    ;`
+    `;
   }
 }
 
