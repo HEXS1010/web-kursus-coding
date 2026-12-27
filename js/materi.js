@@ -90,7 +90,7 @@ const MATERI = {
     <p>Kamu juga bisa memasang ekstensi <strong>Live Server</strong> agar halaman di browser diperbarui otomatis setiap kali file disimpan.</p>
     <h3>Memakai Notepad</h3>
     <p>Tulis kode di Notepad, pilih <strong>Save As</strong>, ubah jenis file menjadi <strong>All Files</strong>, lalu simpan dengan nama <code>index.html</code>.</p>
-    <h3>Video Penjelasan</h3>
+    <h3 style="text-align: center;">Video Penjelasan</h3>
 
     <div class="video-embed">
       <div class="video-embed-header">
@@ -141,7 +141,7 @@ const MATERI = {
       <tr><td><code>&lt;img&gt;</code></td><td>Menampilkan gambar</td></tr>
       <tr><td><code>&lt;button&gt;</code></td><td>Membuat tombol</td></tr>
     </table>
-    <h3>Video Penjelasan</h3>
+    <h3 style="text-align: center;">Video Penjelasan</h3>
 
     <div class="video-embed">
       <div class="video-embed-header">
@@ -189,7 +189,7 @@ const MATERI = {
       <tr><td><code>&lt;img&gt;</code></td><td>Menampilkan gambar</td></tr>
     </table>
     <p>HTML tidak membedakan huruf besar dan kecil, tetapi sebaiknya tulis tag dengan huruf kecil agar rapi.</p>
-    <h3>Video Penjelasan</h3>
+    <h3 style="text-align: center;">Video Penjelasan</h3>
 
     <div class="video-embed">
       <div class="video-embed-header">
@@ -229,7 +229,7 @@ const MATERI = {
       <tr><td><code>lang</code></td><td>Bahasa halaman</td></tr>
     </table>
     <p>Biasakan memakai tanda kutip pada nilai attribute, terutama jika nilainya mengandung spasi.</p>
-    <h3>Video Penjelasan</h3>
+    <h3 style="text-align: center;">Video Penjelasan</h3>
 
     <div class="video-embed">
       <div class="video-embed-header">
@@ -271,6 +271,17 @@ const MATERI = {
     <p>Jangan memakai heading hanya untuk membesarkan teks. Untuk mengubah ukuran, gunakan CSS.</p>
 
     ${kode(`<h1 style="font-size: 48px;">Judul Lebih Besar</h1>`)}
+    <h3 style="text-align: center;">Video Penjelasan</h3>
+
+    <div class="video-embed">
+      <div class="video-embed-header">
+        <span class="video-embed-dot"></span>
+        <span class="video-embed-title">Mengenal Heading, Paragraph dan Text</span>
+      </div>
+      <div class="video-embed-frame">
+        <iframe src="https://www.youtube.com/embed/ow26UFUa5as" title="Mengenal Heading, Paragraph dan Text" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+    </div>
     <h3>Coba Sendiri</h3>
     <p>Susun judul untuk halaman profilmu memakai <code>&lt;h1&gt;</code>, <code>&lt;h2&gt;</code>, dan <code>&lt;h3&gt;</code>.</p>
   `,
@@ -309,6 +320,17 @@ Kelas : 10
       <tr><td><code>&lt;hr&gt;</code></td><td>Garis pemisah</td></tr>
       <tr><td><code>&lt;pre&gt;</code></td><td>Menampilkan teks sesuai format aslinya</td></tr>
     </table>
+    <h3 style="text-align: center;">Video Penjelasan</h3>
+
+    <div class="video-embed">
+      <div class="video-embed-header">
+        <span class="video-embed-dot"></span>
+        <span class="video-embed-title">HTML Dasar: Paragraf</span>
+      </div>
+      <div class="video-embed-frame">
+        <iframe src="https://www.youtube.com/embed/Dl_bIYBc9gM" title="HTML Dasar: Paragraf" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+    </div>
     <h3>Coba Sendiri</h3>
     <p>Tulis alamatmu dalam satu paragraf yang terdiri dari tiga baris.</p>
   `,
@@ -338,6 +360,17 @@ Kelas : 10
       <tr><td><code>text-align</code></td><td>Perataan teks</td></tr>
     </table>
     <p>Beberapa properti bisa ditulis sekaligus, dipisahkan dengan titik koma <code>;</code>.</p>
+    <h3 style="text-align: center;">Video Penjelasan</h3>
+
+    <div class="video-embed">
+      <div class="video-embed-header">
+        <span class="video-embed-dot"></span>
+        <span class="video-embed-title">HTML Styles Tutorial for Beginners</span>
+      </div>
+      <div class="video-embed-frame">
+        <iframe src="https://www.youtube.com/embed/Nf7IcuDyZjQ" title="HTML Styles Tutorial for Beginners" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+    </div>
     <h3>Coba Sendiri</h3>
     <p>Buat judul berwarna merah yang berada di tengah halaman.</p>
   `,
@@ -371,6 +404,17 @@ Kelas : 10
       <tr><td><code>&lt;sup&gt;</code></td><td>Teks atas</td></tr>
     </table>
     <p><code>&lt;strong&gt;</code> dan <code>&lt;em&gt;</code> memberi makna pada teks, sedangkan <code>&lt;b&gt;</code> dan <code>&lt;i&gt;</code> terutama untuk tampilan.</p>
+    <h3 style="text-align: center;">Video Penjelasan</h3>
+
+    <div class="video-embed">
+      <div class="video-embed-header">
+        <span class="video-embed-dot"></span>
+        <span class="video-embed-title">Mengenal Heading, Paragraph dan Text</span>
+      </div>
+      <div class="video-embed-frame">
+        <iframe src="https://www.youtube.com/embed/ow26UFUa5as" title="Mengenal Heading, Paragraph dan Text" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+    </div>
     <h3>Coba Sendiri</h3>
     <p>Tulis harga lama yang dicoret, lalu harga baru yang ditebalkan.</p>
   `,
@@ -408,6 +452,17 @@ Kelas : 10
       <tr><td><code>&lt;address&gt;</code></td><td>Informasi kontak penulis</td></tr>
       <tr><td><code>&lt;cite&gt;</code></td><td>Judul sebuah karya</td></tr>
     </table>
+    <h3 style="text-align: center;">Video Penjelasan</h3>
+
+    <div class="video-embed">
+      <div class="video-embed-header">
+        <span class="video-embed-dot"></span>
+        <span class="video-embed-title">HTML Quotation and Citation Elements</span>
+      </div>
+      <div class="video-embed-frame">
+        <iframe src="https://www.youtube.com/embed/xhJwwnhjl5k" title="HTML Quotation and Citation Elements" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+    </div>
     <h3>Coba Sendiri</h3>
     <p>Tulis kata motivasi favoritmu menggunakan <code>&lt;blockquote&gt;</code>.</p>
   `,
@@ -432,6 +487,17 @@ Kelas : 10
 <p>Paragraf ini disembunyikan dulu.</p>
 -->`)}
     <p>Comment tetap bisa dibaca siapa saja lewat <em>View Page Source</em>. Jangan menyimpan password atau data rahasia di dalamnya.</p>
+    <h3 style="text-align: center;">Video Penjelasan</h3>
+
+    <div class="video-embed">
+      <div class="video-embed-header">
+        <span class="video-embed-dot"></span>
+        <span class="video-embed-title">Tutorial HTML Comment</span>
+      </div>
+      <div class="video-embed-frame">
+        <iframe src="https://www.youtube.com/embed/IiWwlZn62WI" title="Tutorial HTML Comment" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+    </div>
     <h3>Coba Sendiri</h3>
     <p>Tambahkan comment sebagai penanda pada setiap bagian halamanmu.</p>
   `,
@@ -461,6 +527,17 @@ Kelas : 10
     <p>Gunakan <code>rgba</code> untuk mengatur transparansi. Angka terakhir bernilai 0 (tidak terlihat) sampai 1 (penuh).</p>
 
     ${kode(`<p style="background-color: rgba(255, 0, 0, 0.3);">Latar merah transparan</p>`)}
+    <h3 style="text-align: center;">Video Penjelasan</h3>
+
+    <div class="video-embed">
+      <div class="video-embed-header">
+        <span class="video-embed-dot"></span>
+        <span class="video-embed-title">Tutorial Color atau Warna di HTML</span>
+      </div>
+      <div class="video-embed-frame">
+        <iframe src="https://www.youtube.com/embed/YU5ebNQam4w" title="Tutorial Color atau Warna di HTML" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+    </div>
     <h3>Coba Sendiri</h3>
     <p>Buat kotak teks dengan latar gelap dan tulisan terang.</p>
   `,
@@ -508,7 +585,7 @@ Kelas : 10
   margin: 20px;
 }`)}
     <p><code>padding</code> adalah jarak di dalam garis tepi, sedangkan <code>margin</code> adalah jarak di luarnya.</p>
-    <h3>Video Penjelasan</h3>
+    <h3 style="text-align: center;">Video Penjelasan</h3>
 
     <div class="video-embed">
       <div class="video-embed-header">
@@ -560,6 +637,17 @@ Kelas : 10
       <tr><td><code>target="_blank"</code></td><td>Membuka link di tab baru</td></tr>
       <tr><td><code>rel="noopener noreferrer"</code></td><td>Keamanan untuk link tab baru</td></tr>
     </table>
+    <h3 style="text-align: center;">Video Penjelasan</h3>
+
+    <div class="video-embed">
+      <div class="video-embed-header">
+        <span class="video-embed-dot"></span>
+        <span class="video-embed-title">Mengenal Link di HTML</span>
+      </div>
+      <div class="video-embed-frame">
+        <iframe src="https://www.youtube.com/embed/UFRiOlQi_Is" title="Mengenal Link di HTML" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+    </div>
     <h3>Coba Sendiri</h3>
     <p>Buat dua halaman yang bisa saling berpindah lewat link.</p>
   `,
@@ -596,6 +684,17 @@ Kelas : 10
       <tr><td>SVG</td><td>Logo dan ikon</td></tr>
       <tr><td>WebP</td><td>Gambar web berukuran ringan</td></tr>
     </table>
+    <h3 style="text-align: center;">Video Penjelasan</h3>
+
+    <div class="video-embed">
+      <div class="video-embed-header">
+        <span class="video-embed-dot"></span>
+        <span class="video-embed-title">HTML Dasar: Image</span>
+      </div>
+      <div class="video-embed-frame">
+        <iframe src="https://www.youtube.com/embed/yb_emYhY3Pc" title="HTML Dasar: Image" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+    </div>
     <h3>Coba Sendiri</h3>
     <p>Tampilkan foto favoritmu dengan lebar 250 dan isi <code>alt</code> yang jelas.</p>
   `,
@@ -650,7 +749,7 @@ Kelas : 10
     <td>10</td>
   </tr>
 </table>`)}
-    <h3>Video Penjelasan</h3>
+    <h3 style="text-align: center;">Video Penjelasan</h3>
 
     <div class="video-embed">
       <div class="video-embed-header">
@@ -714,6 +813,17 @@ Kelas : 10
       <tr><td><code>&lt;dt&gt;</code></td><td>Istilah</td></tr>
       <tr><td><code>&lt;dd&gt;</code></td><td>Penjelasan istilah</td></tr>
     </table>
+    <h3 style="text-align: center;">Video Penjelasan</h3>
+
+    <div class="video-embed">
+      <div class="video-embed-header">
+        <span class="video-embed-dot"></span>
+        <span class="video-embed-title">HTML Dasar: List</span>
+      </div>
+      <div class="video-embed-frame">
+        <iframe src="https://www.youtube.com/embed/gLHEoeupIZs" title="HTML Dasar: List" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+    </div>
     <h3>Coba Sendiri</h3>
     <p>Buat daftar hobi dengan <code>&lt;ul&gt;</code> dan langkah membuat teh dengan <code>&lt;ol&gt;</code>.</p>
   `,
@@ -762,7 +872,7 @@ Kelas : 10
     </table>
     <h3>GET dan POST</h3>
     <p><code>get</code> menampilkan data di URL, cocok untuk pencarian. <code>post</code> tidak menampilkannya di URL, sehingga lebih cocok untuk data pribadi (tetap gunakan HTTPS).</p>
-    <h3>Video Penjelasan</h3>
+    <h3 style="text-align: center;">Video Penjelasan</h3>
 
     <div class="video-embed">
       <div class="video-embed-header">
