@@ -1,14 +1,14 @@
 (() => {
   const TUTORIALS = {
-    "html-css": {
+    html: {
       tab: "HTML",
-      label: "HTML & CSS",
+      label: "HTML",
       badge: "HTML",
       color: "#fff000",
       badgeColor: "#222",
       subtitle: "The Language for Building Web Pages",
       desc1: "HTML is the standard markup language for creating Web pages.",
-      desc2: "This tutorial will teach you everything about HTML & CSS.",
+      desc2: "This tutorial will teach you everything about HTML.",
       menu: [
         "HTML Introduction",
         "HTML Editors",
@@ -17,12 +17,9 @@
         "HTML Attributes",
         "HTML Headings",
         "HTML Paragraphs",
-        "HTML Styles",
         "HTML Formatting",
         "HTML Quotations",
         "HTML Comments",
-        "HTML Colors",
-        "HTML CSS",
         "HTML Links",
         "HTML Images",
         "HTML Tables",
@@ -363,7 +360,7 @@
   });
 
   const slug = new URLSearchParams(window.location.search).get("kursus");
-  const base = TUTORIALS[slug] || TUTORIALS["html-css"];
+  const base = TUTORIALS[slug] || TUTORIALS.html;
   const data = { ...base, menu: [...base.menu, "Penutup"] };
 
   const el = (id) => document.getElementById(id);
@@ -384,7 +381,7 @@
   const lastIndex = data.menu.length - 1;
 
   // simpan progress supaya tidak hilang saat refresh
-  const storageKey = `progress-${TUTORIALS[slug] ? slug : "html-css"}`;
+  const storageKey = `progress-${TUTORIALS[slug] ? slug : "html"}`;
   let selesai = new Set();
   try {
     selesai = new Set(JSON.parse(localStorage.getItem(storageKey)) || []);

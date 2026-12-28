@@ -358,16 +358,16 @@ const QUIZ_BANK = {
       question: "Apakah heading boleh dipakai hanya untuk membesarkan teks?",
       options: [
         "A. Boleh, asalkan di tengah",
-        "B. Tidak, untuk mengubah ukuran gunakan CSS",
+        "B. Tidak, gunakan cara yang sesuai untuk mengatur tampilan",
         "C. Boleh, selama di dalam <body>",
         "D. Hanya boleh di <head>",
       ],
       answer: 1,
     },
     {
-      question: "Properti CSS yang dipakai untuk mengubah ukuran teks heading adalah?",
-      options: ["A. color", "B. font-family", "C. text-align", "D. font-size"],
-      answer: 3,
+      question: "Atribut apa yang bisa dipakai untuk mengubah ukuran teks heading?",
+      options: ["A. style", "B. href", "C. src", "D. alt"],
+      answer: 0,
     },
     {
       question: "Susunan heading paling tepat untuk 'Resep Masakan' → 'Nasi Goreng' → 'Bahan' adalah?",
@@ -748,7 +748,7 @@ const MATERI = {
   "HTML Introduction": `
     <h3>Apa Itu HTML?</h3>
     <p>HTML (<em>HyperText Markup Language</em>) adalah bahasa markup untuk menyusun isi halaman web, seperti judul, paragraf, gambar, dan link.</p>
-    <p>HTML bukan bahasa pemrograman. Tugasnya memberi struktur, sedangkan tampilan diatur CSS dan interaksi diatur JavaScript.</p>
+    <p>HTML bukan bahasa pemrograman. Tugas utamanya adalah memberi struktur pada isi halaman web.</p>
 
     <h3>Bentuk HTML</h3>
     <p>HTML ditulis menggunakan <em>tag</em>. Umumnya ada tag pembuka, isi, dan tag penutup:</p>
@@ -1000,7 +1000,7 @@ const MATERI = {
       <tr><td><code>&lt;h2&gt;</code></td><td>Judul bagian</td></tr>
       <tr><td><code>&lt;h3&gt;</code></td><td>Judul sub bagian</td></tr>
     </table>
-    <p>Jangan memakai heading hanya untuk membesarkan teks. Untuk mengubah ukuran, gunakan CSS.</p>
+    <p>Jangan memakai heading hanya untuk membesarkan teks. Gunakan heading sesuai tingkat kepentingannya.</p>
 
     ${kode(`<h1 style="font-size: 48px;">Judul Lebih Besar</h1>`)}
     <h3 style="text-align: center;">Video Penjelasan</h3>
@@ -1060,44 +1060,6 @@ Kelas : 10
       </div>
       <div class="video-embed-frame">
         <iframe src="https://www.youtube.com/embed/Dl_bIYBc9gM" title="HTML Dasar: Paragraf" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-      </div>
-    </div>
-  `,
-
-  "HTML Styles": `
-    <h3>Apa Itu Attribute Style?</h3>
-    <p>Attribute <code>style</code> dipakai untuk mengatur tampilan element, seperti warna, ukuran, dan posisi teks.</p>
-
-    ${kode(`<tag style="properti: nilai;">Isi</tag>`)}
-    <h3>Warna Teks dan Latar</h3>
-
-    ${kode(`<h1 style="color: blue;">Teks Biru</h1>
-<p style="background-color: yellow;">Latar kuning.</p>`)}
-    <h3>Font dan Ukuran</h3>
-
-    ${kode(`<p style="font-family: Arial; font-size: 20px;">Teks Arial ukuran 20px.</p>`)}
-    <h3>Perataan Teks</h3>
-
-    ${kode(`<h2 style="text-align: center;">Judul di Tengah</h2>`)}
-
-    <table>
-      <tr><th>Properti</th><th>Fungsi</th></tr>
-      <tr><td><code>color</code></td><td>Warna teks</td></tr>
-      <tr><td><code>background-color</code></td><td>Warna latar</td></tr>
-      <tr><td><code>font-family</code></td><td>Jenis huruf</td></tr>
-      <tr><td><code>font-size</code></td><td>Ukuran huruf</td></tr>
-      <tr><td><code>text-align</code></td><td>Perataan teks</td></tr>
-    </table>
-    <p>Beberapa properti bisa ditulis sekaligus, dipisahkan dengan titik koma <code>;</code>.</p>
-    <h3 style="text-align: center;">Video Penjelasan</h3>
-
-    <div class="video-embed">
-      <div class="video-embed-header">
-        <span class="video-embed-dot"></span>
-        <span class="video-embed-title">HTML Styles Tutorial for Beginners</span>
-      </div>
-      <div class="video-embed-frame">
-        <iframe src="https://www.youtube.com/embed/Nf7IcuDyZjQ" title="HTML Styles Tutorial for Beginners" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </div>
     </div>
   `,
@@ -1219,100 +1181,6 @@ Kelas : 10
       </div>
       <div class="video-embed-frame">
         <iframe src="https://www.youtube.com/embed/IiWwlZn62WI" title="Tutorial HTML Comment" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-      </div>
-    </div>
-  `,
-
-  "HTML Colors": `
-    <h3>Warna di HTML</h3>
-    <p>Warna bisa dipakai untuk teks, latar belakang, dan garis tepi.</p>
-
-    ${kode(`<h1 style="color: tomato;">Warna Teks</h1>
-<p style="background-color: lightblue;">Warna Latar</p>
-<p style="border: 2px solid green;">Warna Garis Tepi</p>`)}
-    <h3>Cara Menulis Warna</h3>
-    <p>Warna yang sama bisa ditulis dengan beberapa cara. Ketiga contoh ini menghasilkan warna merah.</p>
-
-    ${kode(`<p style="color: red;">Nama warna</p>
-<p style="color: #ff0000;">Kode HEX</p>
-<p style="color: rgb(255, 0, 0);">Kode RGB</p>`)}
-
-    <table>
-      <tr><th>Format</th><th>Contoh</th><th>Keterangan</th></tr>
-      <tr><td>Nama</td><td><code>red</code></td><td>Paling mudah diingat</td></tr>
-      <tr><td>HEX</td><td><code>#ff0000</code></td><td>Paling sering dipakai</td></tr>
-      <tr><td>RGB</td><td><code>rgb(255, 0, 0)</code></td><td>Campuran merah, hijau, biru (0 sampai 255)</td></tr>
-      <tr><td>HSL</td><td><code>hsl(0, 100%, 50%)</code></td><td>Rona, saturasi, kecerahan</td></tr>
-    </table>
-    <h3>Warna Transparan</h3>
-    <p>Gunakan <code>rgba</code> untuk mengatur transparansi. Angka terakhir bernilai 0 (tidak terlihat) sampai 1 (penuh).</p>
-
-    ${kode(`<p style="background-color: rgba(255, 0, 0, 0.3);">Latar merah transparan</p>`)}
-    <h3 style="text-align: center;">Video Penjelasan</h3>
-
-    <div class="video-embed">
-      <div class="video-embed-header">
-        <span class="video-embed-dot"></span>
-        <span class="video-embed-title">Tutorial Color atau Warna di HTML</span>
-      </div>
-      <div class="video-embed-frame">
-        <iframe src="https://www.youtube.com/embed/YU5ebNQam4w" title="Tutorial Color atau Warna di HTML" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-      </div>
-    </div>
-  `,
-
-  "HTML CSS": `
-    <h3>Apa Itu CSS?</h3>
-    <p>CSS (<em>Cascading Style Sheets</em>) adalah bahasa untuk mengatur tampilan halaman web. HTML memberi struktur, CSS memberi gaya.</p>
-
-    ${kode(`p {
-  color: blue;
-  font-size: 18px;
-}`)}
-    <p><code>p</code> disebut <em>selector</em>, <code>color</code> adalah <em>property</em>, dan <code>blue</code> adalah <em>value</em>.</p>
-    <h3>Tiga Cara Memakai CSS</h3>
-    <h3>1. Inline CSS</h3>
-    <p>Ditulis langsung pada element.</p>
-
-    ${kode(`<p style="color: blue;">Teks biru</p>`)}
-    <h3>2. Internal CSS</h3>
-    <p>Ditulis di dalam tag <code>&lt;style&gt;</code> pada bagian <code>&lt;head&gt;</code>.</p>
-
-    ${kode(`<head>
-  <style>
-    p { color: blue; }
-  </style>
-</head>`)}
-    <h3>3. External CSS</h3>
-    <p>Ditulis di file terpisah, lalu dihubungkan dengan <code>&lt;link&gt;</code>.</p>
-
-    ${kode(`<head>
-  <link rel="stylesheet" href="style.css">
-</head>`)}
-
-    <table>
-      <tr><th>Cara</th><th>Cocok untuk</th></tr>
-      <tr><td>Inline</td><td>Perubahan kecil pada satu element</td></tr>
-      <tr><td>Internal</td><td>Satu halaman</td></tr>
-      <tr><td>External</td><td>Banyak halaman (paling disarankan)</td></tr>
-    </table>
-    <h3>Jarak dan Garis Tepi</h3>
-
-    ${kode(`div {
-  border: 1px solid gray;
-  padding: 16px;
-  margin: 20px;
-}`)}
-    <p><code>padding</code> adalah jarak di dalam garis tepi, sedangkan <code>margin</code> adalah jarak di luarnya.</p>
-    <h3 style="text-align: center;">Video Penjelasan</h3>
-
-    <div class="video-embed">
-      <div class="video-embed-header">
-        <span class="video-embed-dot"></span>
-        <span class="video-embed-title">3 Cara Menulis CSS: Inline, Internal dan External</span>
-      </div>
-      <div class="video-embed-frame">
-        <iframe src="https://www.youtube.com/embed/oLoNiRE39V8" title="3 Cara Menulis CSS: Inline, Internal dan External" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </div>
     </div>
   `,
@@ -1500,9 +1368,9 @@ Kelas : 10
 
     ${kode(`<dl>
   <dt>HTML</dt>
-  <dd>Struktur halaman web</dd>
-  <dt>CSS</dt>
-  <dd>Tampilan halaman web</dd>
+  <dd>Bahasa markup untuk menyusun struktur halaman web</dd>
+  <dt>Tag</dt>
+  <dd>Penanda yang digunakan untuk menulis elemen HTML</dd>
 </dl>`)}
     <h3>List Bersarang</h3>
 
