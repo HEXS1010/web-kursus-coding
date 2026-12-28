@@ -7,6 +7,742 @@ const kode = (teks) => `
     <pre><code>${teks.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</code></pre>
   </div>`;
 
+// ===== Quiz (menempel di materi, tanpa popup halaman) =====
+// Setiap materi punya 10 soal, tetapi yang ditampilkan hanya 5 soal acak per refresh.
+const QUIZ_BANK = {
+  "HTML Introduction": [
+    {
+      question: "Saat menyimpan file HTML di Notepad, ekstensi file apa yang harus digunakan agar dapat dibuka di browser?",
+      options: ["A. index.txt", "B. index.html", "C. index.doc", "D. index.notepad"],
+      answer: 1,
+    },
+    {
+      question: "Pada pilihan 'Save as type' di Notepad, kita harus mengubahnya menjadi apa?",
+      options: ["A. Text Documents", "B. Web Page", "C. All Files", "D. Rich Text"],
+      answer: 2,
+    },
+    {
+      question: "Tag HTML mana yang digunakan untuk menampilkan judul paling besar?",
+      options: ["A. <head>", "B. <h1>", "C. <title>", "D. <h6>"],
+      answer: 1,
+    },
+    {
+      question: "Apa kepanjangan dari HTML?",
+      options: [
+        "A. Hyper Tool Multi Language",
+        "B. High Text Markup Language",
+        "C. HyperText Markup Language",
+        "D. Home Tool Markup Language",
+      ],
+      answer: 2,
+    },
+    {
+      question: "Tag HTML apa yang digunakan untuk membuat paragraf?",
+      options: ["A. <p>", "B. <pr>", "C. <para>", "D. <text>"],
+      answer: 0,
+    },
+    {
+      question: "Apa fungsi utama HTML dalam sebuah halaman web?",
+      options: [
+        "A. Mengatur warna dan tampilan",
+        "B. Memberi struktur isi halaman",
+        "C. Menjalankan logika program",
+        "D. Mengelola database",
+      ],
+      answer: 1,
+    },
+    {
+      question: "HTML termasuk kategori apa?",
+      options: [
+        "A. Bahasa markup",
+        "B. Bahasa pemrograman",
+        "C. Sistem operasi",
+        "D. Database",
+      ],
+      answer: 0,
+    },
+    {
+      question: "Deklarasi apa yang memberi tahu browser bahwa dokumen memakai HTML5?",
+      options: ["A. <html5>", "B. <meta html>", "C. <version>", "D. <!DOCTYPE html>"],
+      answer: 3,
+    },
+    {
+      question: "Teks yang muncul di tab browser ditulis di dalam tag apa?",
+      options: ["A. <head>", "B. <header>", "C. <title>", "D. <body>"],
+      answer: 2,
+    },
+    {
+      question: "Isi halaman yang tampil di browser ditulis di dalam tag apa?",
+      options: ["A. <html>", "B. <body>", "C. <head>", "D. <meta>"],
+      answer: 1,
+    },
+  ],
+  "HTML Basic Examples": [
+    {
+      question: "Tag apa yang menjadi pembungkus seluruh dokumen HTML?",
+      options: ["A. <body>", "B. <head>", "C. <html>", "D. <document>"],
+      answer: 2,
+    },
+    {
+      question: "Di dalam tag apa isi yang tampil di browser ditulis?",
+      options: ["A. <head>", "B. <body>", "C. <title>", "D. <meta>"],
+      answer: 1,
+    },
+    {
+      question: "Tag mana yang digunakan untuk membuat judul utama?",
+      options: ["A. <h1>", "B. <title>", "C. <head>", "D. <p>"],
+      answer: 0,
+    },
+    {
+      question: "Tag apa yang dipakai untuk membuat paragraf teks?",
+      options: ["A. <a>", "B. <hr>", "C. <text>", "D. <p>"],
+      answer: 3,
+    },
+    {
+      question: "Tag apa yang digunakan untuk membuat link?",
+      options: ["A. <link>", "B. <a>", "C. <url>", "D. <href>"],
+      answer: 1,
+    },
+    {
+      question: "Attribute apa pada tag <a> yang menentukan alamat tujuan link?",
+      options: ["A. src", "B. target", "C. href", "D. alt"],
+      answer: 2,
+    },
+    {
+      question: "Tag apa yang dipakai untuk menampilkan gambar?",
+      options: ["A. <img>", "B. <image>", "C. <pic>", "D. <src>"],
+      answer: 0,
+    },
+    {
+      question: "Tag apa yang membuat tombol yang bisa diklik?",
+      options: ["A. <btn>", "B. <input>", "C. <button>", "D. <click>"],
+      answer: 2,
+    },
+    {
+      question: "Apa awalan yang memberi tahu browser bahwa dokumen adalah HTML5?",
+      options: ["A. <!DOCTYPE html>", "B. <html5>", "C. <?html>", "D. <meta charset>"],
+      answer: 0,
+    },
+    {
+      question: "Manakah penulisan link ke Google yang benar?",
+      options: [
+        "A. <a url=\"https://www.google.com\">Buka Google</a>",
+        "B. <a href=\"https://www.google.com\">Buka Google</a>",
+        "C. <link to=\"https://www.google.com\">Buka Google</link>",
+        "D. <a src=\"https://www.google.com\">Buka Google</a>",
+      ],
+      answer: 1,
+    },
+  ],
+  "HTML Attributes": [
+    {
+      question: "Di bagian mana dari sebuah tag attribute ditulis?",
+      options: [
+        "A. Di antara tag pembuka dan penutup",
+        "B. Di tag pembuka",
+        "C. Setelah tag penutup",
+        "D. Di luar dokumen HTML",
+      ],
+      answer: 1,
+    },
+    {
+      question: "Manakah format penulisan attribute yang benar?",
+      options: [
+        "A. nama = nilai",
+        "B. nama:nilai",
+        "C. nama=\"nilai\"",
+        "D. [nama=nilai]",
+      ],
+      answer: 2,
+    },
+    {
+      question: "Attribute href pada tag <a> berfungsi untuk apa?",
+      options: [
+        "A. Menentukan alamat tujuan link",
+        "B. Menampilkan gambar",
+        "C. Mengatur warna teks",
+        "D. Memberi judul halaman",
+      ],
+      answer: 0,
+    },
+    {
+      question: "Attribute src pada tag <img> berfungsi untuk apa?",
+      options: [
+        "A. Teks pengganti gambar",
+        "B. Lokasi file gambar",
+        "C. Ukuran gambar",
+        "D. Judul gambar",
+      ],
+      answer: 1,
+    },
+    {
+      question: "Apa fungsi attribute alt pada gambar?",
+      options: [
+        "A. Membuat gambar lebih tajam",
+        "B. Menentukan lebar gambar",
+        "C. Teks pengganti jika gambar gagal tampil",
+        "D. Membuka gambar di tab baru",
+      ],
+      answer: 2,
+    },
+    {
+      question: "Attribute mana yang mengatur lebar dan tinggi gambar?",
+      options: ["A. size dan length", "B. width dan height", "C. w dan h", "D. min dan max"],
+      answer: 1,
+    },
+    {
+      question: "Apa fungsi attribute title pada sebuah element?",
+      options: [
+        "A. Judul tab browser",
+        "B. Keterangan saat kursor diarahkan",
+        "C. Nama file",
+        "D. Warna latar",
+      ],
+      answer: 1,
+    },
+    {
+      question: "Attribute style digunakan untuk apa?",
+      options: [
+        "A. Mengatur tampilan element",
+        "B. Menambahkan paragraf",
+        "C. Membuat link",
+        "D. Menyimpan data",
+      ],
+      answer: 0,
+    },
+    {
+      question: "Attribute lang pada tag <html> digunakan untuk apa?",
+      options: [
+        "A. Menentukan bahasa halaman",
+        "B. Menentukan panjang halaman",
+        "C. Mengatur link",
+        "D. Mengubah ukuran huruf",
+      ],
+      answer: 0,
+    },
+    {
+      question: "Mengapa nilai attribute sebaiknya dibungkus tanda kutip?",
+      options: [
+        "A. Agar browser tidak membaca tag",
+        "B. Agar aman jika nilainya mengandung spasi",
+        "C. Agar gambar tampil lebih cepat",
+        "D. Karena tanpa tanda kutip kuis menjadi salah",
+      ],
+      answer: 1,
+    },
+  ],
+  "HTML Elements": [
+    {
+      question: "Apa yang dimaksud element HTML?",
+      options: [
+        "A. Gabungan tag pembuka, isi, dan tag penutup",
+        "B. Hanya tag pembuka saja",
+        "C. File gambar di dalam halaman",
+        "D. Warna tampilan halaman",
+      ],
+      answer: 0,
+    },
+    {
+      question: "Pada <p>Aku sedang belajar HTML.</p>, manakah tag penutupnya?",
+      options: ["A. <p>", "B. </p>", "C. <p/>", "D. <end>"],
+      answer: 1,
+    },
+    {
+      question: "Apa yang dimaksud nested element?",
+      options: [
+        "A. Element yang berada di dalam element lain",
+        "B. Element tanpa tag penutup",
+        "C. Element yang tidak terlihat",
+        "D. Element yang hanya berisi angka",
+      ],
+      answer: 0,
+    },
+    {
+      question: "Pada <p>Aku <strong>sangat</strong> suka coding.</p>, tag mana yang dibuka terakhir?",
+      options: ["A. <p>", "B. <body>", "C. <strong>", "D. </p>"],
+      answer: 2,
+    },
+    {
+      question: "Aturan yang benar untuk menutup tag bersarang adalah?",
+      options: [
+        "A. Tag yang dibuka pertama ditutup lebih dulu",
+        "B. Tag yang dibuka terakhir ditutup lebih dulu",
+        "C. Semua tag tidak perlu ditutup",
+        "D. Urutan penutupan bebas",
+      ],
+      answer: 1,
+    },
+    {
+      question: "Apa itu void element?",
+      options: [
+        "A. Element yang tidak punya isi dan tidak butuh tag penutup",
+        "B. Element yang selalu kosong di layar",
+        "C. Element yang hanya ada di <head>",
+        "D. Element yang wajib memakai attribute style",
+      ],
+      answer: 0,
+    },
+    {
+      question: "Tag <br> berfungsi untuk apa?",
+      options: ["A. Membuat garis pemisah", "B. Menampilkan gambar", "C. Pindah baris", "D. Membuat tombol"],
+      answer: 2,
+    },
+    {
+      question: "Tag <hr> berfungsi untuk apa?",
+      options: ["A. Membuat garis pemisah", "B. Pindah baris", "C. Membuat paragraf", "D. Membuat link"],
+      answer: 0,
+    },
+    {
+      question: "Manakah contoh void element?",
+      options: [
+        "A. <p>Halo</p>",
+        "B. <img src=\"logo.png\" alt=\"Logo\">",
+        "C. <h1>Judul</h1>",
+        "D. <a href=\"#\">Link</a>",
+      ],
+      answer: 1,
+    },
+    {
+      question: "Apakah HTML membedakan huruf besar dan kecil pada tag?",
+      options: [
+        "A. Ya, harus selalu huruf besar",
+        "B. Ya, harus selalu huruf kecil",
+        "C. Tidak, tetapi sebaiknya memakai huruf kecil",
+        "D. Hanya untuk tag <head>",
+      ],
+      answer: 2,
+    },
+  ],
+  "HTML Headings": [
+    {
+      question: "Berapa tingkat heading yang dimiliki HTML?",
+      options: ["A. 3 tingkat", "B. 4 tingkat", "C. 5 tingkat", "D. 6 tingkat"],
+      answer: 3,
+    },
+    {
+      question: "Tag heading yang paling penting dan paling besar adalah?",
+      options: ["A. <h1>", "B. <h6>", "C. <title>", "D. <p>"],
+      answer: 0,
+    },
+    {
+      question: "Tag heading dengan tingkat paling kecil adalah?",
+      options: ["A. <h1>", "B. <h3>", "C. <h6>", "D. <h5>"],
+      answer: 2,
+    },
+    {
+      question: "Berapa kali <h1> sebaiknya dipakai dalam satu halaman?",
+      options: ["A. Satu saja", "B. Dua kali", "C. Sebanyak paragraf", "D. Tidak boleh dipakai"],
+      answer: 0,
+    },
+    {
+      question: "Tag yang tepat untuk judul bagian setelah judul utama adalah?",
+      options: ["A. <h6>", "B. <h2>", "C. <p>", "D. <head>"],
+      answer: 1,
+    },
+    {
+      question: "Tag yang biasa dipakai untuk judul sub bagian dari <h2> adalah?",
+      options: ["A. <h1>", "B. <h5>", "C. <h3>", "D. <title>"],
+      answer: 2,
+    },
+    {
+      question: "Mengapa heading sebaiknya dipakai secara berurutan?",
+      options: [
+        "A. Agar mudah dibaca pengguna dan mesin pencari",
+        "B. Agar halaman lebih berat",
+        "C. Agar gambar tidak tampil",
+        "D. Karena tidak ada aturan lain",
+      ],
+      answer: 0,
+    },
+    {
+      question: "Apakah heading boleh dipakai hanya untuk membesarkan teks?",
+      options: [
+        "A. Boleh, asalkan di tengah",
+        "B. Tidak, untuk mengubah ukuran gunakan CSS",
+        "C. Boleh, selama di dalam <body>",
+        "D. Hanya boleh di <head>",
+      ],
+      answer: 1,
+    },
+    {
+      question: "Properti CSS yang dipakai untuk mengubah ukuran teks heading adalah?",
+      options: ["A. color", "B. font-family", "C. text-align", "D. font-size"],
+      answer: 3,
+    },
+    {
+      question: "Susunan heading paling tepat untuk 'Resep Masakan' → 'Nasi Goreng' → 'Bahan' adalah?",
+      options: [
+        "A. <h3>Resep Masakan</h3> <h2>Nasi Goreng</h2> <h1>Bahan</h1>",
+        "B. <h1>Resep Masakan</h1> <h2>Nasi Goreng</h2> <h3>Bahan</h3>",
+        "C. <h2>Resep Masakan</h2> <h1>Nasi Goreng</h1> <h2>Bahan</h2>",
+        "D. <p>Resep Masakan</p> <p>Nasi Goreng</p> <p>Bahan</p>",
+      ],
+      answer: 1,
+    },
+  ],
+};
+
+const QUIZ_TITLES = {
+  "HTML Introduction": "Kuis: Memakai Notepad &amp; HTML Dasar",
+};
+
+// Ambil 5 soal dari 10 soal; saat refresh ambil 5 soal yang belum dipakai sebelumnya.
+function pilihSoalQuiz(nama) {
+  const bank = QUIZ_BANK[nama];
+  if (!bank) return [];
+  if (bank.length <= 5) return bank;
+
+  const key = `nc-quiz-soal-${nama}`;
+  let terakhir = [];
+  try {
+    terakhir = JSON.parse(localStorage.getItem(key)) || [];
+  } catch (e) {}
+
+  const dipakai = new Set(terakhir);
+  let pool = bank.filter((_, i) => !dipakai.has(i));
+  if (pool.length < 5) pool = bank.slice();
+
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+
+  const pilihan = pool.slice(0, 5);
+  try {
+    localStorage.setItem(key, JSON.stringify(pilihan.map((item) => bank.indexOf(item))));
+  } catch (e) {}
+
+  return pilihan;
+}
+
+const quizMateri = (nama) => `
+  <h3 style="text-align: center; margin: 2rem 0 0.75rem;">Quiz</h3>
+  <div class="nc-quiz" data-quiz="${nama}">
+    <style>
+      .nc-quiz, .nc-quiz * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      }
+      .nc-quiz {
+        width: 100%;
+        margin: 1.5rem 0;
+        color: #ffffff;
+      }
+      /* Container Jendela Kuis */
+      .nc-quiz .quiz-window {
+        width: 100%;
+        background-color: #121212;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+        position: relative;
+      }
+      /* Header Jendela (Gaya macOS) */
+      .nc-quiz .quiz-header {
+        background-color: #242424;
+        padding: 12px 18px;
+        display: flex;
+        align-items: center;
+        position: relative;
+        border-bottom: 1px solid #333;
+        min-height: 42px;
+      }
+      .nc-quiz .window-dots {
+        display: flex;
+        gap: 8px;
+      }
+      .nc-quiz .dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+      }
+      .nc-quiz .dot.red { background-color: #ff5f56; }
+      .nc-quiz .dot.yellow { background-color: #ffbd2e; }
+      .nc-quiz .dot.green { background-color: #27c93f; }
+      .nc-quiz .window-title {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 14px;
+        color: #e0e0e0;
+        font-weight: 500;
+        text-align: center;
+        white-space: nowrap;
+      }
+      /* Area Isi Kuis */
+      .nc-quiz .quiz-body {
+        padding: 45px 25px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        position: relative;
+      }
+      .nc-quiz .quiz-progress {
+        font-size: 12px;
+        color: #a0a0a0;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        margin-bottom: 14px;
+        border-bottom: 2px solid #00a8e8;
+        padding-bottom: 4px;
+      }
+      .nc-quiz .quiz-question {
+        font-size: 20px;
+        font-weight: 500;
+        max-width: 750px;
+        margin-bottom: 30px;
+        line-height: 1.5;
+      }
+      /* Grid Pilihan Jawaban 2x2 */
+      .nc-quiz .quiz-options {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+        width: 100%;
+        max-width: 680px;
+        margin-bottom: 30px;
+      }
+      .nc-quiz .option-btn {
+        background-color: #2a2d34;
+        border: 1px solid #3f444e;
+        color: #ffffff;
+        padding: 15px 20px;
+        border-radius: 8px;
+        font-size: 15px;
+        text-align: left;
+        cursor: pointer;
+        transition: all 0.25s ease;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .nc-quiz .option-btn:hover:not(:disabled) {
+        background-color: #363a42;
+        border-color: #555c69;
+      }
+      /* Status Benar (Hijau) */
+      .nc-quiz .option-btn.correct {
+        background-color: #164b2e;
+        border-color: #22c55e;
+        color: #dcfce7;
+      }
+      .nc-quiz .option-btn.correct::after {
+        content: "✔";
+        background-color: #22c55e;
+        color: #121212;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: bold;
+        flex-shrink: 0;
+      }
+      /* Status Salah (Merah + Animasi Getar) */
+      .nc-quiz .option-btn.wrong {
+        background-color: #5c1c1c;
+        border-color: #ef4444;
+        color: #fee2e2;
+        animation: nc-quiz-shake 0.4s ease;
+      }
+      @keyframes nc-quiz-shake {
+        0%, 100% { transform: translateX(0); }
+        20%, 60% { transform: translateX(-6px); }
+        40%, 80% { transform: translateX(6px); }
+      }
+      /* Tombol Selanjutnya */
+      .nc-quiz .next-btn {
+        background-color: #22c55e;
+        color: #0b2917;
+        border: none;
+        padding: 12px 32px;
+        border-radius: 25px;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        display: none;
+        transition: background-color 0.2s ease, transform 0.2s ease;
+      }
+      .nc-quiz .next-btn:hover {
+        background-color: #16a34a;
+        transform: translateY(-1px);
+      }
+      /* Toast Kanan Atas di dalam Jendela */
+      .nc-quiz .toast-popup {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background-color: #142a1d;
+        border: 1px solid #22c55e;
+        border-radius: 8px;
+        padding: 12px 18px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+        opacity: 0;
+        transform: translateY(-10px);
+        pointer-events: none;
+        transition: all 0.35s ease;
+        text-align: left;
+      }
+      .nc-quiz .toast-popup.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .nc-quiz .toast-icon {
+        background-color: #22c55e;
+        color: #121212;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        font-weight: bold;
+        flex-shrink: 0;
+      }
+      .nc-quiz .toast-text strong {
+        display: block;
+        font-size: 14px;
+        color: #4ade80;
+      }
+      .nc-quiz .toast-text span {
+        font-size: 12px;
+        color: #d1fae5;
+      }
+      /* Responsif untuk layar HP */
+      @media (max-width: 600px) {
+        .nc-quiz .quiz-body { padding: 32px 16px; }
+        .nc-quiz .window-title { font-size: 12px; padding: 0 70px; white-space: normal; }
+        .nc-quiz .quiz-question { font-size: 17px; }
+        .nc-quiz .quiz-options { grid-template-columns: 1fr; }
+        .nc-quiz .toast-popup {
+          position: static;
+          margin-bottom: 15px;
+          display: none;
+        }
+        .nc-quiz .toast-popup.show { display: flex; }
+      }
+    </style>
+    <div class="quiz-window">
+      <div class="quiz-header">
+        <div class="window-dots">
+          <div class="dot red"></div>
+          <div class="dot yellow"></div>
+          <div class="dot green"></div>
+        </div>
+        <div class="window-title">${QUIZ_TITLES[nama] || `Kuis: ${nama}`}</div>
+      </div>
+      <div class="quiz-body">
+        <div class="toast-popup">
+          <div class="toast-icon">✔</div>
+          <div class="toast-text">
+            <strong>Jawaban Benar!</strong>
+            <span>Pilihan kamu tepat!</span>
+          </div>
+        </div>
+        <div class="quiz-progress"></div>
+        <div class="quiz-question"></div>
+        <div class="quiz-options"></div>
+        <button type="button" class="next-btn">Selanjutnya &rarr;</button>
+      </div>
+    </div>
+  </div>`;
+
+function initMateriQuiz(root) {
+  root.querySelectorAll(".nc-quiz").forEach((wrap) => {
+    if (wrap.dataset.ready === "1") return;
+    wrap.dataset.ready = "1";
+
+    const questions = pilihSoalQuiz(wrap.dataset.quiz);
+    if (!questions.length) return;
+
+    let currentQuestion = 0;
+    const progressEl = wrap.querySelector(".quiz-progress");
+    const questionEl = wrap.querySelector(".quiz-question");
+    const optionsEl = wrap.querySelector(".quiz-options");
+    const nextBtn = wrap.querySelector(".next-btn");
+    const toastPopup = wrap.querySelector(".toast-popup");
+
+    function loadQuestion() {
+      const data = questions[currentQuestion];
+      progressEl.textContent = `PERTANYAAN ${currentQuestion + 1} DARI ${questions.length}`;
+      questionEl.textContent = data.question;
+      optionsEl.innerHTML = "";
+      nextBtn.style.display = "none";
+      toastPopup.classList.remove("show");
+
+      data.options.forEach((optText, index) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.textContent = optText;
+        btn.addEventListener("click", () => checkAnswer(btn, index, data.answer));
+        optionsEl.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(button, selectedIndex, correctIndex) {
+      if (selectedIndex === correctIndex) {
+        button.classList.add("correct");
+        toastPopup.classList.add("show");
+        nextBtn.style.display = "inline-block";
+        nextBtn.textContent =
+          currentQuestion === questions.length - 1
+            ? "Selesai & Ulangi ↻"
+            : "Selanjutnya →";
+
+        optionsEl.querySelectorAll(".option-btn").forEach((btn) => {
+          btn.disabled = true;
+        });
+      } else {
+        button.classList.add("wrong");
+        button.disabled = true;
+        setTimeout(() => {
+          button.classList.remove("wrong");
+          button.disabled = false;
+        }, 800);
+      }
+    }
+
+    nextBtn.addEventListener("click", () => {
+      currentQuestion = (currentQuestion + 1) % questions.length;
+      loadQuestion();
+    });
+
+    loadQuestion();
+  });
+}
+
+// auto-init quiz saat materi dirender
+(function autoInitMateriQuiz() {
+  const scan = () => {
+    const root = document.getElementById("lessonText");
+    if (root) initMateriQuiz(root);
+  };
+
+  const attach = () => {
+    const target = document.getElementById("lessonText");
+    if (!target) return false;
+    scan();
+    new MutationObserver(scan).observe(target, { childList: true, subtree: true });
+    return true;
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", attach);
+  } else if (!attach()) {
+    document.addEventListener("DOMContentLoaded", attach);
+  }
+})();
+
 // nama materi harus sama persis dengan nama di menu
 const MATERI = {
   "HTML Introduction": `
@@ -45,6 +781,7 @@ const MATERI = {
     </table>
 
     <p>Coba salin kode di atas, simpan sebagai <code>index.html</code>, lalu buka di browser.</p>
+    ${quizMateri("HTML Introduction")}
   `,
 
   "HTML Editors": `
@@ -101,8 +838,6 @@ const MATERI = {
         <iframe src="https://www.youtube.com/embed/F3BKQd6QGnA" title="Cara Download dan Install Visual Studio Code" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </div>
     </div>
-    <h3>Coba Sendiri</h3>
-    <p>Buat file <code>index.html</code>, ganti judulnya dengan namamu, lalu buka di browser.</p>
   `,
 
   "HTML Basic Examples": `
@@ -152,8 +887,7 @@ const MATERI = {
         <iframe src="https://www.youtube.com/embed/ttaz5sbZxNQ" title="Struktur Dasar HTML" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </div>
     </div>
-    <h3>Coba Sendiri</h3>
-    <p>Buat file <code>index.html</code> yang berisi satu judul, satu paragraf, dan satu link.</p>
+    ${quizMateri("HTML Basic Examples")}
   `,
 
   "HTML Elements": `
@@ -200,8 +934,7 @@ const MATERI = {
         <iframe src="https://www.youtube.com/embed/-JUQkyr99Aw" title="Mengenal Tag, Element, dan Atribut HTML" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </div>
     </div>
-    <h3>Coba Sendiri</h3>
-    <p>Buat sebuah paragraf yang di dalamnya ada satu kata bercetak tebal.</p>
+    ${quizMateri("HTML Elements")}
   `,
 
   "HTML Attributes": `
@@ -240,8 +973,7 @@ const MATERI = {
         <iframe src="https://www.youtube.com/embed/ykCg5qwDLdg" title="Attribute pada HTML" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </div>
     </div>
-    <h3>Coba Sendiri</h3>
-    <p>Tambahkan attribute <code>title</code> pada sebuah judul, lalu arahkan kursor ke judul tersebut.</p>
+    ${quizMateri("HTML Attributes")}
   `,
 
   "HTML Headings": `
@@ -282,8 +1014,7 @@ const MATERI = {
         <iframe src="https://www.youtube.com/embed/ow26UFUa5as" title="Mengenal Heading, Paragraph dan Text" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </div>
     </div>
-    <h3>Coba Sendiri</h3>
-    <p>Susun judul untuk halaman profilmu memakai <code>&lt;h1&gt;</code>, <code>&lt;h2&gt;</code>, dan <code>&lt;h3&gt;</code>.</p>
+    ${quizMateri("HTML Headings")}
   `,
 
   "HTML Paragraphs": `
@@ -331,8 +1062,6 @@ Kelas : 10
         <iframe src="https://www.youtube.com/embed/Dl_bIYBc9gM" title="HTML Dasar: Paragraf" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </div>
     </div>
-    <h3>Coba Sendiri</h3>
-    <p>Tulis alamatmu dalam satu paragraf yang terdiri dari tiga baris.</p>
   `,
 
   "HTML Styles": `
@@ -371,8 +1100,6 @@ Kelas : 10
         <iframe src="https://www.youtube.com/embed/Nf7IcuDyZjQ" title="HTML Styles Tutorial for Beginners" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </div>
     </div>
-    <h3>Coba Sendiri</h3>
-    <p>Buat judul berwarna merah yang berada di tengah halaman.</p>
   `,
 
   "HTML Formatting": `
@@ -415,8 +1142,6 @@ Kelas : 10
         <iframe src="https://www.youtube.com/embed/ow26UFUa5as" title="Mengenal Heading, Paragraph dan Text" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </div>
     </div>
-    <h3>Coba Sendiri</h3>
-    <p>Tulis harga lama yang dicoret, lalu harga baru yang ditebalkan.</p>
   `,
 
   "HTML Quotations": `
@@ -463,8 +1188,6 @@ Kelas : 10
         <iframe src="https://www.youtube.com/embed/xhJwwnhjl5k" title="HTML Quotation and Citation Elements" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </div>
     </div>
-    <h3>Coba Sendiri</h3>
-    <p>Tulis kata motivasi favoritmu menggunakan <code>&lt;blockquote&gt;</code>.</p>
   `,
 
   "HTML Comments": `
@@ -498,8 +1221,6 @@ Kelas : 10
         <iframe src="https://www.youtube.com/embed/IiWwlZn62WI" title="Tutorial HTML Comment" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </div>
     </div>
-    <h3>Coba Sendiri</h3>
-    <p>Tambahkan comment sebagai penanda pada setiap bagian halamanmu.</p>
   `,
 
   "HTML Colors": `
@@ -538,8 +1259,6 @@ Kelas : 10
         <iframe src="https://www.youtube.com/embed/YU5ebNQam4w" title="Tutorial Color atau Warna di HTML" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </div>
     </div>
-    <h3>Coba Sendiri</h3>
-    <p>Buat kotak teks dengan latar gelap dan tulisan terang.</p>
   `,
 
   "HTML CSS": `
@@ -596,8 +1315,6 @@ Kelas : 10
         <iframe src="https://www.youtube.com/embed/oLoNiRE39V8" title="3 Cara Menulis CSS: Inline, Internal dan External" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </div>
     </div>
-    <h3>Coba Sendiri</h3>
-    <p>Buat file <code>style.css</code>, lalu ubah warna latar halamanmu lewat file tersebut.</p>
   `,
 
   "HTML Links": `
@@ -648,8 +1365,6 @@ Kelas : 10
         <iframe src="https://www.youtube.com/embed/UFRiOlQi_Is" title="Mengenal Link di HTML" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </div>
     </div>
-    <h3>Coba Sendiri</h3>
-    <p>Buat dua halaman yang bisa saling berpindah lewat link.</p>
   `,
 
   "HTML Images": `
@@ -695,8 +1410,6 @@ Kelas : 10
         <iframe src="https://www.youtube.com/embed/yb_emYhY3Pc" title="HTML Dasar: Image" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </div>
     </div>
-    <h3>Coba Sendiri</h3>
-    <p>Tampilkan foto favoritmu dengan lebar 250 dan isi <code>alt</code> yang jelas.</p>
   `,
 
   "HTML Tables": `
@@ -760,8 +1473,6 @@ Kelas : 10
         <iframe src="https://www.youtube.com/embed/7-QNafrXigs" title="HTML Dasar: Table" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </div>
     </div>
-    <h3>Coba Sendiri</h3>
-    <p>Buat tabel jadwal pelajaran untuk dua hari.</p>
   `,
 
   "HTML Lists": `
@@ -824,8 +1535,6 @@ Kelas : 10
         <iframe src="https://www.youtube.com/embed/gLHEoeupIZs" title="HTML Dasar: List" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </div>
     </div>
-    <h3>Coba Sendiri</h3>
-    <p>Buat daftar hobi dengan <code>&lt;ul&gt;</code> dan langkah membuat teh dengan <code>&lt;ol&gt;</code>.</p>
   `,
 
   "HTML Forms": `
@@ -883,7 +1592,5 @@ Kelas : 10
         <iframe src="https://www.youtube.com/embed/snY06Cfma6g" title="Membuat Input Form HTML dan Tipe Input" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </div>
     </div>
-    <h3>Coba Sendiri</h3>
-    <p>Buat form kontak berisi nama, email, pesan, dan tombol kirim.</p>
   `,
 };
