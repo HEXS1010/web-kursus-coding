@@ -1593,4 +1593,10 @@ Kelas : 10
       </div>
     </div>
   `,
+
+  "Penutup": `
+    <p>Terima kasih sudah membaca dan mengikuti materi ini sampai selesai.</p>
+    <p>Sebagai penulis materi, saya sangat menghargai waktu dan usaha kamu untuk belajar. Semoga materi ini membantu kamu memahami dasar-dasar HTML dengan lebih percaya diri, dan menjadi langkah awal yang baik untuk perjalanan belajarmu selanjutnya.</p>
+    <p>Jangan berhenti di sini ya, terus coba, terus praktik, dan jangan takut salah. Selamat melanjutkan belajar!</p>
+  `,
 };

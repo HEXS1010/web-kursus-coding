@@ -363,7 +363,8 @@
   });
 
   const slug = new URLSearchParams(window.location.search).get("kursus");
-  const data = TUTORIALS[slug] || TUTORIALS["html-css"];
+  const base = TUTORIALS[slug] || TUTORIALS["html-css"];
+  const data = { ...base, menu: [...base.menu, "Penutup"] };
 
   const el = (id) => document.getElementById(id);
   const tutorialMenu = el("tutorialMenu");
@@ -392,7 +393,8 @@
   // pembagian grup: [judul grup, jumlah materi]
   const groups = data.groups || [
     ["Pendahuluan", 2],
-    [`Materi ${data.label}`, data.menu.length - 2],
+    [`Materi ${data.label}`, data.menu.length - 3],
+    ["Penutup", 1],
   ];
 
   let nomor = 0;
@@ -449,6 +451,15 @@
     el("progressFill").style.width = `${persen}%`;
     el("progressText").textContent =
       `${jumlah} dari ${data.menu.length} pelajaran selesai`;
+
+    // tombol keluar muncul setelah semua materi (termasuk Penutup) tercentang
+    const exitBtn = el("sidebarExit");
+    if (exitBtn) {
+      const semuaSelesai = data.menu.every((judul) => selesai.has(judul));
+      exitBtn.classList.toggle("is-visible", semuaSelesai);
+      exitBtn.setAttribute("aria-hidden", String(!semuaSelesai));
+      exitBtn.tabIndex = semuaSelesai ? 0 : -1;
+    }
   }
 
   function pilihMateri(index) {

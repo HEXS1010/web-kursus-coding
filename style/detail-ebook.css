@@ -146,6 +146,31 @@ body {
   color: #10b981;
 }
 
+/* tombol keluar e-book (muncul saat semua materi selesai) */
+.sidebar-exit {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 14px 16px;
+  padding: 12px 14px;
+  border: 1px solid #d8d8d8;
+  border-radius: 8px;
+  background: #fff;
+  color: #04003a;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: var(--font-des);
+}
+
+.sidebar-exit.is-visible {
+  display: flex;
+}
+
+.sidebar-exit:hover {
+  background: #f3f4f6;
+}
+
 .tutorial-lesson {
   border-top: none;
   margin-top: 0;
