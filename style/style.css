@@ -1564,3 +1564,98 @@ header {
   }
 }
 /* langganan end */
+
+/* cta start */
+.cta-glow {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8rem 1.5rem 6rem;
+  overflow: hidden;
+  text-align: center;
+  /* lapisan atas: bayangan gelap di tengah, lapisan bawah: warna glow */
+  background:
+    radial-gradient(
+      ellipse 80% 75% at 50% 25%,
+      #080015 45%,
+      rgb(8 0 21 / 0.7) 70%,
+      transparent 100%
+    ),
+    linear-gradient(180deg, #080015 30%, #6400ff 82%, #2b0873 100%);
+}
+
+/* titik-titik halus */
+.cta-glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(
+    rgb(255 255 255 / 0.18) 1px,
+    transparent 1.5px
+  );
+  background-size: 12px 12px;
+  -webkit-mask-image: radial-gradient(
+    ellipse 45% 55% at 50% 45%,
+    #000,
+    transparent
+  );
+  mask-image: radial-gradient(ellipse 45% 55% at 50% 45%, #000, transparent);
+}
+
+.cta-logo {
+  width: clamp(180px, 24vw, 320px);
+  height: auto;
+}
+
+.cta-title {
+  max-width: 14em;
+  margin-top: 2.5rem;
+  font-family: var(--font-des);
+  font-weight: 600;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  line-height: 1.15;
+  /* teks memudar dari kiri ke kanan */
+  background: linear-gradient(90deg, #fff 25%, #8d82a8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.cta-btn {
+  margin-top: 3.5rem;
+  padding: 0.9rem 2rem;
+  border-radius: 8px;
+  background: var(--kuning-500);
+  color: var(--navy);
+  font-family: var(--font-code);
+  font-weight: 700;
+  box-shadow: 0 0 30px rgb(255 211 0 / 0.35);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 45px rgb(255 211 0 / 0.55);
+}
+
+.cta-btn:focus-visible {
+  outline: 2px solid var(--putih);
+  outline-offset: 4px;
+}
+
+.cta-info {
+  margin-top: 4rem;
+  font-family: var(--font-des);
+  color: var(--abu-2);
+}
+
+.cta-info a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+/* cta end */
