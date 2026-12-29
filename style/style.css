@@ -1575,6 +1575,10 @@ header {
   padding: 8rem 1.5rem 6rem;
   overflow: hidden;
   text-align: center;
+  /* full-bleed: lebar viewport, tidak dibatasi .main-container */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100vw;
   /* lapisan atas: bayangan gelap di tengah, lapisan bawah: warna glow */
   background:
     radial-gradient(
@@ -1583,7 +1587,7 @@ header {
       rgb(8 0 21 / 0.7) 70%,
       transparent 100%
     ),
-    linear-gradient(180deg, #080015 30%, #6400ff 82%, #2b0873 100%);
+    linear-gradient(180deg, #080015 30%, #d19c00 82%, #74460f 100%);
 }
 
 /* titik-titik halus */
