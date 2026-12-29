@@ -815,9 +815,121 @@ header {
 
 /* beasiswa start */
 .beasiswa-section {
-  padding: 3rem 3rem;
+  padding: 4rem 3rem;
+}
+
+.beasiswa-header h3 {
+  font-family: var(--font-nunito);
+  font-weight: 800;
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--putih);
+}
+
+.beasiswa-header p {
+  margin-top: 0.75rem;
+  font-family: var(--font-code);
+  color: var(--abu-p);
+}
+
+/* kotak utama */
+.beasiswa-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 64rem;
+  margin: 3rem auto 0;
+  overflow: hidden; /* supaya gambar ikut sudut membulat */
+  border-radius: 20px;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  background: rgb(255 255 255 / 0.03);
+}
+
+/* gambar penuh, tanpa jarak */
+.beasiswa-media {
+  position: relative;
+  aspect-ratio: 1 / 1;
+}
+
+.beasiswa-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.beasiswa-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 3rem;
+}
+
+.beasiswa-body h4 {
+  font-family: var(--font-des);
+  font-weight: 500;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  line-height: 1.25;
+  color: var(--putih);
+}
+
+.beasiswa-label {
+  margin-top: 2rem;
+  font-family: var(--font-des);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--biru-300);
+}
+
+.beasiswa-desc {
+  margin-top: 0.75rem;
+  font-family: var(--font-des);
+  line-height: 1.75;
+  color: var(--abu-p);
+}
+
+.beasiswa-btn {
+  margin-top: 1.75rem;
+  padding: 0.8rem 2rem;
+  border-radius: 8px;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  background: rgb(255 255 255 / 0.05);
+  font-family: var(--font-des);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--putih);
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.beasiswa-btn:hover {
+  color: var(--biru-300);
+  border-color: var(--biru-300);
+  background: rgb(102 193 251 / 0.12);
+}
+
+.beasiswa-btn:focus-visible {
+  outline: 2px solid var(--biru-300);
+  outline-offset: 3px;
+}
+
+/* HP & tablet: gambar di atas, teks di bawah */
+@media (max-width: 799px) {
+  .beasiswa-section {
+    padding: 3rem 1rem;
+  }
+  .beasiswa-card {
+    grid-template-columns: 1fr;
+    max-width: 32rem;
+  }
+  .beasiswa-body {
+    padding: 1.5rem;
+  }
 }
 /* beasiswa end */
+
 
 /* event start */
 .event-section {
@@ -844,7 +956,7 @@ header {
   font-family: var(--font-des);
   font-weight: 400;
   font-size: 1.1rem;
-  line-height: .8cm;
+  line-height: 0.8cm;
   letter-spacing: 0.2;
   color: var(--abu-p);
   max-width: 60%;
