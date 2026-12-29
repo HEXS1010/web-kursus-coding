@@ -1349,3 +1349,218 @@ header {
   opacity: 1;
 }
 /* partner end */
+
+/* langganan start */
+/* paket langganan */
+.langganan-judul {
+  padding: 4rem 2rem 3rem;
+  text-align: center;
+}
+
+.langganan-judul h2 {
+  font-family: var(--font-code);
+  font-weight: 600;
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--putih);
+}
+
+.langganan-judul p {
+  margin-top: 1rem;
+  font-family: var(--font-des);
+  color: var(--abu-p);
+}
+
+.langganan-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* garis atas & bawah, hanya selebar main-container */
+.langganan-grid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-block: 1px solid var(--warna-line);
+  pointer-events: none;
+}
+
+/* dot di setiap pertemuan garis */
+.langganan-grid::after {
+  --dot: radial-gradient(circle, var(--putih) 4.5px, transparent 5px);
+  content: "";
+  position: absolute;
+  inset: -5px;
+  background-image:
+    var(--dot), var(--dot), var(--dot), var(--dot), var(--dot), var(--dot),
+    var(--dot), var(--dot);
+  background-position:
+    0 0,
+    33.333% 0,
+    66.667% 0,
+    100% 0,
+    0 100%,
+    33.333% 100%,
+    66.667% 100%,
+    100% 100%;
+  background-size: 10px 10px;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.langganan-kolom {
+  --aksen: var(--biru-300);
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+}
+
+.langganan-kolom + .langganan-kolom {
+  border-left: 1px solid var(--warna-line);
+}
+
+.langganan-hemat {
+  --aksen: var(--kuning-500);
+  background: rgb(255 211 0 / 0.06);
+}
+
+.langganan-pro {
+  --aksen: var(--merah-400);
+}
+
+.langganan-card {
+  position: relative;
+  min-height: 17rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.5rem;
+  border-radius: 20px;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  background: var(--ungu-950);
+}
+
+.langganan-hemat .langganan-card {
+  border: 4px solid var(--kuning-500);
+}
+
+/* gambar kotak-kotak di pojok kanan atas */
+.langganan-pixel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 84px;
+  height: auto;
+  border-top-right-radius: 16px;
+}
+
+.langganan-badge {
+  margin-bottom: 0.75rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: var(--kuning-500);
+  color: var(--navy);
+  font-family: var(--font-des);
+  font-weight: 700;
+  font-size: 0.75rem;
+}
+
+.langganan-card h3 {
+  max-width: calc(100% - 80px);
+  font-family: var(--font-nunito);
+  font-weight: 800;
+  font-size: 1.6rem;
+  color: var(--putih);
+}
+
+.langganan-desc {
+  max-width: calc(100% - 70px);
+  margin-top: 0.75rem;
+  font-family: var(--font-des);
+  line-height: 1.6;
+  color: var(--abu-p);
+}
+
+.langganan-harga {
+  margin-top: auto; /* harga selalu menempel di bawah card */
+  padding-top: 1.5rem;
+  font-family: var(--font-des);
+  font-weight: 700;
+  font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+  color: var(--putih);
+}
+
+.langganan-harga span {
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--abu-p);
+}
+
+.langganan-btn {
+  margin-block: 1.5rem 1rem;
+  padding: 0.85rem 1rem;
+  border: 2px solid var(--aksen);
+  border-radius: 8px;
+  text-align: center;
+  font-family: var(--font-code);
+  font-weight: 700;
+  color: var(--aksen);
+  transition:
+    filter 0.2s ease,
+    transform 0.2s ease;
+}
+
+.langganan-hemat .langganan-btn {
+  background: var(--kuning-500);
+  color: var(--navy);
+}
+
+.langganan-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.2);
+}
+
+.langganan-btn:focus-visible {
+  outline: 2px solid var(--putih);
+  outline-offset: 3px;
+}
+
+.langganan-fitur li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-block: 0.9rem;
+  border-bottom: 1px solid var(--warna-line);
+  font-family: var(--font-des);
+  color: var(--abu-p);
+}
+
+.langganan-fitur i {
+  flex-shrink: 0;
+  font-size: 1.1rem;
+  color: var(--hijau-500);
+}
+
+.langganan-bawah {
+  height: 6rem;
+}
+
+/* garis bawah juga tidak melebihi main-container */
+.langganan-bawah.full-line::after {
+  width: 100%;
+}
+
+@media (max-width: 899px) {
+  .langganan-grid {
+    grid-template-columns: 1fr;
+  }
+  .langganan-grid::after {
+    display: none;
+  }
+  .langganan-kolom + .langganan-kolom {
+    border-left: none;
+    border-top: 1px solid var(--warna-line);
+  }
+}
+/* langganan end */
