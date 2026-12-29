@@ -1203,44 +1203,45 @@ header {
   max-width: 100%;
 }
 
-/* .pixel-img--lampu {
-  top: 35%;
-  left: 20%;
-}
-
-.pixel-img--petir {
-  bottom: 15%;
-  left: 10%;
-}
-
+/* sepasang atas */
 .pixel-img--level-up {
-  top: 5%;
-  right: 10%;
-}
-
-.pixel-img--piala {
-  top: 40%;
-  right: 30%;
-}
-
-.pixel-img--toa {
-  top: 24rem;
-  right: 0;
-} */
-.pixel-img--level-up {
-  inset: 12.5rem auto auto 4%;
-}
-.pixel-img--lampu {
-  inset: 55% auto auto 16%;
-}
-.pixel-img--petir {
-  inset: auto auto 10% 7%;
+  inset: 33% auto auto 6%;
+  height: 3rem;
+  --garis: 3px;
+  --warna-garis: white;
+  filter: drop-shadow(var(--garis) 0 0 var(--warna-garis))
+    drop-shadow(calc(-1 * var(--garis)) 0 0 var(--warna-garis))
+    drop-shadow(0 var(--garis) 0 var(--warna-garis))
+    drop-shadow(0 calc(-1 * var(--garis)) 0 var(--warna-garis));
 }
 .pixel-img--piala {
   inset: 33% 9% auto auto;
+  --garis: 3px;
+  --warna-garis: white;
+  filter: drop-shadow(var(--garis) 0 0 var(--warna-garis))
+    drop-shadow(calc(-1 * var(--garis)) 0 0 var(--warna-garis))
+    drop-shadow(0 var(--garis) 0 var(--warna-garis))
+    drop-shadow(0 calc(-1 * var(--garis)) 0 var(--warna-garis));
+}
+
+/* sepasang bawah */
+.pixel-img--petir {
+  inset: auto auto 12% 10%;
+  --garis: 3px;
+  --warna-garis: white;
+  filter: drop-shadow(var(--garis) 0 0 var(--warna-garis))
+    drop-shadow(calc(-1 * var(--garis)) 0 0 var(--warna-garis))
+    drop-shadow(0 var(--garis) 0 var(--warna-garis))
+    drop-shadow(0 calc(-1 * var(--garis)) 0 var(--warna-garis));
 }
 .pixel-img--toa {
-  inset: auto 12% 22% auto;
+  inset: auto 10% 12% auto;
+  --garis: 3px;
+  --warna-garis: white;
+  filter: drop-shadow(var(--garis) 0 0 var(--warna-garis))
+    drop-shadow(calc(-1 * var(--garis)) 0 0 var(--warna-garis))
+    drop-shadow(0 var(--garis) 0 var(--warna-garis))
+    drop-shadow(0 calc(-1 * var(--garis)) 0 var(--warna-garis));
 }
 /* pixel gambar event end */
 /* event end */
