@@ -471,31 +471,6 @@ header {
   border-radius: 8px;
 }
 
-/* HP & tablet: slide disusun ke bawah, tanpa animasi */
-@media (max-width: 899px) {
-  .xp-track {
-    flex-direction: column;
-    gap: 2rem;
-  }
-  .xp-slide {
-    grid-template-columns: 1fr;
-    gap: 1rem;
-  }
-  .xp-bars {
-    display: none;
-  }
-}
-
-/* pengguna yang mematikan animasi */
-@media (min-width: 900px) and (prefers-reduced-motion: reduce) {
-  .xp-track {
-    flex-direction: column;
-  }
-  .xp-bars {
-    display: none;
-  }
-}
-
 /* course start */
 .course-section {
   padding: 4rem 2rem;
@@ -870,12 +845,6 @@ header {
   outline-offset: 3px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .beasiswa-track {
-    transition: none;
-  }
-}
-
 /* kotak utama */
 .beasiswa-card {
   display: grid;
@@ -959,30 +928,6 @@ header {
   outline-offset: 3px;
 }
 
-/* HP & tablet: gambar di atas, teks di bawah */
-@media (max-width: 799px) {
-  .beasiswa-section {
-    padding: 3rem 1rem;
-  }
-  /* panah pindah ke bawah kotak */
-  .beasiswa-slider {
-    grid-template-columns: 1fr 1fr;
-    max-width: 32rem;
-  }
-  .beasiswa-viewport {
-    grid-column: 1 / -1;
-    grid-row: 1;
-  }
-  .beasiswa-prev {
-    justify-self: end;
-  }
-  .beasiswa-card {
-    grid-template-columns: 1fr;
-  }
-  .beasiswa-body {
-    padding: 1.5rem;
-  }
-}
 /* beasiswa end */
 
 /* event start */
@@ -1551,18 +1496,6 @@ header {
   width: 100%;
 }
 
-@media (max-width: 899px) {
-  .langganan-grid {
-    grid-template-columns: 1fr;
-  }
-  .langganan-grid::after {
-    display: none;
-  }
-  .langganan-kolom + .langganan-kolom {
-    border-left: none;
-    border-top: 1px solid var(--warna-line);
-  }
-}
 /* langganan end */
 
 /* cta start */
@@ -1578,6 +1511,10 @@ main {
   align-items: center;
   padding: 8rem 1.5rem 6rem;
   text-align: center;
+  /* full-bleed: lebar viewport, tidak dibatasi .main-container */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100vw;
   /* titik-titik halus */
   background-image: radial-gradient(
     rgb(255 255 255 / 0.1) 1px,
