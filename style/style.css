@@ -1566,20 +1566,37 @@ header {
 /* langganan end */
 
 /* cta start */
+main {
+  position: relative;
+  z-index: 0;
+}
+
 .cta-glow {
   position: relative;
-  isolation: isolate;
   display: flex;
   flex-direction: column;
   align-items: center;
   padding: 8rem 1.5rem 6rem;
-  overflow: hidden;
   text-align: center;
-  /* full-bleed: lebar viewport, tidak dibatasi .main-container */
+  /* titik-titik halus */
+  background-image: radial-gradient(
+    rgb(255 255 255 / 0.1) 1px,
+    transparent 1.5px
+  );
+  background-size: 12px 12px;
+}
+
+/* glow selebar layar, di belakang garis main-container.
+   pakai ::before karena ::after sudah dipakai .full-line */
+.cta-glow::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
   left: 50%;
-  transform: translateX(-50%);
   width: 100vw;
-  /* lapisan atas: bayangan gelap di tengah, lapisan bawah: warna glow */
+  transform: translateX(-50%);
+  z-index: -1;
   background:
     radial-gradient(
       ellipse 80% 75% at 50% 25%,
@@ -1588,25 +1605,6 @@ header {
       transparent 100%
     ),
     linear-gradient(180deg, #080015 30%, #d19c00 82%, #74460f 100%);
-}
-
-/* titik-titik halus */
-.cta-glow::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image: radial-gradient(
-    rgb(255 255 255 / 0.18) 1px,
-    transparent 1.5px
-  );
-  background-size: 12px 12px;
-  -webkit-mask-image: radial-gradient(
-    ellipse 45% 55% at 50% 45%,
-    #000,
-    transparent
-  );
-  mask-image: radial-gradient(ellipse 45% 55% at 50% 45%, #000, transparent);
 }
 
 .cta-logo {
