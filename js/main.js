@@ -415,3 +415,30 @@ if (
     },
   );
 }
+
+
+// slider beasiswa: klik panah, card bergeser
+(() => {
+  const track = document.querySelector(".beasiswa-track");
+  if (!track) return;
+
+  const cards = track.querySelectorAll(".beasiswa-card");
+  let index = 0;
+
+  function tampilkan(i) {
+    // setelah card terakhir kembali ke card pertama, begitu juga sebaliknya
+    index = (i + cards.length) % cards.length;
+    track.style.transform = `translateX(-${index * 100}%)`;
+    // card yang tersembunyi tidak bisa difokus keyboard
+    cards.forEach((card, n) => (card.inert = n !== index));
+  }
+
+  document
+    .querySelector(".beasiswa-prev")
+    .addEventListener("click", () => tampilkan(index - 1));
+  document
+    .querySelector(".beasiswa-next")
+    .addEventListener("click", () => tampilkan(index + 1));
+
+  tampilkan(0);
+})();
