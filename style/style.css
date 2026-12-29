@@ -831,12 +831,56 @@ header {
   color: var(--abu-p);
 }
 
+/* slider: panah - kotak - panah */
+.beasiswa-slider {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.25rem;
+  max-width: 71.5rem;
+  margin: 3rem auto 0;
+}
+
+.beasiswa-viewport {
+  overflow: hidden;
+}
+
+.beasiswa-track {
+  display: flex;
+  transition: transform 0.5s ease;
+}
+
+.beasiswa-nav {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  background: rgb(255 255 255 / 0.05);
+  color: var(--putih);
+  cursor: pointer;
+}
+
+.beasiswa-nav:hover {
+  color: var(--biru-300);
+  border-color: var(--biru-300);
+}
+
+.beasiswa-nav:focus-visible {
+  outline: 2px solid var(--biru-300);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beasiswa-track {
+    transition: none;
+  }
+}
+
 /* kotak utama */
 .beasiswa-card {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  max-width: 64rem;
-  margin: 3rem auto 0;
+  flex: 0 0 100%;
   overflow: hidden; /* supaya gambar ikut sudut membulat */
   border-radius: 20px;
   border: 1px solid rgb(255 255 255 / 0.12);
@@ -920,16 +964,26 @@ header {
   .beasiswa-section {
     padding: 3rem 1rem;
   }
+  /* panah pindah ke bawah kotak */
+  .beasiswa-slider {
+    grid-template-columns: 1fr 1fr;
+    max-width: 32rem;
+  }
+  .beasiswa-viewport {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+  .beasiswa-prev {
+    justify-self: end;
+  }
   .beasiswa-card {
     grid-template-columns: 1fr;
-    max-width: 32rem;
   }
   .beasiswa-body {
     padding: 1.5rem;
   }
 }
 /* beasiswa end */
-
 
 /* event start */
 .event-section {
