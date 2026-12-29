@@ -353,6 +353,11 @@
     padding: 2.5rem 1.5rem;
   }
 
+  /* gambar pixel hanya tampil di lebar > 768px */
+  .pixel-img {
+    display: none;
+  }
+
   .event-header p {
     max-width: 90%;
   }
