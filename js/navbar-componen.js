@@ -7,7 +7,9 @@ class Navbar extends HTMLElement {
       </div>
 
       <nav class="navbar">
-        <img src="assets/img/Logo/Logo-V6.png" alt="gambar logo" />
+        <a href="index.html" class="navbar-logo" aria-label="Nextcode - Kembali ke Beranda">
+          <img src="assets/img/Logo/Logo-V6.png" alt="gambar logo" />
+        </a>
         <div class="nav-menu" id="navMenu">
           <ul class="nav-menu-list">
             <li class="dropdown">
@@ -63,7 +65,7 @@ class Navbar extends HTMLElement {
 
             <li><a href="ebook.html">Ebook</a></li>
             <li><a href="#">Berlangganan</a></li>
-            <li><a href="index.html">About</a></li>
+            <li><a href="index.html#about">About</a></li>
           </ul>
 
           <div class="nav-button">

@@ -72,6 +72,33 @@ function initNavbar() {
     tutupMenu();
     tutupDropdown();
   });
+
+  // Klik logo: kembali ke home paling atas (smooth scroll jika sudah di halaman home)
+  const logoLink = document.querySelector(".navbar-logo");
+  logoLink?.addEventListener("click", (e) => {
+    tutupMenu();
+    tutupDropdown();
+
+    if (document.getElementById("home")) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  });
+
+  // Klik About: scroll halus ke section about jika sudah di halaman home
+  const aboutLink = document.querySelector(
+    '.nav-menu-list a[href="index.html#about"]',
+  );
+  aboutLink?.addEventListener("click", (e) => {
+    tutupMenu();
+    tutupDropdown();
+
+    const aboutSection = document.getElementById("about");
+    if (aboutSection) {
+      e.preventDefault();
+      aboutSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  });
 }
 
 if (customElements.get("navbar-com")) {
