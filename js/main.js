@@ -396,7 +396,7 @@ if (
           end: () => "+=" + distance(),
           pin: true,
           anticipatePin: 1,
-          scrub: 1.5, 
+          scrub: 1.5,
           invalidateOnRefresh: true,
           snap: {
             snapTo: 1 / (slides.length - 1),
@@ -415,7 +415,6 @@ if (
     },
   );
 }
-
 
 // slider beasiswa: klik panah, card bergeser
 (() => {
@@ -441,4 +440,162 @@ if (
     .addEventListener("click", () => tampilkan(index + 1));
 
   tampilkan(0);
+})();
+
+// Testimoni
+(() => {
+  // GANTI dengan komentar asli dari orang yang sudah mencoba NextCode.
+  // bintang: 1 - 5, teks: cukup 1 - 2 kalimat pendek.
+  const barisAtas = [
+    {
+      nama: "Nama Member 1",
+      bintang: 5,
+      teks: "Tulis komentar asli member di sini.",
+    },
+    {
+      nama: "Nama Member 2",
+      bintang: 4,
+      teks: "Contoh: bagian yang paling disukai.",
+    },
+    {
+      nama: "Nama Member 3",
+      bintang: 5,
+      teks: "Contoh: hal yang berhasil dipelajari.",
+    },
+    {
+      nama: "Nama Member 4",
+      bintang: 5,
+      teks: "Contoh: kesan soal materi kursus.",
+    },
+  ];
+
+  const barisBawah = [
+    {
+      nama: "Nama Member 5",
+      bintang: 5,
+      teks: "Contoh: kesan soal latihan praktik.",
+    },
+    {
+      nama: "Nama Member 6",
+      bintang: 4,
+      teks: "Contoh: saran atau masukan member.",
+    },
+    {
+      nama: "Nama Member 7",
+      bintang: 5,
+      teks: "Contoh: pengalaman di komunitas.",
+    },
+    {
+      nama: "Nama Member 8",
+      bintang: 4,
+      teks: "Tulis komentar asli member di sini.",
+    },
+  ];
+
+  const KECEPATAN = 40; // piksel per detik, makin besar makin cepat
+
+  const section = document.querySelector(".testimoni-section");
+  if (!section || !window.gsap) return;
+
+  const kurangiGerak = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+
+  function buatKartu({ nama, bintang, teks }) {
+    const kartu = document.createElement("article");
+    kartu.className = "testimoni-card";
+    kartu.innerHTML = `
+      <div class="testimoni-bintang" role="img"></div>
+      <p class="testimoni-teks"></p>
+      <p class="testimoni-nama"></p>`;
+
+    const wadah = kartu.querySelector(".testimoni-bintang");
+    wadah.setAttribute("aria-label", `${bintang} dari 5 bintang`);
+    for (let i = 1; i <= 5; i++) {
+      const ikon = document.createElement("i");
+      ikon.className = `fa-solid fa-star${i <= bintang ? "" : " is-kosong"}`;
+      ikon.setAttribute("aria-hidden", "true");
+      wadah.appendChild(ikon);
+    }
+
+    // textContent supaya isi komentar tidak dibaca sebagai HTML
+    kartu.querySelector(".testimoni-teks").textContent = teks;
+    kartu.querySelector(".testimoni-nama").textContent = nama;
+    return kartu;
+  }
+
+  function buatBaris(baris, data, arah) {
+    const track = baris.querySelector(".testimoni-track");
+    let tween;
+
+    function susun() {
+      tween?.kill();
+      track.replaceChildren();
+      gsap.set(track, { clearProps: "transform" });
+
+      const grup = document.createElement("div");
+      grup.className = "testimoni-grup";
+      data.forEach((item) => grup.appendChild(buatKartu(item)));
+      track.appendChild(grup);
+
+      if (kurangiGerak) return; // tanpa animasi, bisa digeser manual
+
+      // ulangi kartu sampai satu grup lebih lebar dari area tampil
+      const asli = [...grup.children];
+      while (grup.offsetWidth < baris.offsetWidth) {
+        asli.forEach((kartu) => {
+          const salinan = kartu.cloneNode(true);
+          salinan.setAttribute("aria-hidden", "true");
+          grup.appendChild(salinan);
+        });
+      }
+
+      // grup kembar: begitu geser 50%, posisinya sama persis dengan awal
+      const kembar = grup.cloneNode(true);
+      kembar.setAttribute("aria-hidden", "true");
+      track.appendChild(kembar);
+
+      const dari = arah === "kiri" ? 0 : -50;
+      const ke = arah === "kiri" ? -50 : 0;
+
+      tween = gsap.fromTo(
+        track,
+        { xPercent: dari },
+        {
+          xPercent: ke,
+          duration: grup.offsetWidth / KECEPATAN,
+          ease: "none",
+          repeat: -1,
+        },
+      );
+    }
+
+    // berhenti sebentar saat kursor di atas baris
+    baris.addEventListener("mouseenter", () => tween?.pause());
+    baris.addEventListener("mouseleave", () => tween?.resume());
+
+    susun();
+    return susun;
+  }
+
+  const susunUlang = [
+    buatBaris(section.querySelector('[data-arah="kiri"]'), barisAtas, "kiri"),
+    buatBaris(
+      section.querySelector('[data-arah="kanan"]'),
+      barisBawah,
+      "kanan",
+    ),
+  ];
+
+  // hitung ulang hanya kalau lebar layar berubah
+  let lebar = window.innerWidth;
+  let jeda;
+  window.addEventListener("resize", () => {
+    clearTimeout(jeda);
+    jeda = setTimeout(() => {
+      if (window.innerWidth === lebar) return;
+      lebar = window.innerWidth;
+      susunUlang.forEach((susun) => susun());
+    }, 200);
+  });
 })();
