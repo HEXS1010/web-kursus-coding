@@ -2,6 +2,10 @@
 @import url(./font.css);
 @import url(./components/navbar.css);
 
+body {
+  font-family: var(--font-des);
+}
+
 .ebook-section {
   position: relative;
   padding: 2rem 3rem;
@@ -20,20 +24,22 @@
 }
 
 .ebook-section h1 {
-  font-family: var(--font-nunito);
-  font-weight: 700;
-  font-size: clamp(2rem, 5vw, 55px);
+  font-family: var(--font-code);
+  font-weight: 600;
+  font-size: clamp(1.4rem, 3.4vw, 44px);
   margin-bottom: 12px;
   color: var(--putih);
-  line-height: 1.15;
-  max-width: 1000px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  width: 100%;
+  max-width: 1100px;
   text-align: center;
   /* margin-top: 90px; */
 }
 
 .ebook-section p {
-  font-family: var(--font-code);
-  font-weight: 4  00;
+  font-family: var(--font-des);
+  font-weight: 400;
   font-size: 16px;
   max-width: 900px;
   color: var(--putih);
@@ -119,7 +125,8 @@
   background: transparent;
   color: var(--abu-abu-gelap);
   font-size: 18px;
-  font-family: inherit;
+  font-family: var(--font-des);
+  font-weight: 400;
 }
 
 .ebook-search input::placeholder {
@@ -194,7 +201,7 @@
   overflow: hidden;
   font-family: var(--font-nunito);
   font-size: 1.05rem;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.5;
   text-align: center;
   color: var(--putih);
@@ -280,7 +287,7 @@
   z-index: 1;
   padding: 4px 10px;
   border-radius: 999px;
-  font-family: var(--font-code);
+  font-family: var(--font-des);
   font-size: 0.72rem;
   font-weight: 600;
   line-height: 1.4;
@@ -304,7 +311,7 @@
   border-radius: 16px;
   text-align: center;
   color: var(--biru-100);
-  font-family: var(--font-code);
+  font-family: var(--font-des);
   font-size: 0.95rem;
   animation: ebookFadeIn 0.3s ease;
 }
@@ -380,6 +387,9 @@
 }
 
 .ebook-filter h2 {
+  font-family: var(--font-code);
+  font-weight: 600;
+  font-size: 1.6rem;
   color: var(--kuning-500);
   margin-bottom: 15px;
 }
@@ -406,8 +416,9 @@
   border: none;
 
   color: var(--kuning-300);
-  font-size: 16px;
-  font-family: inherit;
+  font-size: 18px;
+  font-family: var(--font-des);
+  font-weight: 600;
   text-align: left;
 
   cursor: pointer;
@@ -420,7 +431,7 @@
 
 .filter-toggle::after {
   content: "+";
-  font-size: 20px;
+  font-size: 22px;
   margin-top: 0;
   transition:
     transform 0.3s ease,
@@ -465,7 +476,9 @@
   gap: 10px;
 
   color: var(--putih);
-  font-size: 14px;
+  font-family: var(--font-des);
+  font-size: 16px;
+  font-weight: 400;
 
   cursor: pointer;
 }
@@ -483,8 +496,8 @@
   border-radius: 10px;
   background-color: transparent;
   color: var(--kuning-500);
-  font-family: inherit;
-  font-size: 14px;
+  font-family: var(--font-code);
+  font-size: 16px;
   font-weight: 600;
   cursor: pointer;
   transition:
