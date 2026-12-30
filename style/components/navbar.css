@@ -20,7 +20,6 @@
 }
 
 .navbar img {
-  display: block;
   width: 4rem;
   height: 4rem;
 }
@@ -124,13 +123,13 @@
 .nav-menu-list > li.dropdown > a {
   display: flex;
   align-items: center;
-  gap: 16px; 
+  gap: 16px;
 }
 
 .arrow {
   display: inline-block;
-  width: 7px; 
-  height: 7px; 
+  width: 7px;
+  height: 7px;
   border-right: 1.5px solid var(--putih);
   border-bottom: 1.5px solid var(--putih);
   transform: rotate(45deg);
