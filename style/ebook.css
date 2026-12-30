@@ -152,6 +152,7 @@
 }
 
 .ebook-kursus-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   padding: 8px;
@@ -231,17 +232,101 @@
   display: none;
 }
 
+.ebook-kursus-card.is-leaving {
+  pointer-events: none;
+  animation: ebookCardLeave 0.2s ease forwards;
+}
+
+.ebook-kursus-card.is-entering {
+  animation: ebookCardEnter 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--enter-delay, 0ms);
+}
+
+@keyframes ebookCardLeave {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+}
+
+@keyframes ebookCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ebookFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.ebook-badge {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  z-index: 1;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: var(--font-code);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.ebook-badge.gratis {
+  background-color: var(--kuning-500);
+  color: var(--hitam);
+}
+
+.ebook-badge.berbayar {
+  background-color: var(--biru-300);
+  color: #04121f;
+}
+
+.ebook-empty {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 40px 20px;
+  border: 1px dashed rgba(102, 193, 251, 0.35);
+  border-radius: 16px;
+  text-align: center;
+  color: var(--biru-100);
+  font-family: var(--font-code);
+  font-size: 0.95rem;
+  animation: ebookFadeIn 0.3s ease;
+}
+
+.ebook-empty.is-hidden {
+  display: none;
+}
+
 .ebook-pagination {
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 0.5rem;
+  min-height: 40px;
   margin-top: 1.5rem;
   flex-wrap: wrap;
+  transition: opacity 0.25s ease;
 }
 
 .ebook-pagination:empty {
-  display: none;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .page-btn {
@@ -255,6 +340,7 @@
   font-family: var(--font-des);
   font-size: 0.9rem;
   cursor: pointer;
+  animation: ebookFadeIn 0.25s ease;
   transition:
     background-color 0.25s ease,
     border-color 0.25s ease,
@@ -366,7 +452,7 @@
 }
 
 .filter-item.active .filter-dropdown {
-  max-height: 200px;
+  max-height: 400px;
   opacity: 1;
   pointer-events: auto;
 
@@ -387,6 +473,28 @@
 .filter-dropdown input {
   cursor: pointer;
   accent-color: var(--kuning-500);
+}
+
+.filter-reset {
+  width: 100%;
+  margin-top: 20px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 211, 0, 0.5);
+  border-radius: 10px;
+  background-color: transparent;
+  color: var(--kuning-500);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.filter-reset:hover {
+  background-color: var(--kuning-500);
+  color: var(--hitam);
 }
 
 /* dropdown filter end */
@@ -413,5 +521,14 @@
 @media (max-width: 480px) {
   .ebook-kursus-list {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ebook-kursus-card.is-leaving,
+  .ebook-kursus-card.is-entering,
+  .page-btn,
+  .ebook-empty {
+    animation: none;
   }
 }

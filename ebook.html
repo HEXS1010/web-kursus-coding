@@ -58,8 +58,8 @@
 
               <div class="filter-group">
                 <!-- Tipe -->
-                <div class="filter-item">
-                  <button type="button" class="filter-toggle">Tipe</button>
+                <div class="filter-item" data-filter="tipe">
+                  <button type="button" class="filter-toggle" aria-expanded="false">Tipe</button>
 
                   <div class="filter-dropdown">
                     <label>
@@ -75,25 +75,25 @@
                 </div>
 
                 <!-- Urutkan -->
-                <div class="filter-item">
-                  <button type="button" class="filter-toggle">Urutkan</button>
+                <div class="filter-item" data-filter="urutkan">
+                  <button type="button" class="filter-toggle" aria-expanded="false">Urutkan</button>
 
                   <div class="filter-dropdown">
                     <label>
-                      <input type="checkbox" value="populer" />
+                      <input type="radio" name="urutkan" value="populer" />
                       Populer
                     </label>
 
                     <label>
-                      <input type="checkbox" value="terbaru" />
+                      <input type="radio" name="urutkan" value="terbaru" />
                       Terbaru
                     </label>
                   </div>
                 </div>
 
                 <!-- Kategori -->
-                <div class="filter-item">
-                  <button type="button" class="filter-toggle">Kategori</button>
+                <div class="filter-item" data-filter="kategori">
+                  <button type="button" class="filter-toggle" aria-expanded="false">Kategori</button>
 
                   <div class="filter-dropdown">
                     <label>
@@ -115,9 +115,28 @@
                       <input type="checkbox" value="cpp" />
                       C++
                     </label>
+
+                    <label>
+                      <input type="checkbox" value="java" />
+                      Java
+                    </label>
+
+                    <label>
+                      <input type="checkbox" value="php" />
+                      PHP
+                    </label>
+
+                    <label>
+                      <input type="checkbox" value="sql" />
+                      SQL
+                    </label>
                   </div>
                 </div>
               </div>
+
+              <button type="button" class="filter-reset" id="filterReset">
+                Reset Filter
+              </button>
             </aside>
 
             <!-- Course Content -->
@@ -125,9 +144,11 @@
               <div class="ebook-search">
                 <input
                   type="text"
+                  id="ebookSearch"
                   placeholder="Apa yang ingin Anda pelajari?"
+                  aria-label="Cari ebook"
                 />
-                <button type="button" class="search-button">
+                <button type="button" class="search-button" aria-label="Cari">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     width="24"
@@ -146,30 +167,65 @@
               </div>
 
               <!-- start ebook -->
+              <!--
+                data-tipe: gratis | berbayar
+                data-kategori: bisa lebih dari satu, pisahkan dengan spasi
+                data-populer: angka popularitas (semakin besar semakin populer)
+                data-tanggal: tanggal rilis format YYYY-MM-DD
+              -->
               <div class="ebook-kursus-list" id="ebookList">
-                <a class="ebook-kursus-card" href="detail-ebook.html?kursus=html">
+                <a
+                  class="ebook-kursus-card"
+                  href="detail-ebook.html?kursus=html"
+                  data-tipe="gratis"
+                  data-kategori="html"
+                  data-populer="1500"
+                  data-tanggal="2025-11-10"
+                >
+                  <span class="ebook-badge gratis">Gratis</span>
                   <img src="assets/img/kursus/html.jpeg" alt="HTML" />
                   <h3>HTML</h3>
                   <p>Belajar dasar web development.</p>
                 </a>
 
-                <a class="ebook-kursus-card" href="detail-ebook.html?kursus=javascript">
+                <a
+                  class="ebook-kursus-card"
+                  href="detail-ebook.html?kursus=javascript"
+                  data-tipe="gratis"
+                  data-kategori="javascript"
+                  data-populer="1800"
+                  data-tanggal="2026-01-15"
+                >
+                  <span class="ebook-badge gratis">Gratis</span>
                   <img src="assets/img/ebook/js.jpeg" alt="JavaScript" />
                   <h3>JavaScript</h3>
                   <p>Belajar pemrograman JavaScript.</p>
                 </a>
 
-                <a class="ebook-kursus-card" href="detail-ebook.html?kursus=python">
+                <a
+                  class="ebook-kursus-card"
+                  href="detail-ebook.html?kursus=python"
+                  data-tipe="gratis"
+                  data-kategori="python"
+                  data-populer="1700"
+                  data-tanggal="2026-02-20"
+                >
+                  <span class="ebook-badge gratis">Gratis</span>
                   <img src="assets/img/ebook/python.jpeg" alt="Python" />
                   <h3>Python</h3>
                   <p>Belajar dasar pemrograman Python.</p>
                 </a>
 
-                <a class="ebook-kursus-card" href="detail-ebook.html?kursus=cpp">
-                  <img
-                    src="assets/img/ebook/c++.jpeg"
-                    alt="C++"
-                  />
+                <a
+                  class="ebook-kursus-card"
+                  href="detail-ebook.html?kursus=cpp"
+                  data-tipe="gratis"
+                  data-kategori="cpp"
+                  data-populer="900"
+                  data-tanggal="2025-12-05"
+                >
+                  <span class="ebook-badge gratis">Gratis</span>
+                  <img src="assets/img/ebook/c++.jpeg" alt="C++" />
                   <h3>C++</h3>
                   <p>
                     Kuasai dasar logika, pemrograman berorientasi objek &amp;
@@ -177,7 +233,15 @@
                   </p>
                 </a>
 
-                <a class="ebook-kursus-card" href="detail-ebook.html?kursus=java">
+                <a
+                  class="ebook-kursus-card"
+                  href="detail-ebook.html?kursus=java"
+                  data-tipe="berbayar"
+                  data-kategori="java"
+                  data-populer="1100"
+                  data-tanggal="2026-03-12"
+                >
+                  <span class="ebook-badge berbayar">Berbayar</span>
                   <img src="assets/img/ebook/java.jpeg" alt="Java" />
                   <h3>Java</h3>
                   <p>
@@ -186,7 +250,15 @@
                   </p>
                 </a>
 
-                <a class="ebook-kursus-card" href="detail-ebook.html?kursus=php-mysql">
+                <a
+                  class="ebook-kursus-card"
+                  href="detail-ebook.html?kursus=php-mysql"
+                  data-tipe="gratis"
+                  data-kategori="php sql"
+                  data-populer="850"
+                  data-tanggal="2025-10-01"
+                >
+                  <span class="ebook-badge gratis">Gratis</span>
                   <img src="assets/img/ebook/php_mysql.jpeg" alt="PHP &amp; MySQL" />
                   <h3>PHP &amp; MySQL</h3>
                   <p>
@@ -195,7 +267,15 @@
                   </p>
                 </a>
 
-                <a class="ebook-kursus-card" href="detail-ebook.html?kursus=fullstack">
+                <a
+                  class="ebook-kursus-card"
+                  href="detail-ebook.html?kursus=fullstack"
+                  data-tipe="berbayar"
+                  data-kategori="html javascript"
+                  data-populer="1400"
+                  data-tanggal="2026-11-10"
+                >
+                  <span class="ebook-badge berbayar">Berbayar</span>
                   <img src="assets/img/kursus/fullstack.jpeg" alt="Fullstack" />
                   <h3>Fullstack</h3>
                   <p>
@@ -203,7 +283,15 @@
                   </p>
                 </a>
 
-                <a class="ebook-kursus-card" href="detail-ebook.html?kursus=network-engineering">
+                <a
+                  class="ebook-kursus-card"
+                  href="detail-ebook.html?kursus=network-engineering"
+                  data-tipe="berbayar"
+                  data-kategori="network"
+                  data-populer="600"
+                  data-tanggal="2026-07-14"
+                >
+                  <span class="ebook-badge berbayar">Berbayar</span>
                   <img src="assets/img/kursus/network.jpeg" alt="Network Engineering" />
                   <h3>Network Engineering</h3>
                   <p>
@@ -212,7 +300,15 @@
                   </p>
                 </a>
 
-                <a class="ebook-kursus-card" href="detail-ebook.html?kursus=cloud-computing">
+                <a
+                  class="ebook-kursus-card"
+                  href="detail-ebook.html?kursus=cloud-computing"
+                  data-tipe="gratis"
+                  data-kategori="cloud"
+                  data-populer="750"
+                  data-tanggal="2026-09-01"
+                >
+                  <span class="ebook-badge gratis">Gratis</span>
                   <img
                     src="assets/img/kursus/cloud computating.jpeg"
                     alt="Cloud Computing"
@@ -224,7 +320,15 @@
                   </p>
                 </a>
 
-                <a class="ebook-kursus-card" href="detail-ebook.html?kursus=devops-automasi">
+                <a
+                  class="ebook-kursus-card"
+                  href="detail-ebook.html?kursus=devops-automasi"
+                  data-tipe="berbayar"
+                  data-kategori="python"
+                  data-populer="680"
+                  data-tanggal="2026-12-15"
+                >
+                  <span class="ebook-badge berbayar">Berbayar</span>
                   <img
                     src="assets/img/kursus/devops &automatisasion.jpeg"
                     alt="DevOps dan Automasi"
@@ -236,7 +340,15 @@
                   </p>
                 </a>
 
-                <a class="ebook-kursus-card" href="detail-ebook.html?kursus=data-science-ai">
+                <a
+                  class="ebook-kursus-card"
+                  href="detail-ebook.html?kursus=data-science-ai"
+                  data-tipe="berbayar"
+                  data-kategori="python sql cpp"
+                  data-populer="1350"
+                  data-tanggal="2026-10-22"
+                >
+                  <span class="ebook-badge berbayar">Berbayar</span>
                   <img
                     src="assets/img/kursus/data science & ai.jpeg"
                     alt="Data Science dan AI"
@@ -245,7 +357,15 @@
                   <p>Belajar analisis data, machine learning, dan dasar AI.</p>
                 </a>
 
-                <a class="ebook-kursus-card" href="detail-ebook.html?kursus=mobile-app-development">
+                <a
+                  class="ebook-kursus-card"
+                  href="detail-ebook.html?kursus=mobile-app-development"
+                  data-tipe="berbayar"
+                  data-kategori="java"
+                  data-populer="950"
+                  data-tanggal="2026-06-18"
+                >
+                  <span class="ebook-badge berbayar">Berbayar</span>
                   <img
                     src="assets/img/kursus/mobile app development.jpeg"
                     alt="Mobile App Development"
