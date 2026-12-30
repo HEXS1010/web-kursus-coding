@@ -135,14 +135,14 @@
   align-items: center;
   border: none;
   border-radius: 15px;
-  background-color: var(--ungu);
-  color: var(--putih);
+  background-color: var(--kuning-500);
+  color: var(--hitam);
   cursor: pointer;
   transition: background-color 0.3s ease;
 }
 
 .search-button:hover {
-  background-color: var(--ungu-search-hover);
+  background-color: var(--kuning-400);
 }
 
 .ebook-kursus-list {
@@ -155,12 +155,13 @@
   display: flex;
   flex-direction: column;
   padding: 8px;
-  border: 1px solid rgb(255 255 255 / 0.12);
+  border: 1px solid rgb(102 193 251 / 0.35);
   border-radius: 16px;
+  background-color: #02060c;
   background: linear-gradient(
-    180deg,
-    rgb(255 255 255 / 0.06),
-    rgb(255 255 255 / 0.02)
+    165deg,
+    #050f1c,
+    #02060c
   );
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
   overflow: hidden;
@@ -176,7 +177,7 @@
   height: auto;
   aspect-ratio: 3 / 4;
   object-fit: cover;
-  border: 1px solid rgb(255 255 255 / 0.1);
+  border: 1px solid rgb(186 226 253 / 0.25);
   border-radius: 12px;
   transition: transform 0.5s ease;
 }
@@ -201,18 +202,20 @@
 .ebook-kursus-card p {
   margin-top: 14px;
   padding: 14px 4px 6px;
-  border-top: 1px solid rgb(255 255 255 / 0.12);
+  border-top: 1px solid rgb(186 226 253 / 0.25);
   font-family: var(--font-code);
   font-size: 0.85rem;
   line-height: 1.6;
   text-align: center;
-  color: rgb(255 255 255 / 0.65);
+  color: rgb(224 240 254 / 0.85);
 }
 
 .ebook-kursus-card:hover {
   transform: translateY(-4px) scale(1.02);
-  border-color: rgb(168 85 247 / 0.6);
-  box-shadow: 0 16px 32px rgb(0 0 0 / 0.45);
+  border-color: var(--biru-300);
+  box-shadow:
+    0 16px 32px rgb(0 0 0 / 0.45),
+    0 0 24px rgb(102 193 251 / 0.3);
 }
 
 .ebook-kursus-card:hover img {
@@ -283,15 +286,15 @@
   min-height: 400px;
   padding: 25px;
 
-  background-color: rgba(91, 33, 182, 0.2);
+  background-color: rgba(255, 211, 0, 0.08);
 
-  border: 1px solid var(--warna-line);
+  border: 1px solid rgba(255, 211, 0, 0.3);
   border-radius: 15px;
   overflow: visible;
 }
 
 .ebook-filter h2 {
-  color: var(--putih);
+  color: var(--kuning-500);
   margin-bottom: 15px;
 }
 
@@ -301,7 +304,7 @@
 }
 
 .filter-item {
-  border-bottom: 1px solid var(--abu-abu-muda);
+  border-bottom: 1px solid rgba(255, 211, 0, 0.2);
   padding: 12px 0;
 }
 
@@ -316,12 +319,17 @@
   background: transparent;
   border: none;
 
-  color: var(--putih);
+  color: var(--kuning-300);
   font-size: 16px;
   font-family: inherit;
   text-align: left;
 
   cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.filter-toggle:hover {
+  color: var(--kuning-500);
 }
 
 .filter-toggle::after {
@@ -378,6 +386,7 @@
 
 .filter-dropdown input {
   cursor: pointer;
+  accent-color: var(--kuning-500);
 }
 
 /* dropdown filter end */
