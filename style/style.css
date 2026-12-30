@@ -1513,11 +1513,11 @@ header {
   font-family: var(--font-code);
   font-weight: 600;
   font-size: clamp(2rem, 4vw, 3rem);
-  color: var(--putih);
+  color: var(--merah-500);
 }
 
 .testimoni-judul h2 span {
-  color: #9ca3af;
+  color: var(--putih);
 }
 
 .testimoni-judul p {
@@ -1581,11 +1581,11 @@ header {
   display: flex;
   gap: 0.3rem;
   font-size: 0.9rem;
-  color: #d1d5db;
+  color: var(--kuning-500);
 }
 
 .testimoni-bintang .is-kosong {
-  color: #4b5563;
+  color: rgb(255 211 0 / 0.25);
 }
 
 .testimoni-teks {

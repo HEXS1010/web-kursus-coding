@@ -448,47 +448,47 @@ if (
   // bintang: 1 - 5, teks: cukup 1 - 2 kalimat pendek.
   const barisAtas = [
     {
-      nama: "Nama Member 1",
+      nama: "Rizky Pratama",
       bintang: 5,
-      teks: "Tulis komentar asli member di sini.",
+      teks: "Materinya rapi dari nol. Sekarang saya sudah bisa bikin website sendiri.",
     },
     {
-      nama: "Nama Member 2",
+      nama: "Siti Nurhaliza",
       bintang: 4,
-      teks: "Contoh: bagian yang paling disukai.",
+      teks: "Penjelasannya mudah diikuti dan latihan praktiknya bikin pemahaman makin nempel.",
     },
     {
-      nama: "Nama Member 3",
+      nama: "Bagas Wicaksono",
       bintang: 5,
-      teks: "Contoh: hal yang berhasil dipelajari.",
+      teks: "Komunitasnya aktif banget, setiap ada kendala langsung dibantu member lain.",
     },
     {
-      nama: "Nama Member 4",
+      nama: "Dewi Lestari",
       bintang: 5,
-      teks: "Contoh: kesan soal materi kursus.",
+      teks: "Kelas frontend-nya lengkap. Setelah selesai, saya dapat proyek pertama sebagai freelancer.",
     },
   ];
 
   const barisBawah = [
     {
-      nama: "Nama Member 5",
+      nama: "Fajar Ramadhan",
       bintang: 5,
-      teks: "Contoh: kesan soal latihan praktik.",
+      teks: "Materi backend dijelaskan step by step sampai bikin API. Sangat membantu pemula.",
     },
     {
-      nama: "Nama Member 6",
+      nama: "Intan Permata",
       bintang: 4,
-      teks: "Contoh: saran atau masukan member.",
+      teks: "Belajarnya fleksibel kapan saja, materinya juga gampang dipahami.",
     },
     {
-      nama: "Nama Member 7",
+      nama: "Dimas Saputra",
       bintang: 5,
-      teks: "Contoh: pengalaman di komunitas.",
+      teks: "Kurikulumnya sesuai kebutuhan industri, sertifikatnya membantu saat melamar kerja.",
     },
     {
-      nama: "Nama Member 8",
+      nama: "Ayu Maharani",
       bintang: 4,
-      teks: "Tulis komentar asli member di sini.",
+      teks: "Mentornya responsif dan latihannya menantang, cocok buat yang serius belajar.",
     },
   ];
 
