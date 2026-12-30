@@ -3,6 +3,11 @@
   .announcement-bar p {
     font-size: 12px;
   }
+
+  .announ-button {
+    padding: 8px 16px;
+    font-size: 14px;
+  }
 }
 
 @media (max-width: 480px) {
@@ -13,6 +18,11 @@
 
   .announcement-bar p {
     font-size: 10px;
+  }
+
+  .announ-button {
+    padding: 6px 12px;
+    font-size: 12px;
   }
 }
 /* responsif announcement-bar end */
@@ -114,7 +124,7 @@
   .img-hero-teks h2 {
     font-size: 1.2rem;
   }
-  
+
   .img-hero-teks p {
     font-size: 0.7rem;
   }
@@ -138,11 +148,11 @@
     align-items: center;
     gap: 4rem;
   }
-  
+
   .score {
     font-size: 1.6rem;
   }
-  
+
   .nama-score {
     font-size: 0.6rem;
   }
@@ -290,7 +300,7 @@
   }
 
   .kelebihan-des {
-    font-size: .9rem;
+    font-size: 0.9rem;
   }
 }
 /* responsif kelebihan end */
@@ -472,3 +482,130 @@
   }
 }
 /* responsif event end */
+
+/* moved @media blocks (dari style.css) */
+
+/* HP & tablet: slide disusun ke bawah, tanpa animasi */
+@media (max-width: 899px) {
+  .xp-track {
+    flex-direction: column;
+    gap: 2rem;
+  }
+  .xp-slide {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .xp-bars {
+    display: none;
+  }
+}
+
+/* pengguna yang mematikan animasi */
+@media (min-width: 900px) and (prefers-reduced-motion: reduce) {
+  .xp-track {
+    flex-direction: column;
+  }
+  .xp-bars {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beasiswa-track {
+    transition: none;
+  }
+}
+
+/* HP & tablet: gambar di atas, teks di bawah */
+@media (max-width: 799px) {
+  .beasiswa-section {
+    padding: 3rem 1rem;
+  }
+  /* panah pindah ke bawah kotak */
+  .beasiswa-slider {
+    grid-template-columns: 1fr 1fr;
+    max-width: 32rem;
+  }
+  .beasiswa-viewport {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+  .beasiswa-prev {
+    justify-self: end;
+  }
+  .beasiswa-card {
+    grid-template-columns: 1fr;
+  }
+  .beasiswa-body {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 899px) {
+  .langganan-grid {
+    grid-template-columns: 1fr;
+  }
+  .langganan-grid::after {
+    display: none;
+  }
+  .langganan-kolom + .langganan-kolom {
+    border-left: none;
+    border-top: 1px solid var(--warna-line);
+  }
+}
+
+/* responsif hero-mosaic / statistik / cta start */
+@media (max-width: 768px) {
+  .mosaic-hero {
+    padding: 6rem 1rem 4rem;
+  }
+  .mosaic-media {
+    margin-top: 2rem;
+  }
+  .statistik {
+    padding: 2rem 1rem;
+  }
+  .cta-glow {
+    padding: 5rem 1rem 4rem;
+  }
+}
+/* responsif hero-mosaic / statistik / cta end */
+
+/* responsif footer start */
+@media (max-width: 768px) {
+  .footer-isi {
+    flex-direction: column;
+    gap: 2rem;
+    padding: 3rem 1.5rem;
+  }
+
+  .footer-brand {
+    max-width: none;
+  }
+
+  .footer-menu {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .footer-copy {
+    width: calc(100% - 3rem);
+    padding: 1.5rem 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-isi {
+    gap: 1.5rem;
+    padding: 2rem 1rem;
+  }
+
+  .footer-menu {
+    gap: 1rem;
+  }
+
+  .footer-copy {
+    padding: 1rem;
+  }
+}
+/* responsif footer end */
