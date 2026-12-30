@@ -433,20 +433,21 @@ const quizMateri = (nama) => `
       /* Container Jendela Kuis */
       .nc-quiz .quiz-window {
         width: 100%;
-        background-color: #121212;
-        border-radius: 10px;
+        background-color: #18191e;
+        border: 1px solid #202129;
+        border-radius: 12px;
         overflow: hidden;
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+        box-shadow: none;
         position: relative;
       }
       /* Header Jendela (Gaya macOS) */
       .nc-quiz .quiz-header {
-        background-color: #242424;
+        background-color: #18191e;
         padding: 12px 18px;
         display: flex;
         align-items: center;
         position: relative;
-        border-bottom: 1px solid #333;
+        border-bottom: 1px solid #26272f;
         min-height: 42px;
       }
       .nc-quiz .window-dots {
@@ -482,12 +483,12 @@ const quizMateri = (nama) => `
       }
       .nc-quiz .quiz-progress {
         font-size: 12px;
-        color: #a0a0a0;
+        color: #b5b5bd;
         letter-spacing: 1px;
         text-transform: uppercase;
         margin-bottom: 14px;
-        border-bottom: 2px solid #00a8e8;
-        padding-bottom: 4px;
+        border-bottom: none;
+        padding-bottom: 0;
       }
       .nc-quiz .quiz-question {
         font-size: 20px;
@@ -506,11 +507,11 @@ const quizMateri = (nama) => `
         margin-bottom: 30px;
       }
       .nc-quiz .option-btn {
-        background-color: #2a2d34;
-        border: 1px solid #3f444e;
-        color: #ffffff;
+        background-color: #1e1f28;
+        border: 1px solid #2d2f3a;
+        color: #f5f5f8;
         padding: 15px 20px;
-        border-radius: 8px;
+        border-radius: 10px;
         font-size: 15px;
         text-align: left;
         cursor: pointer;
@@ -520,8 +521,8 @@ const quizMateri = (nama) => `
         align-items: center;
       }
       .nc-quiz .option-btn:hover:not(:disabled) {
-        background-color: #363a42;
-        border-color: #555c69;
+        background-color: #282a35;
+        border-color: #3e4150;
       }
       /* Status Benar (Hijau) */
       .nc-quiz .option-btn.correct {
@@ -577,7 +578,7 @@ const quizMateri = (nama) => `
         position: absolute;
         top: 20px;
         right: 20px;
-        background-color: #142a1d;
+        background-color: #18301e;
         border: 1px solid #22c55e;
         border-radius: 8px;
         padding: 12px 18px;

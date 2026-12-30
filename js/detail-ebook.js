@@ -481,7 +481,78 @@
       activeIndex === lastIndex ? "Selesai ✔" : "Complete & Continue →";
     nextBtn.disabled = activeIndex === lastIndex && selesai.has(judul);
 
+    sorotSemuaKode();
+  }
+
+  // Deteksi bahasa kode secara eksplisit supaya warnanya akurat seperti di text editor.
+  // (Auto-detect bawaan highlight.js sering salah menebak potongan HTML sebagai CSS/Perl/PHP.)
+  const TAG_HTML_PATTERN =
+    /<\/?(?:html|head|body|title|meta|link|style|script|h[1-6]|p|br|hr|a|img|div|span|strong|b|em|i|u|small|mark|del|ins|sub|sup|blockquote|q|abbr|address|cite|pre|code|ul|ol|li|dl|dt|dd|table|thead|tbody|tfoot|tr|th|td|caption|form|input|label|select|option|textarea|button|fieldset|legend|header|footer|nav|section|article|aside|main|figure|figcaption|iframe|video|audio|source)(?=[\s/>])/i;
+
+  function deteksiBahasaKode(teks) {
+    const t = (teks || "").trim();
+    if (!t) return null;
+
+    // 1. Potongan HTML (termasuk yang di dalamnya ada <style> atau <script>)
+    if (/<!doctype\s+html/i.test(t) || /<!--/.test(t) || TAG_HTML_PATTERN.test(t)) {
+      return "xml";
+    }
+
+    // 2. CSS murni (selector { properti: nilai } atau baris properti: nilai;)
+    if (
+      /[{}]/.test(t) &&
+      /[a-z-]+\s*:\s*[^;{}]+;?/i.test(t) &&
+      !/\b(const|let|var|function|return)\b/.test(t)
+    ) {
+      return "css";
+    }
+
+    // 3. SQL
+    if (/^(SELECT|INSERT|UPDATE|DELETE|CREATE|DROP|ALTER|USE)\b/i.test(t)) {
+      return "sql";
+    }
+
+    // 4. JavaScript
+    if (/\b(const|let|var|function|console\.log|document\.|alert)\b/.test(t)) {
+      return "javascript";
+    }
+
+    // 5. Di halaman e-book HTML, teks tanpa tag diperlakukan sebagai XML (plaintext)
+    // supaya tidak salah di-highlight sebagai bahasa asing (misal Perl/Lua).
+    if (!slug || slug === "html") {
+      return "xml";
+    }
+
+    return null;
+  }
+
+  function sorotSemuaKode() {
+    if (typeof hljs === "undefined") return;
+
     lessonText.querySelectorAll("pre code").forEach((blok) => {
+      blok.removeAttribute("data-highlighted");
+      blok.className = "hljs";
+
+      const bahasa = deteksiBahasaKode(blok.textContent);
+      if (bahasa) {
+        blok.classList.add(`language-${bahasa}`);
+      }
+
+      // Nomor baris di kiri ala text editor (dibuat di luar <code>
+      // supaya tombol copy tetap menyalin kode murni tanpa nomor baris)
+      const pre = blok.parentElement;
+      if (pre && !pre.querySelector(".code-gutter")) {
+        const jumlahBaris = blok.textContent.replace(/\n$/, "").split("\n").length;
+        const gutter = document.createElement("span");
+        gutter.className = "code-gutter";
+        gutter.setAttribute("aria-hidden", "true");
+        gutter.textContent = Array.from(
+          { length: jumlahBaris },
+          (_, i) => i + 1
+        ).join("\n");
+        pre.insertBefore(gutter, blok);
+      }
+
       hljs.highlightElement(blok);
     });
   }
