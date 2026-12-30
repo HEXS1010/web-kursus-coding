@@ -207,6 +207,45 @@ body {
   color: var(--putih);
 }
 
+.ebook-kursus-card .ebook-harga {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  min-width: 125px;
+  margin-top: 10px;
+  padding: 0.4rem 1.15rem;
+  border-radius: 999px;
+  font-family: var(--font-nunito);
+  font-size: 0.9rem;
+  font-weight: 800;
+  line-height: 1.3;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.ebook-kursus-card .ebook-harga.gratis {
+  background-color: var(--kuning-500);
+  color: var(--hitam);
+}
+
+.ebook-kursus-card .ebook-harga.berbayar {
+  background: linear-gradient(135deg, #b9ffe9, var(--biru-300));
+  color: #06121a;
+}
+
+.ebook-kursus-card:hover .ebook-harga.gratis {
+  background-color: var(--kuning-400);
+  box-shadow: 0 0 16px rgb(255 211 0 / 0.4);
+}
+
+.ebook-kursus-card:hover .ebook-harga.berbayar {
+  box-shadow: 0 0 16px rgb(102 193 251 / 0.4);
+}
+
 .ebook-kursus-card p {
   margin-top: 14px;
   padding: 14px 4px 6px;
@@ -379,9 +418,9 @@ body {
   min-height: 400px;
   padding: 25px;
 
-  background-color: rgba(255, 211, 0, 0.08);
+  background-color: var(--hitam);
 
-  border: 1px solid rgba(255, 211, 0, 0.3);
+  border: 1px solid rgba(255, 211, 0, 0.35);
   border-radius: 15px;
   overflow: visible;
 }
@@ -475,12 +514,17 @@ body {
   align-items: center;
   gap: 10px;
 
-  color: var(--putih);
+  color: var(--kuning-100);
   font-family: var(--font-des);
   font-size: 16px;
   font-weight: 400;
 
   cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.filter-dropdown label:hover {
+  color: var(--kuning-300);
 }
 
 .filter-dropdown input {
