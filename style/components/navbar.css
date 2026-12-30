@@ -14,9 +14,8 @@
   border-block: 1px solid var(--putih);
 }
 
-.navbar-logo {
+.nav-logo {
   display: inline-flex;
-  align-items: center;
   flex-shrink: 0;
 }
 

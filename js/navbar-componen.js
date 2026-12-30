@@ -7,7 +7,7 @@ class Navbar extends HTMLElement {
       </div>
 
       <nav class="navbar">
-        <a href="index.html" class="navbar-logo" aria-label="Nextcode - Kembali ke Beranda">
+        <a href="index.html" class="nav-logo" aria-label="Beranda NextCode">
           <img src="assets/img/Logo/Logo-V6.png" alt="gambar logo" />
         </a>
         <div class="nav-menu" id="navMenu">

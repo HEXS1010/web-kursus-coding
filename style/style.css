@@ -1,6 +1,7 @@
 @import url(./base.css);
 @import url(./font.css);
 @import url(./components/navbar.css);
+@import url(./components/footer.css);
 
 /* Hearder start */
 /* announcement-bar start */
@@ -1498,6 +1499,135 @@ header {
 
 /* langganan end */
 
+/* testimoni start */
+.testimoni-section {
+  padding-block: 4rem;
+}
+
+.testimoni-judul {
+  padding: 0 2rem;
+  margin-bottom: 3rem;
+  text-align: center;
+}
+
+.testimoni-judul h2 {
+  font-family: var(--font-code);
+  font-weight: 600;
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--merah-500);
+}
+
+.testimoni-judul h2 span {
+  color: var(--putih);
+}
+
+.testimoni-judul p {
+  margin-top: 1rem;
+  font-family: var(--font-des);
+  color: var(--abu-p);
+}
+
+.testimoni-baris {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+}
+
+.testimoni-baris + .testimoni-baris {
+  margin-top: 1.25rem;
+}
+
+.testimoni-track {
+  display: flex;
+  width: max-content;
+}
+
+.testimoni-grup {
+  display: flex;
+  gap: 1.25rem;
+  padding-right: 1.25rem; /* sama dengan gap supaya sambungan mulus */
+}
+
+.testimoni-card {
+  --ukuran: 16rem;
+  flex: 0 0 var(--ukuran);
+  width: var(--ukuran);
+  aspect-ratio: 1 / 1; /* kotak 1:1 */
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  border-radius: 16px;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  background: linear-gradient(160deg, #24232b, #121118);
+  transition: border-color 0.25s ease;
+}
+
+.testimoni-card:hover {
+  border-color: rgb(255 255 255 / 0.4);
+}
+
+.testimoni-bintang {
+  display: flex;
+  gap: 0.3rem;
+  font-size: 0.9rem;
+  color: var(--kuning-500);
+}
+
+.testimoni-bintang .is-kosong {
+  color: rgb(255 211 0 / 0.25);
+}
+
+.testimoni-teks {
+  margin-block: auto;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  overflow: hidden;
+  font-family: var(--font-des);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--abu-p);
+}
+
+.testimoni-nama {
+  padding-top: 1rem;
+  border-top: 1px solid var(--warna-line);
+  font-family: var(--font-nunito);
+  font-weight: 700;
+  color: var(--putih);
+}
+
+@media (max-width: 600px) {
+  .testimoni-card {
+    --ukuran: 13rem;
+    padding: 1.15rem;
+  }
+
+  .testimoni-teks {
+    font-size: 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .testimoni-baris {
+    overflow-x: auto;
+  }
+}
+/* testimoni end */
+
 /* cta start */
 main {
   position: relative;
@@ -1511,11 +1641,6 @@ main {
   align-items: center;
   padding: 8rem 1.5rem 6rem;
   text-align: center;
-  /* full-bleed: lebar viewport, tidak dibatasi .main-container */
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100vw;
-  /* titik-titik halus */
   background-image: radial-gradient(
     rgb(255 255 255 / 0.1) 1px,
     transparent 1.5px
@@ -1523,8 +1648,6 @@ main {
   background-size: 12px 12px;
 }
 
-/* glow selebar layar, di belakang garis main-container.
-   pakai ::before karena ::after sudah dipakai .full-line */
 .cta-glow::before {
   content: "";
   position: absolute;
@@ -1556,7 +1679,6 @@ main {
   font-weight: 600;
   font-size: clamp(2.2rem, 5vw, 4rem);
   line-height: 1.15;
-  /* teks memudar dari kiri ke kanan */
   background: linear-gradient(90deg, #fff 25%, #8d82a8 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -1599,84 +1721,4 @@ main {
 }
 /* cta end */
 
-/* footer start */
-.site-footer {
-  background: var(--hitam);
-  border-top: 1px solid var(--warna-line);
-}
 
-.footer-isi {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 3rem;
-  width: min(100% - 3rem, 1500px);
-  margin-inline: auto;
-  padding: 4rem 2rem;
-}
-
-.footer-brand {
-  max-width: 20rem;
-}
-
-.footer-logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  font-family: var(--font-code);
-  font-weight: 700;
-  font-size: 1.5rem;
-  color: var(--putih);
-}
-
-.footer-logo img {
-  width: 48px;
-  height: auto;
-}
-
-.footer-brand p {
-  margin-top: 1rem;
-  font-family: var(--font-des);
-  line-height: 1.7;
-  color: var(--abu-p);
-}
-
-.footer-menu {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 3rem 5rem;
-}
-
-.footer-col h4 {
-  margin-bottom: 1.25rem;
-  font-family: var(--font-code);
-  font-size: 1rem;
-  color: var(--kuning-500);
-}
-
-.footer-col li + li {
-  margin-top: 0.8rem;
-}
-
-.footer-col a {
-  font-family: var(--font-des);
-  color: var(--abu-p);
-  transition: color 0.2s ease;
-}
-
-.footer-col a:hover,
-.footer-col a:focus-visible {
-  color: var(--kuning-500);
-}
-
-.footer-copy {
-  width: min(100% - 3rem, 1500px);
-  margin-inline: auto;
-  padding: 1.5rem 2rem;
-  border-top: 1px solid var(--warna-line);
-  font-family: var(--font-code);
-  font-size: 0.85rem;
-  text-align: center;
-  color: var(--abu-p);
-}
-/* footer end */
