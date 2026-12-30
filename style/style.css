@@ -1511,10 +1511,6 @@ main {
   align-items: center;
   padding: 8rem 1.5rem 6rem;
   text-align: center;
-  /* full-bleed: lebar viewport, tidak dibatasi .main-container */
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100vw;
   /* titik-titik halus */
   background-image: radial-gradient(
     rgb(255 255 255 / 0.1) 1px,
@@ -1523,8 +1519,6 @@ main {
   background-size: 12px 12px;
 }
 
-/* glow selebar layar, di belakang garis main-container.
-   pakai ::before karena ::after sudah dipakai .full-line */
 .cta-glow::before {
   content: "";
   position: absolute;
@@ -1556,7 +1550,6 @@ main {
   font-weight: 600;
   font-size: clamp(2.2rem, 5vw, 4rem);
   line-height: 1.15;
-  /* teks memudar dari kiri ke kanan */
   background: linear-gradient(90deg, #fff 25%, #8d82a8 100%);
   -webkit-background-clip: text;
   background-clip: text;
