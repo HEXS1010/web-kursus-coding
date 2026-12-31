@@ -25,44 +25,10 @@
     </header>
 
     <main class="komunitas-main">
-      <!-- subnavbar khusus HP -->
-      <div class="komunitas-subnavbar">
-        <button
-          type="button"
-          class="komunitas-hamburger"
-          id="komunitasHamburger"
-          aria-label="Buka menu komunitas"
-          aria-controls="sidebarKomunitas"
-          aria-expanded="false"
-        >
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-      </div>
-
       <div class="komunitas-overlay" id="komunitasOverlay"></div>
 
       <div class="komunitas-layout" id="komunitasLayout">
         <aside class="komunitas-sidebar" id="sidebarKomunitas">
-          <div class="sidebar-top">
-            <span class="sidebar-brand">
-              <i class="fa-solid fa-people-group" aria-hidden="true"></i>
-              <span class="sidebar-label">Komunitas</span>
-            </span>
-
-            <button
-              type="button"
-              class="sidebar-toggle"
-              id="sidebarToggle"
-              aria-label="Tutup sidebar"
-              aria-expanded="true"
-              aria-controls="sidebarKomunitas"
-            >
-              <i class="fa-solid fa-angles-left" aria-hidden="true"></i>
-            </button>
-          </div>
-
           <nav class="sidebar-nav" aria-label="Menu komunitas">
             <ul>
               <li>
@@ -95,7 +61,21 @@
               </li>
             </ul>
           </nav>
+
         </aside>
+
+        <div class="sidebar-toggle-wrap">
+          <button
+            type="button"
+            class="sidebar-toggle sidebar-edge-toggle"
+            id="sidebarToggle"
+            aria-label="Tutup sidebar"
+            aria-expanded="true"
+            aria-controls="sidebarKomunitas"
+          >
+            <i class="fa-solid fa-angles-left" aria-hidden="true"></i>
+          </button>
+        </div>
 
         <section class="komunitas-feed" id="untuk-anda" aria-labelledby="feedTitle">
           <header class="feed-header">
@@ -539,6 +519,64 @@
           </p>
         </section>
 
+        <section
+          class="komunitas-leaderboard"
+          id="leaderboard"
+          aria-labelledby="leaderboardTitle"
+          hidden
+        >
+          <header class="feed-header leaderboard-header">
+            <span class="leaderboard-icon" aria-hidden="true">
+              <i class="fa-solid fa-trophy"></i>
+            </span>
+            <div class="feed-heading">
+              <h1 id="leaderboardTitle">
+                NextCode <span class="feed-title-accent">Leaderboard</span>
+              </h1>
+              <p class="feed-desc">
+                Kumpulkan XP dan naik ke peringkat teratas.
+              </p>
+            </div>
+          </header>
+
+          <div
+            class="feed-tabs leaderboard-tabs"
+            role="tablist"
+            aria-label="Periode leaderboard"
+          >
+            <button
+              type="button"
+              class="feed-tab is-active"
+              id="tabMingguan"
+              role="tab"
+              aria-selected="true"
+              aria-controls="leaderboardList"
+              data-period="mingguan"
+            >
+              Mingguan
+            </button>
+            <button
+              type="button"
+              class="feed-tab"
+              id="tabSepanjangWaktu"
+              role="tab"
+              aria-selected="false"
+              aria-controls="leaderboardList"
+              data-period="sepanjang"
+              tabindex="-1"
+            >
+              Sepanjang Waktu
+            </button>
+          </div>
+
+          <ol
+            class="leaderboard-list"
+            id="leaderboardList"
+            role="tabpanel"
+            aria-labelledby="tabMingguan"
+          ></ol>
+        </section>
+
         <aside class="komunitas-right" aria-label="Info komunitas">
           <section class="info-box">
             <h2 class="info-title">
@@ -594,5 +632,6 @@
     <script src="js/footer-com.js"></script>
     <script src="js/main.js"></script>
     <script src="js/komunitas.js"></script>
+    <script src="js/katalog.js"></script>
   </body>
 </html>

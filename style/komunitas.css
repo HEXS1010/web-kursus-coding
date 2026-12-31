@@ -9,11 +9,6 @@
   min-height: 80vh;
 }
 
-/* subnavbar khusus HP */
-.komunitas-subnavbar {
-  display: none;
-}
-
 /* overlay drawer HP */
 .komunitas-overlay {
   display: none;
@@ -65,30 +60,34 @@
     width 0.3s ease;
 }
 
-.sidebar-top {
+.sidebar-toggle-wrap {
+  position: sticky;
+  top: calc(80px + 1.5rem);
+  align-self: flex-start;
+  flex: 0 0 56px;
+  width: 56px;
+  margin-top: 1.5rem;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding-bottom: 1rem;
-  margin-bottom: 0.75rem;
-  border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  justify-content: center;
+  z-index: 5;
 }
 
-.sidebar-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  min-width: 0;
-  font-family: var(--font-code);
-  font-weight: 700;
-  font-size: 1.15rem;
-  color: var(--putih);
-  white-space: nowrap;
+.sidebar-toggle.sidebar-edge-toggle {
+  position: static;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: transparent;
+  border: none;
 }
 
-.sidebar-brand i {
-  color: var(--hijau-400);
+.sidebar-toggle.sidebar-edge-toggle i {
+  font-size: 1.45rem;
+}
+
+.sidebar-toggle.sidebar-edge-toggle:hover {
+  background: transparent;
+  border-color: transparent;
 }
 
 .sidebar-toggle {
@@ -194,7 +193,8 @@
 }
 
 /* batas konten kanan */
-.komunitas-feed {
+.komunitas-feed,
+.komunitas-leaderboard {
   flex: 1;
   min-width: 0;
   width: 100%;
@@ -203,17 +203,15 @@
   padding: 2rem 1.5rem 4rem;
 }
 
+.komunitas-feed[hidden],
+.komunitas-leaderboard[hidden] {
+  display: none;
+}
+
 .komunitas-layout.sidebar-collapsed .sidebar-label {
   display: none;
 }
 
-.komunitas-layout.sidebar-collapsed .sidebar-top {
-  justify-content: center;
-}
-
-.komunitas-layout.sidebar-collapsed .sidebar-brand {
-  display: none;
-}
 
 .komunitas-layout.sidebar-collapsed .sidebar-item {
   justify-content: center;
@@ -335,6 +333,120 @@
   display: flex;
   flex-direction: column;
   gap: 1.15rem;
+}
+
+/* leaderboard */
+.leaderboard-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 1px solid rgb(178 234 58 / 0.45);
+  background: rgb(178 234 58 / 0.12);
+  font-size: 1.6rem;
+  color: var(--hijau-400);
+}
+
+.leaderboard-list {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.leaderboard-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0.75rem;
+  border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  border-radius: 12px;
+  transition: background-color 0.2s ease;
+}
+
+.leaderboard-row:last-child {
+  border-bottom: none;
+}
+
+.leaderboard-row:hover {
+  background: rgb(255 255 255 / 0.045);
+}
+
+.leaderboard-rank {
+  flex: 0 0 2rem;
+  width: 2rem;
+  text-align: center;
+  font-family: var(--font-code);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--abu-abu);
+}
+
+.leaderboard-rank.is-1 {
+  color: #f5c542;
+}
+
+.leaderboard-rank.is-2 {
+  color: #c7ccd6;
+}
+
+.leaderboard-rank.is-3 {
+  color: #cd8a52;
+}
+
+.leaderboard-avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgb(102 193 251 / 0.35);
+  background: rgb(102 193 251 / 0.14);
+  font-family: var(--font-code);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--biru-300);
+}
+
+.leaderboard-user {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.leaderboard-name {
+  font-family: var(--font-des);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--putih);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.leaderboard-username {
+  font-family: var(--font-des);
+  font-size: 0.88rem;
+  color: var(--abu-abu);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.leaderboard-xp {
+  flex-shrink: 0;
+  margin-left: auto;
+  font-family: var(--font-code);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--hijau-400);
+  white-space: nowrap;
 }
 
 .post-card {
@@ -789,90 +901,14 @@
     padding-inline: 0.55rem;
   }
 
-  .komunitas-feed {
+  .komunitas-feed,
+  .komunitas-leaderboard {
     padding: 1.5rem 1rem 3.5rem;
   }
 }
 
 /* HP */
 @media (max-width: 767px) {
-  .komunitas-subnavbar {
-    position: sticky;
-    top: 80px;
-    z-index: 50;
-    display: flex;
-    align-items: center;
-    padding: 0.65rem 1rem;
-    background: #0a0a0d;
-    border-bottom: 1px solid rgb(255 255 255 / 0.1);
-  }
-
-  /* hamburger khusus komunitas, beda dengan .hamburger navbar */
-  .komunitas-hamburger {
-    display: inline-flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 5px;
-    width: 44px;
-    height: 44px;
-    padding: 0 11px;
-    border-radius: 12px;
-    border: 1px solid rgb(178 234 58 / 0.5);
-    background: rgb(178 234 58 / 0.08);
-    cursor: pointer;
-    transition:
-      background-color 0.25s ease,
-      border-color 0.25s ease;
-  }
-
-  .komunitas-hamburger span {
-    display: block;
-    height: 2px;
-    border-radius: 2px;
-    background: var(--hijau-400);
-    transition:
-      transform 0.3s ease,
-      opacity 0.3s ease,
-      width 0.3s ease;
-  }
-
-  .komunitas-hamburger span:nth-child(1) {
-    width: 20px;
-  }
-
-  .komunitas-hamburger span:nth-child(2) {
-    width: 14px;
-  }
-
-  .komunitas-hamburger span:nth-child(3) {
-    width: 20px;
-  }
-
-  .komunitas-hamburger:hover {
-    background: rgb(178 234 58 / 0.16);
-    border-color: var(--hijau-400);
-  }
-
-  .komunitas-hamburger:focus-visible {
-    outline: 2px solid var(--hijau-400);
-    outline-offset: 2px;
-  }
-
-  .komunitas-hamburger.is-active span:nth-child(1) {
-    width: 20px;
-    transform: translateY(7px) rotate(45deg);
-  }
-
-  .komunitas-hamburger.is-active span:nth-child(2) {
-    opacity: 0;
-  }
-
-  .komunitas-hamburger.is-active span:nth-child(3) {
-    width: 20px;
-    transform: translateY(-7px) rotate(-45deg);
-  }
-
   .komunitas-overlay {
     display: block;
     position: fixed;
@@ -906,6 +942,44 @@
     display: none;
   }
 
+  .sidebar-toggle-wrap {
+    position: sticky;
+    top: calc(80px + 1.25rem);
+    flex: none;
+    width: 0;
+    height: 0;
+    margin-top: 1.25rem;
+    display: block;
+    z-index: 1002;
+  }
+
+  .sidebar-toggle.sidebar-edge-toggle {
+    position: absolute;
+    top: 0;
+    left: 0.75rem;
+    width: 48px;
+    height: 48px;
+  }
+
+  .sidebar-toggle.sidebar-edge-toggle i {
+    font-size: 1.5rem;
+    transform: rotate(180deg);
+  }
+
+  .komunitas-layout.sidebar-open .sidebar-toggle-wrap {
+    position: fixed;
+    top: 0.75rem;
+    left: 0;
+  }
+
+  .komunitas-layout.sidebar-open .sidebar-toggle.sidebar-edge-toggle i {
+    transform: rotate(0deg);
+  }
+
+  .sidebar-nav {
+    padding-top: 2.75rem;
+  }
+
   .komunitas-sidebar,
   .komunitas-layout.sidebar-collapsed .komunitas-sidebar {
     position: fixed;
@@ -934,26 +1008,50 @@
     display: inline;
   }
 
-  .komunitas-layout.sidebar-collapsed .sidebar-brand {
-    display: inline-flex;
-  }
-
-  .komunitas-layout.sidebar-collapsed .sidebar-top {
-    justify-content: space-between;
-  }
-
   .komunitas-layout.sidebar-collapsed .sidebar-item {
     justify-content: flex-start;
     padding: 0.75rem 0.85rem;
   }
 
-  .komunitas-layout.sidebar-collapsed .sidebar-toggle i {
-    transform: none;
+  .komunitas-feed,
+  .komunitas-leaderboard {
+    max-width: 100%;
+    padding: 3.75rem 1rem 3rem;
   }
 
-  .komunitas-feed {
-    max-width: 100%;
-    padding: 1rem 1rem 3rem;
+  .leaderboard-icon {
+    width: 46px;
+    height: 46px;
+    font-size: 1.35rem;
+  }
+
+  .leaderboard-row {
+    gap: 0.65rem;
+    padding: 0.85rem 0.25rem;
+  }
+
+  .leaderboard-rank {
+    flex-basis: 1.4rem;
+    width: 1.4rem;
+    font-size: 0.95rem;
+  }
+
+  .leaderboard-avatar {
+    width: 40px;
+    height: 40px;
+    font-size: 0.8rem;
+  }
+
+  .leaderboard-name {
+    font-size: 0.98rem;
+  }
+
+  .leaderboard-username {
+    font-size: 0.82rem;
+  }
+
+  .leaderboard-xp {
+    font-size: 0.88rem;
   }
 
   .feed-header {
@@ -990,7 +1088,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .komunitas-sidebar,
-  .komunitas-hamburger span,
   .komunitas-overlay,
   .sidebar-toggle i {
     transition: none;
