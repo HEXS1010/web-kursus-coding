@@ -21,7 +21,7 @@
 
 /* layout */
 .komunitas-layout {
-  --sidebar-w: 250px;
+  --sidebar-w: 290px;
   position: relative;
   display: flex;
   align-items: flex-start;
@@ -81,7 +81,7 @@
   min-width: 0;
   font-family: var(--font-code);
   font-weight: 700;
-  font-size: 1rem;
+  font-size: 1.15rem;
   color: var(--putih);
   white-space: nowrap;
 }
@@ -95,8 +95,8 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 34px;
-  height: 34px;
+  width: 38px;
+  height: 38px;
   border-radius: 10px;
   border: 1px solid rgb(255 255 255 / 0.12);
   background: rgb(255 255 255 / 0.04);
@@ -127,13 +127,13 @@
 .sidebar-item {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
-  padding: 0.75rem 0.85rem;
+  gap: 0.9rem;
+  padding: 0.85rem 0.95rem;
   border-radius: 12px;
   border: 1px solid transparent;
   font-family: var(--font-code);
   font-weight: 500;
-  font-size: 0.92rem;
+  font-size: 1.05rem;
   color: var(--abu-p);
   white-space: nowrap;
   transition:
@@ -143,10 +143,10 @@
 }
 
 .sidebar-item i {
-  width: 1.25rem;
+  width: 1.35rem;
   flex-shrink: 0;
   text-align: center;
-  font-size: 1rem;
+  font-size: 1.15rem;
   color: var(--biru-300);
 }
 
@@ -197,9 +197,9 @@
   flex: 1;
   min-width: 0;
   width: 100%;
-  max-width: 728px;
+  max-width: 860px;
   margin-inline: auto;
-  padding: 2rem 1.5rem 4rem;
+  padding: 2rem 1.75rem 4rem;
 }
 
 .komunitas-layout.sidebar-collapsed .sidebar-label {
@@ -267,7 +267,7 @@
   margin-top: 0.55rem;
   max-width: 52ch;
   font-family: var(--font-des);
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   line-height: 1.6;
   color: var(--abu-p);
 }
@@ -279,8 +279,8 @@
 }
 
 .post-card {
-  padding: 1.25rem 1.4rem;
-  border-radius: 18px;
+  padding: 1.5rem 1.6rem;
+  border-radius: 20px;
   border: 1px solid rgb(255 255 255 / 0.1);
   background: #0c0c0f;
   transition:
@@ -302,8 +302,8 @@
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  width: 46px;
-  height: 46px;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
   object-fit: cover;
   border: 2px solid rgb(255 255 255 / 0.15);
@@ -329,7 +329,7 @@
 .post-author {
   font-family: var(--font-des);
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   color: var(--putih);
   overflow-wrap: anywhere;
 }
@@ -337,7 +337,7 @@
 .post-handle {
   margin-left: 0.35rem;
   font-weight: 400;
-  font-size: 0.82rem;
+  font-size: 0.9rem;
   color: var(--abu-abu);
 }
 
@@ -345,7 +345,7 @@
   padding: 0.12rem 0.55rem;
   border-radius: 999px;
   font-family: var(--font-code);
-  font-size: 0.7rem;
+  font-size: 0.78rem;
   font-weight: 600;
 }
 
@@ -376,9 +376,30 @@
 .post-text {
   margin: 0.9rem 0 1rem;
   font-family: var(--font-des);
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   line-height: 1.7;
   color: var(--abu-2);
+}
+
+/* gambar postingan ala Twitter */
+.post-media {
+  margin: 0 0 1rem;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  background: #121217;
+}
+
+.post-media img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.post-media:hover img {
+  transform: scale(1.02);
 }
 
 .post-actions {
@@ -399,7 +420,7 @@
   border-radius: 999px;
   background: transparent;
   font-family: var(--font-des);
-  font-size: 0.82rem;
+  font-size: 0.92rem;
   font-weight: 600;
   color: var(--abu-abu);
   cursor: pointer;
@@ -410,7 +431,7 @@
 }
 
 .post-action i {
-  font-size: 0.92rem;
+  font-size: 1.02rem;
 }
 
 .post-action:hover {
@@ -487,7 +508,7 @@
   border-radius: 10px;
   background: rgb(255 255 255 / 0.04);
   font-family: var(--font-des);
-  font-size: 0.84rem;
+  font-size: 0.92rem;
   line-height: 1.5;
   color: var(--abu-p);
 }
@@ -510,7 +531,7 @@
   border: 1px solid rgb(255 255 255 / 0.12);
   background: #121217;
   font-family: var(--font-des);
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   color: var(--putih);
   outline: none;
   transition:
@@ -532,8 +553,8 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   border: none;
   background: var(--biru-300);
@@ -559,14 +580,14 @@
   padding: 1rem;
   text-align: center;
   font-family: var(--font-code);
-  font-size: 0.8rem;
+  font-size: 0.88rem;
   color: var(--abu-abu);
 }
 
 /* tablet */
 @media (max-width: 1023px) and (min-width: 768px) {
   .komunitas-layout {
-    --sidebar-w: 205px;
+    --sidebar-w: 230px;
     gap: 0;
     padding: 0;
   }
@@ -581,8 +602,8 @@
 
   .sidebar-item {
     gap: 0.65rem;
-    padding: 0.68rem 0.65rem;
-    font-size: 0.84rem;
+    padding: 0.72rem 0.75rem;
+    font-size: 0.95rem;
   }
 
   .komunitas-layout.sidebar-collapsed .komunitas-sidebar {
@@ -713,7 +734,7 @@
     left: 0;
     bottom: 0;
     z-index: 1001;
-    width: min(282px, 82vw);
+    width: min(310px, 86vw);
     min-height: 100dvh;
     height: 100dvh;
     overflow-y: auto;
@@ -760,17 +781,21 @@
     padding: 1.15rem 1.15rem;
   }
 
-  .post-card {
-    padding: 1.1rem 1rem;
-  }
-
   .post-action {
     padding: 0.4rem 0.5rem;
-    font-size: 0.78rem;
+    font-size: 0.85rem;
   }
 
   .post-action--save {
     margin-left: 0;
+  }
+
+  .post-card {
+    padding: 1.2rem 1.1rem;
+  }
+
+  .post-media {
+    border-radius: 12px;
   }
 }
 
