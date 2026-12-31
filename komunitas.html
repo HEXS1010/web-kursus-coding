@@ -99,19 +99,54 @@
 
         <section class="komunitas-feed" id="untuk-anda" aria-labelledby="feedTitle">
           <header class="feed-header">
-            <div>
-              <p class="feed-eyebrow">
-                <i class="fa-solid fa-bolt" aria-hidden="true"></i>
-                Komunitas NextCode
-              </p>
-              <h1 id="feedTitle">Untuk Anda</h1>
+            <img
+              class="feed-logo"
+              src="assets/img/Logo/Logo-V6.png"
+              alt=""
+              width="56"
+              height="56"
+            />
+            <div class="feed-heading">
+              <h1 id="feedTitle">
+                NextCode <span class="feed-title-accent">Komunitas</span>
+              </h1>
               <p class="feed-desc">
-                Cerita, progres belajar, dan obrolan terbaru dari member lain.
+                Cerita, progres belajar, dan obrolan terbaru dari member.
               </p>
             </div>
           </header>
 
-          <div class="feed-list">
+          <div
+            class="feed-tabs"
+            role="tablist"
+            aria-label="Urutan postingan komunitas"
+          >
+            <button
+              type="button"
+              class="feed-tab is-active"
+              id="tabTopPosts"
+              role="tab"
+              aria-selected="true"
+              aria-controls="feedList"
+              data-tab="top"
+            >
+              Top Posts
+            </button>
+            <button
+              type="button"
+              class="feed-tab"
+              id="tabTerbaru"
+              role="tab"
+              aria-selected="false"
+              aria-controls="feedList"
+              tabindex="-1"
+              data-tab="terbaru"
+            >
+              Berita Terbaru
+            </button>
+          </div>
+
+          <div class="feed-list" id="feedList" role="tabpanel" aria-labelledby="tabTopPosts">
             <!-- post 1 -->
             <article class="post-card" id="post-1" data-post-id="1">
               <div class="post-head">
@@ -503,6 +538,52 @@
             Itu dulu postingan dari komunitas. Tetap semangat belajar!
           </p>
         </section>
+
+        <aside class="komunitas-right" aria-label="Info komunitas">
+          <section class="info-box">
+            <h2 class="info-title">
+              <i class="fa-solid fa-bullhorn" aria-hidden="true"></i>
+              Info Terbaru
+            </h2>
+            <ul class="info-list">
+              <li class="info-item">
+                <span class="info-badge badge-event">Event</span>
+                <div class="info-item-body">
+                  <p class="info-item-title">Workshop UI/UX Dasar</p>
+                  <p class="info-item-meta">Sabtu, 24 Jan · 19.00 WIB</p>
+                </div>
+              </li>
+              <li class="info-item">
+                <span class="info-badge badge-event">Event</span>
+                <div class="info-item-body">
+                  <p class="info-item-title">Hackathon NextCode</p>
+                  <p class="info-item-meta">Mulai 1 Feb · Online</p>
+                </div>
+              </li>
+              <li class="info-item">
+                <span class="info-badge badge-info">Info</span>
+                <div class="info-item-body">
+                  <p class="info-item-title">Kelas Backend Baru Dibuka</p>
+                  <p class="info-item-meta">Kuota terbatas · Daftar sekarang</p>
+                </div>
+              </li>
+            </ul>
+          </section>
+
+          <section class="info-box">
+            <h2 class="info-title">
+              <i class="fa-solid fa-fire" aria-hidden="true"></i>
+              Topik Populer
+            </h2>
+            <div class="info-tags">
+              <a href="#" class="info-tag">#Frontend</a>
+              <a href="#" class="info-tag">#Backend</a>
+              <a href="#" class="info-tag">#UIUX</a>
+              <a href="#" class="info-tag">#Karier</a>
+              <a href="#" class="info-tag">#JavaScript</a>
+            </div>
+          </section>
+        </aside>
       </div>
     </main>
 

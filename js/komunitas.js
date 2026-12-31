@@ -192,4 +192,61 @@
       }
     });
   });
+
+  // ---------- Tab switcher ----------
+  const tabs = Array.from(document.querySelectorAll(".feed-tab"));
+  const feedList = document.getElementById("feedList");
+  const originalOrder = Array.from(document.querySelectorAll(".post-card"));
+
+  function urutkanPost(tab) {
+    if (!feedList) return;
+
+    const daftar = [...originalOrder];
+
+    if (tab.dataset.tab === "top") {
+      daftar.sort((a, b) => {
+        const sukaA =
+          Number(
+            a.querySelector(".post-action--like .post-action-count")
+              ?.textContent,
+          ) || 0;
+        const sukaB =
+          Number(
+            b.querySelector(".post-action--like .post-action-count")
+              ?.textContent,
+          ) || 0;
+        return sukaB - sukaA;
+      });
+    }
+
+    feedList.append(...daftar);
+  }
+
+  function aktifkanTab(tab) {
+    tabs.forEach((item) => {
+      const aktif = item === tab;
+      item.classList.toggle("is-active", aktif);
+      item.setAttribute("aria-selected", String(aktif));
+      item.tabIndex = aktif ? 0 : -1;
+    });
+
+    feedList?.setAttribute("aria-labelledby", tab.id);
+    urutkanPost(tab);
+  }
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => aktifkanTab(tab));
+
+    tab.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+      event.preventDefault();
+      const arah = event.key === "ArrowRight" ? 1 : -1;
+      const berikutnya = tabs[(index + arah + tabs.length) % tabs.length];
+      berikutnya.focus();
+      aktifkanTab(berikutnya);
+    });
+  });
+
+  const tabAktif = tabs.find((tab) => tab.classList.contains("is-active"));
+  if (tabAktif) aktifkanTab(tabAktif);
 })();
