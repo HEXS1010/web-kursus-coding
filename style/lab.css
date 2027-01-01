@@ -1,0 +1,230 @@
+/* lab start */
+.lab-main {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: calc(100vh - var(--lab-offset, 136px));
+  min-height: 520px;
+  background: var(--ungu-950);
+}
+.lab-main *,
+.lab-main *::before,
+.lab-main *::after {
+  box-sizing: border-box;
+}
+
+.lab-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid var(--warna-line);
+  flex-shrink: 0;
+}
+.lab-title h2 {
+  margin: 0;
+  font: 600 1rem var(--font-code);
+  color: var(--putih);
+}
+.lab-title p {
+  margin: 0.25rem 0 0;
+  font: 0.75rem var(--font-des);
+  color: var(--abu-p);
+}
+.lab-buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+.lab-btn {
+  padding: 0.4rem 0.6rem;
+  border: 0;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  color: var(--navy);
+}
+.lab-btn:hover {
+  filter: brightness(1.15);
+}
+.lab-btn-new {
+  background: var(--hijau-400);
+}
+.lab-btn-run {
+  background: var(--kuning-500);
+}
+.lab-btn-reset {
+  background: var(--ungu-600);
+  color: var(--putih);
+}
+.lab-btn-download {
+  background: var(--biru-300);
+}
+
+.lab-tab-wrapper {
+  flex-shrink: 0;
+  background: var(--ungu-900);
+  border-bottom: 1px solid var(--warna-line);
+}
+.lab-tab-bar {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.25rem;
+  height: 40px;
+  padding: 0 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.lab-tab {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+  height: 36px;
+  padding: 0 0.6rem;
+  border-radius: 6px 6px 0 0;
+  background: var(--ungu-950);
+  color: var(--abu-p);
+  font: 0.7rem var(--font-code);
+  cursor: pointer;
+}
+.lab-tab.active {
+  background: var(--kuning-500);
+  color: var(--navy);
+}
+.lab-tab-close {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.6;
+}
+
+/* baris tengah: editor kiri, preview kanan */
+.lab-content {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  gap: 0.5rem;
+  padding: 0.5rem;
+}
+.lab-editor-col,
+.lab-preview-col {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--warna-line);
+}
+.lab-editor-wrapper,
+.lab-preview {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+.lab-editor-wrapper .CodeMirror {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  font: 0.85rem/1.5 var(--font-code);
+  text-align: left;
+}
+/* cadangan kalau CodeMirror gagal dimuat */
+textarea.lab-code-editor {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  resize: none;
+  border: 0;
+  padding: 0.75rem;
+  background: var(--ungu-950);
+  color: var(--putih);
+  font: 0.85rem/1.5 var(--font-code);
+}
+.lab-preview-title,
+.lab-console-header {
+  padding: 0.4rem 0.75rem;
+  font: 0.7rem var(--font-code);
+  color: var(--abu-p);
+  background: var(--ungu-900);
+  border-bottom: 1px solid var(--warna-line);
+  flex-shrink: 0;
+}
+.lab-preview iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #fff;
+}
+
+.lab-console-panel {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 220px;
+  border-top: 1px solid var(--warna-line);
+}
+.lab-console-panel.hidden {
+  display: none;
+}
+.lab-console-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.lab-console-close {
+  background: none;
+  border: 0;
+  color: var(--abu-p);
+  cursor: pointer;
+}
+.lab-console-content {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 0.5rem 0.75rem;
+  font: 0.75rem/1.5 var(--font-code);
+  color: var(--putih);
+  white-space: pre-wrap;
+  word-break: break-word;
+  text-align: left;
+}
+.lab-console-content p {
+  margin: 0;
+}
+.lab-console-error {
+  color: #ff7b7b;
+}
+.lab-console-placeholder {
+  color: var(--abu-p);
+  font-style: italic;
+}
+
+@media (max-width: 768px) {
+  .lab-main {
+    height: auto;
+  }
+  .lab-content {
+    flex-direction: column;
+  }
+  .lab-editor-col,
+  .lab-preview-col {
+    flex: 0 0 360px;
+  }
+}
+#labStdin {
+  flex-shrink: 0;
+  resize: none;
+  border: 0;
+  border-bottom: 1px solid var(--warna-line);
+  padding: 0.4rem 0.75rem;
+  background: var(--ungu-950);
+  color: var(--putih);
+  font: 0.75rem var(--font-code);
+}
+/* lab end */

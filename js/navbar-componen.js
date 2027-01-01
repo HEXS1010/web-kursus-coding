@@ -64,6 +64,7 @@ class Navbar extends HTMLElement {
             </li>
 
             <li><a href="ebook.html">Ebook</a></li>
+            <li><a href="lab.html">Lab Gratis</a></li>
             <li><a href="#">Berlangganan</a></li>
             <li><a href="komunitas.html">Komunitas</a></li>
           </ul>
