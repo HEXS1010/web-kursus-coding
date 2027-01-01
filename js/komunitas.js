@@ -385,6 +385,331 @@
   );
   if (tabLeaderboardAktif) aktifkanTabLeaderboard(tabLeaderboardAktif);
 
+  // ---------- Pameran Proyek ----------
+  const showcaseSection = document.getElementById("pameran-proyek");
+  const showcaseGrid = document.getElementById("showcaseGrid");
+  const showcaseEmpty = document.getElementById("showcaseEmpty");
+  const showcaseToast = document.getElementById("showcaseToast");
+  const showcaseNewBtn = document.getElementById("showcaseNewBtn");
+  const showcaseTabs = Array.from(
+    document.querySelectorAll(".showcase-tabs .feed-tab"),
+  );
+  const showcaseFilters = Array.from(
+    document.querySelectorAll(".showcase-filter"),
+  );
+
+  const proyekData = [
+    {
+      id: 1,
+      judul: "Nebula Landing Page",
+      deskripsi: "Landing page produk SaaS dengan animasi halus dan layout responsif.",
+      kategori: "HTML/CSS",
+      mentor: true,
+      suka: 128,
+      tanggal: "2026-12-28",
+      nama: "Arka Pradana",
+      username: "arkapradana",
+      cover: "linear-gradient(135deg, #5913ff, #fd44b0)",
+    },
+    {
+      id: 2,
+      judul: "TaskFlow Mini",
+      deskripsi: "Aplikasi catatan tugas harian dengan penyimpanan lokal.",
+      kategori: "React",
+      mentor: true,
+      suka: 96,
+      tanggal: "2026-12-30",
+      nama: "Nadia Safira",
+      username: "nadiasafira",
+      cover: "linear-gradient(135deg, #0f96e8, #66c1fb)",
+    },
+    {
+      id: 3,
+      judul: "Snake Garden",
+      deskripsi: "Game ular klasik dengan taman interaktif di atas kanvas.",
+      kategori: "Game",
+      mentor: false,
+      suka: 74,
+      tanggal: "2026-12-25",
+      nama: "Bela Kirana",
+      username: "belakirana",
+      cover: "linear-gradient(135deg, #6fa60a, #b2ea3a)",
+    },
+    {
+      id: 4,
+      judul: "CuacaKu API",
+      deskripsi: "Pengecek cuaca sederhana yang memanggil API dan menampilkan grafik.",
+      kategori: "JavaScript",
+      mentor: true,
+      suka: 152,
+      tanggal: "2026-12-20",
+      nama: "Rizky Pratama",
+      username: "rizkypratama",
+      cover: "linear-gradient(135deg, #3a5413, #39b0f7)",
+    },
+    {
+      id: 5,
+      judul: "Bot Perpustakaan",
+      deskripsi: "Bot pencatat peminjaman buku berbasis Python dan CSV.",
+      kategori: "Python",
+      mentor: false,
+      suka: 61,
+      tanggal: "2026-12-29",
+      nama: "Fajar Ramadhan",
+      username: "fajarramadhan",
+      cover: "linear-gradient(135deg, #d97706, #1d2f04)",
+    },
+    {
+      id: 6,
+      judul: "Portofolio Neon",
+      deskripsi: "Situs portofolio pribadi dengan tema gelap dan aksen neon.",
+      kategori: "Portofolio",
+      mentor: true,
+      suka: 110,
+      tanggal: "2026-12-31",
+      nama: "Ayu Maharani",
+      username: "ayumaharani",
+      cover: "linear-gradient(135deg, #6400ff, #0c436e)",
+    },
+    {
+      id: 7,
+      judul: "Dashboard Kopi",
+      deskripsi: "Konsep dasbor penjualan kedai kopi dengan grafik interaktif.",
+      kategori: "Desain",
+      mentor: false,
+      suka: 45,
+      tanggal: "2026-12-18",
+      nama: "Dimas Saputra",
+      username: "dimassaputra",
+      cover: "linear-gradient(135deg, #8d2449, #c83661)",
+    },
+    {
+      id: 8,
+      judul: "Kalkulator Kas",
+      deskripsi: "Pencatat pemasukan dan pengeluaran dengan ringkasan bulanan.",
+      kategori: "JavaScript",
+      mentor: false,
+      suka: 38,
+      tanggal: "2026-12-27",
+      nama: "Salsabila Putri",
+      username: "salsabilaputri",
+      cover: "linear-gradient(135deg, #075185, #8874ff)",
+    },
+    {
+      id: 9,
+      judul: "Pomodoro Hijau",
+      deskripsi: "Timer fokus belajar dengan pengingat istirahat bergaya minimal.",
+      kategori: "HTML/CSS",
+      mentor: false,
+      suka: 83,
+      tanggal: "2026-12-22",
+      nama: "Bagas Nugroho",
+      username: "bagasnugroho",
+      cover: "linear-gradient(135deg, #90cf13, #082b49)",
+    },
+  ];
+
+  const stateShowcase = {
+    tab: "top",
+    filter: "Semua",
+  };
+
+  const formatTanggal = new Intl.DateTimeFormat("id-ID", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+
+  function waktuUnggah(tanggal) {
+    const lalu = new Date(tanggal);
+    const selisihHari = Math.max(
+      0,
+      Math.round((new Date().setHours(0, 0, 0, 0) - lalu.setHours(0, 0, 0, 0)) / 86400000),
+    );
+
+    if (selisihHari === 0) return "Hari ini";
+    if (selisihHari === 1) return "1 hari lalu";
+    if (selisihHari < 7) return `${selisihHari} hari lalu`;
+    return formatTanggal.format(new Date(tanggal));
+  }
+
+  let toastTimer;
+  function tampilkanToast(pesan) {
+    if (!showcaseToast) return;
+    showcaseToast.textContent = pesan;
+    showcaseToast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      showcaseToast.hidden = true;
+    }, 1800);
+  }
+
+  function buatKartuProyek(proyek) {
+    const kartu = document.createElement("article");
+    kartu.className = "showcase-card";
+    kartu.dataset.projectId = String(proyek.id);
+
+    const cover = document.createElement("div");
+    cover.className = "showcase-cover";
+    cover.style.setProperty("--cover-bg", proyek.cover);
+
+    if (proyek.mentor) {
+      const badge = document.createElement("span");
+      badge.className = "showcase-badge";
+      badge.textContent = "Pilihan Mentor";
+      cover.append(badge);
+    }
+
+    const namaCover = document.createElement("span");
+    namaCover.className = "showcase-cover-name";
+    namaCover.textContent = proyek.judul;
+    cover.append(namaCover);
+
+    const body = document.createElement("div");
+    body.className = "showcase-body";
+
+    const judul = document.createElement("h3");
+    judul.className = "showcase-title";
+    judul.textContent = proyek.judul;
+
+    const deskripsi = document.createElement("p");
+    deskripsi.className = "showcase-desc";
+    deskripsi.textContent = proyek.deskripsi;
+
+    const meta = document.createElement("div");
+    meta.className = "showcase-meta";
+
+    const avatar = document.createElement("span");
+    avatar.className = "showcase-avatar";
+    avatar.setAttribute("aria-hidden", "true");
+    avatar.textContent = inisialNama(proyek.nama);
+
+    const author = document.createElement("div");
+    author.className = "showcase-author";
+
+    const username = document.createElement("span");
+    username.className = "showcase-username";
+    username.textContent = `@${proyek.username}`;
+
+    const waktu = document.createElement("span");
+    waktu.className = "showcase-time";
+    waktu.textContent = waktuUnggah(proyek.tanggal);
+
+    author.append(username, waktu);
+
+    const tombolSuka = document.createElement("button");
+    tombolSuka.type = "button";
+    tombolSuka.className = "showcase-like";
+    tombolSuka.setAttribute("aria-pressed", "false");
+    tombolSuka.setAttribute(
+      "aria-label",
+      `Suka proyek ${proyek.judul} milik ${proyek.nama}`,
+    );
+
+    const ikon = document.createElement("i");
+    ikon.className = "fa-regular fa-heart";
+    ikon.setAttribute("aria-hidden", "true");
+
+    const jumlah = document.createElement("span");
+    jumlah.textContent = String(proyek.suka);
+
+    tombolSuka.append(ikon, jumlah);
+
+    tombolSuka.addEventListener("click", () => {
+      const aktif = !tombolSuka.classList.contains("is-active");
+      proyek.suka += aktif ? 1 : -1;
+      tombolSuka.classList.toggle("is-active", aktif);
+      tombolSuka.setAttribute("aria-pressed", String(aktif));
+      ikon.classList.toggle("fa-solid", aktif);
+      ikon.classList.toggle("fa-regular", !aktif);
+      jumlah.textContent = String(proyek.suka);
+    });
+
+    meta.append(avatar, author, tombolSuka);
+    body.append(judul, deskripsi, meta);
+    kartu.append(cover, body);
+
+    return kartu;
+  }
+
+  function renderShowcase() {
+    if (!showcaseGrid) return;
+
+    let daftar = proyekData.filter((proyek) => {
+      const cocokKategori =
+        stateShowcase.filter === "Semua" ||
+        proyek.kategori === stateShowcase.filter;
+      const cocokMentor =
+        stateShowcase.tab !== "mentor" || proyek.mentor;
+      return cocokKategori && cocokMentor;
+    });
+
+    if (stateShowcase.tab === "top") {
+      daftar.sort((a, b) => b.suka - a.suka);
+    } else if (stateShowcase.tab === "new") {
+      daftar.sort((a, b) => new Date(b.tanggal) - new Date(a.tanggal));
+    } else {
+      daftar.sort((a, b) => b.suka - a.suka);
+    }
+
+    showcaseGrid.replaceChildren();
+    daftar.forEach((proyek) => {
+      showcaseGrid.append(buatKartuProyek(proyek));
+    });
+
+    if (showcaseEmpty) showcaseEmpty.hidden = daftar.length > 0;
+    showcaseGrid.hidden = daftar.length === 0;
+  }
+
+  function aktifkanTabShowcase(tab) {
+    showcaseTabs.forEach((item) => {
+      const aktif = item === tab;
+      item.classList.toggle("is-active", aktif);
+      item.setAttribute("aria-selected", String(aktif));
+      item.tabIndex = aktif ? 0 : -1;
+    });
+
+    stateShowcase.tab = tab.dataset.showcaseTab;
+    showcaseGrid?.setAttribute("aria-labelledby", tab.id);
+    renderShowcase();
+  }
+
+  showcaseTabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => aktifkanTabShowcase(tab));
+
+    tab.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+      event.preventDefault();
+      const arah = event.key === "ArrowRight" ? 1 : -1;
+      const berikutnya =
+        showcaseTabs[(index + arah + showcaseTabs.length) % showcaseTabs.length];
+      berikutnya.focus();
+      aktifkanTabShowcase(berikutnya);
+    });
+  });
+
+  showcaseFilters.forEach((filter) => {
+    filter.addEventListener("click", () => {
+      showcaseFilters.forEach((item) => {
+        const aktif = item === filter;
+        item.classList.toggle("is-active", aktif);
+        item.setAttribute("aria-pressed", String(aktif));
+      });
+
+      stateShowcase.filter = filter.dataset.showcaseFilter;
+      renderShowcase();
+    });
+  });
+
+  showcaseNewBtn?.addEventListener("click", () => {
+    tampilkanToast("Segera hadir");
+  });
+
+  const tabShowcaseAktif = showcaseTabs.find((tab) =>
+    tab.classList.contains("is-active"),
+  );
+  if (tabShowcaseAktif) aktifkanTabShowcase(tabShowcaseAktif);
+
   // ---------- Navigasi menu sidebar ----------
   const feedSection = document.getElementById("untuk-anda");
   const sidebarItems = Array.from(sidebar.querySelectorAll(".sidebar-item"));
@@ -396,14 +721,17 @@
   }
 
   function tampilkanMenu(item) {
-    const keLeaderboard = item.getAttribute("href") === "#leaderboard";
+    const href = item.getAttribute("href");
+    const keLeaderboard = href === "#leaderboard";
+    const keShowcase = href === "#pameran-projek";
 
     sidebarItems.forEach((menu) => {
       menu.classList.toggle("is-active", menu === item);
     });
 
-    if (feedSection) feedSection.hidden = keLeaderboard;
+    if (feedSection) feedSection.hidden = keLeaderboard || keShowcase;
     if (leaderboardSection) leaderboardSection.hidden = !keLeaderboard;
+    if (showcaseSection) showcaseSection.hidden = !keShowcase;
   }
 
   sidebarItems.forEach((item) => {
@@ -418,17 +746,28 @@
         return;
       }
 
+      if (href === "#pameran-projek") {
+        event.preventDefault();
+        tampilkanMenu(item);
+        window.history?.replaceState(null, "", "#pameran-projek");
+        gulirKeKonten(showcaseSection);
+        return;
+      }
+
       tampilkanMenu(item);
     });
   });
 
-  if (window.location.hash === "#leaderboard") {
-    const menuLeaderboard = sidebarItems.find(
-      (item) => item.getAttribute("href") === "#leaderboard",
+  const hashAwal = window.location.hash;
+  if (hashAwal === "#leaderboard" || hashAwal === "#pameran-projek") {
+    const menuAwal = sidebarItems.find(
+      (item) => item.getAttribute("href") === hashAwal,
     );
-    if (menuLeaderboard) {
-      tampilkanMenu(menuLeaderboard);
-      requestAnimationFrame(() => gulirKeKonten(leaderboardSection));
+    if (menuAwal) {
+      tampilkanMenu(menuAwal);
+      const target =
+        hashAwal === "#leaderboard" ? leaderboardSection : showcaseSection;
+      requestAnimationFrame(() => gulirKeKonten(target));
     }
   }
 })();

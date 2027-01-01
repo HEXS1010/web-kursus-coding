@@ -577,6 +577,108 @@
           ></ol>
         </section>
 
+        <section
+          class="komunitas-showcase"
+          id="pameran-proyek"
+          aria-labelledby="showcaseTitle"
+          hidden
+        >
+          <header class="feed-header showcase-header">
+            <span class="showcase-icon" aria-hidden="true">
+              <i class="fa-solid fa-rocket"></i>
+            </span>
+            <div class="feed-heading showcase-heading">
+              <h1 id="showcaseTitle">
+                Pameran <span class="feed-title-accent">Proyek</span>
+              </h1>
+              <p class="feed-desc">Tunjukkan karya yang sudah kamu buat.</p>
+            </div>
+            <button type="button" class="showcase-new-btn" id="showcaseNewBtn">
+              <i class="fa-solid fa-plus" aria-hidden="true"></i>
+              Proyek Baru
+            </button>
+          </header>
+
+          <div
+            class="feed-tabs showcase-tabs"
+            role="tablist"
+            aria-label="Urutan proyek"
+          >
+            <button
+              type="button"
+              class="feed-tab is-active"
+              id="tabProyekTeratas"
+              role="tab"
+              aria-selected="true"
+              aria-controls="showcaseGrid"
+              data-showcase-tab="top"
+            >
+              Proyek Teratas
+            </button>
+            <button
+              type="button"
+              class="feed-tab"
+              id="tabProyekTerbaru"
+              role="tab"
+              aria-selected="false"
+              aria-controls="showcaseGrid"
+              tabindex="-1"
+              data-showcase-tab="new"
+            >
+              Terbaru
+            </button>
+            <button
+              type="button"
+              class="feed-tab"
+              id="tabProyekMentor"
+              role="tab"
+              aria-selected="false"
+              aria-controls="showcaseGrid"
+              tabindex="-1"
+              data-showcase-tab="mentor"
+            >
+              Pilihan Mentor
+            </button>
+          </div>
+
+          <div
+            class="showcase-filters"
+            role="group"
+            aria-label="Filter kategori proyek"
+          >
+            <button
+              type="button"
+              class="showcase-filter is-active"
+              data-showcase-filter="Semua"
+              aria-pressed="true"
+            >
+              Semua
+            </button>
+            <button type="button" class="showcase-filter" data-showcase-filter="HTML/CSS" aria-pressed="false">HTML/CSS</button>
+            <button type="button" class="showcase-filter" data-showcase-filter="JavaScript" aria-pressed="false">JavaScript</button>
+            <button type="button" class="showcase-filter" data-showcase-filter="Python" aria-pressed="false">Python</button>
+            <button type="button" class="showcase-filter" data-showcase-filter="React" aria-pressed="false">React</button>
+            <button type="button" class="showcase-filter" data-showcase-filter="Game" aria-pressed="false">Game</button>
+            <button type="button" class="showcase-filter" data-showcase-filter="Portofolio" aria-pressed="false">Portofolio</button>
+            <button type="button" class="showcase-filter" data-showcase-filter="Desain" aria-pressed="false">Desain</button>
+          </div>
+
+          <div
+            class="showcase-grid"
+            id="showcaseGrid"
+            role="tabpanel"
+            aria-labelledby="tabProyekTeratas"
+          ></div>
+
+          <p class="showcase-empty" id="showcaseEmpty" hidden>
+            Belum ada proyek di kategori ini.
+          </p>
+
+          <p class="showcase-toast" id="showcaseToast" role="status" aria-live="polite" hidden>
+            Segera hadir
+          </p>
+        </section>
+
         <aside class="komunitas-right" aria-label="Info komunitas">
           <section class="info-box">
             <h2 class="info-title">
