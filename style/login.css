@@ -3,11 +3,11 @@ body.login-page {
   margin: 0;
   min-height: 100vh;
   background-color: var(--soft-cream);
-  background-image: radial-gradient(rgb(0 0 0 / 0.18) 1.5px, transparent 1.5px);
+  background-image: radial-gradient(rgb(0 0 0 / 0.15) 2px, transparent 2px);
   background-size: 24px 24px;
 }
 
-.login-container {
+.login-container { margin-top: 3rem;
   display: flex;
   justify-content: center;
   padding: 3rem 16px;
