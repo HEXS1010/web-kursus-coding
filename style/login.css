@@ -3,24 +3,28 @@ body.login-page {
   margin: 0;
   min-height: 100vh;
   background-color: var(--soft-cream);
-  background-image: radial-gradient(rgb(0 0 0 / 0.15) 2px, transparent 2px);
+  background-image: radial-gradient(rgba(0, 13, 255, 0.459) 2px, transparent 2px);
   background-size: 24px 24px;
 }
 
-.login-container { margin-top: 3rem;
+.login-container {
+  min-height: calc(100vh - 135px);
   display: flex;
+  flex-direction: column;
   justify-content: center;
-  padding: 3rem 16px;
+  align-items: center;
+  padding: 2rem 16px;
+  gap: 2rem;
 }
 
 .login-card {
   width: 100%;
   max-width: 480px;
-  padding: 2rem;
+  padding: 1.5rem;
   background: var(--putih);
   border: 2px solid var(--ungu-950);
   border-radius: 16px;
-  box-shadow: 6px 6px 0 var(--ungu-950);
+  box-shadow: 0 4px 6px rgba(0, 0, 0 / 0.1);
 }
 
 .login-title {
