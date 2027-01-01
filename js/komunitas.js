@@ -410,6 +410,7 @@
       nama: "Arka Pradana",
       username: "arkapradana",
       cover: "linear-gradient(135deg, #5913ff, #fd44b0)",
+      gambar: "https://picsum.photos/seed/nextcode-nebula/600/450",
     },
     {
       id: 2,
@@ -422,6 +423,7 @@
       nama: "Nadia Safira",
       username: "nadiasafira",
       cover: "linear-gradient(135deg, #0f96e8, #66c1fb)",
+      gambar: "https://picsum.photos/seed/nextcode-taskflow/600/450",
     },
     {
       id: 3,
@@ -434,6 +436,7 @@
       nama: "Bela Kirana",
       username: "belakirana",
       cover: "linear-gradient(135deg, #6fa60a, #b2ea3a)",
+      gambar: "https://picsum.photos/seed/nextcode-snake/600/450",
     },
     {
       id: 4,
@@ -446,6 +449,7 @@
       nama: "Rizky Pratama",
       username: "rizkypratama",
       cover: "linear-gradient(135deg, #3a5413, #39b0f7)",
+      gambar: "https://picsum.photos/seed/nextcode-cuacaku/600/450",
     },
     {
       id: 5,
@@ -458,6 +462,7 @@
       nama: "Fajar Ramadhan",
       username: "fajarramadhan",
       cover: "linear-gradient(135deg, #d97706, #1d2f04)",
+      gambar: "https://picsum.photos/seed/nextcode-perpustakaan/600/450",
     },
     {
       id: 6,
@@ -470,6 +475,7 @@
       nama: "Ayu Maharani",
       username: "ayumaharani",
       cover: "linear-gradient(135deg, #6400ff, #0c436e)",
+      gambar: "https://picsum.photos/seed/nextcode-portofolio/600/450",
     },
     {
       id: 7,
@@ -482,6 +488,7 @@
       nama: "Dimas Saputra",
       username: "dimassaputra",
       cover: "linear-gradient(135deg, #8d2449, #c83661)",
+      gambar: "https://picsum.photos/seed/nextcode-dashboard/600/450",
     },
     {
       id: 8,
@@ -494,6 +501,7 @@
       nama: "Salsabila Putri",
       username: "salsabilaputri",
       cover: "linear-gradient(135deg, #075185, #8874ff)",
+      gambar: "https://picsum.photos/seed/nextcode-kasku/600/450",
     },
     {
       id: 9,
@@ -506,6 +514,7 @@
       nama: "Bagas Nugroho",
       username: "bagasnugroho",
       cover: "linear-gradient(135deg, #90cf13, #082b49)",
+      gambar: "https://picsum.photos/seed/nextcode-pomodoro/600/450",
     },
   ];
 
@@ -560,10 +569,14 @@
       cover.append(badge);
     }
 
-    const namaCover = document.createElement("span");
-    namaCover.className = "showcase-cover-name";
-    namaCover.textContent = proyek.judul;
-    cover.append(namaCover);
+    const gambar = document.createElement("img");
+    gambar.className = "showcase-cover-img";
+    gambar.src = proyek.gambar;
+    gambar.alt = `Sampul proyek ${proyek.judul}`;
+    gambar.width = 600;
+    gambar.height = 450;
+    gambar.loading = "lazy";
+    cover.append(gambar);
 
     const body = document.createElement("div");
     body.className = "showcase-body";
