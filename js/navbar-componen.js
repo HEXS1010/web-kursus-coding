@@ -69,7 +69,7 @@ class Navbar extends HTMLElement {
           </ul>
 
           <div class="nav-button">
-            <button class="button-login">Login</button>
+            <a href="login.html" class="button-login">Login</a>
             <button class="button-signup">Sign Up</button>
           </div>
         </div>
