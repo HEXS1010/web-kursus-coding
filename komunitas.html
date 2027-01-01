@@ -1,0 +1,860 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Komunitas | NextCode</title>
+    <link rel="icon" href="assets/img/Logo/Logo-V6.png" />
+
+    <!-- css file -->
+    <link rel="stylesheet" href="style/style.css" />
+    <link rel="stylesheet" href="style/responsif.css" />
+    <link rel="stylesheet" href="style/komunitas.css" />
+    <link rel="stylesheet" href="style/katalog.css" />
+
+    <!-- icon -->
+    <link
+      rel="stylesheet"
+      href="node_modules/@fortawesome/fontawesome-free/css/all.min.css"
+    />
+  </head>
+
+  <body class="komunitas-page">
+    <header>
+      <navbar-com></navbar-com>
+    </header>
+
+    <main class="komunitas-main">
+      <div class="komunitas-overlay" id="komunitasOverlay"></div>
+
+      <div class="komunitas-layout" id="komunitasLayout">
+        <aside class="komunitas-sidebar" id="sidebarKomunitas">
+          <div class="sidebar-drawer-head">
+            <p class="sidebar-drawer-title">Menu Komunitas</p>
+            <button
+              type="button"
+              class="sidebar-drawer-close"
+              id="sidebarDrawerClose"
+              aria-label="Tutup menu komunitas"
+            >
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <nav class="sidebar-nav" aria-label="Menu komunitas">
+            <ul>
+              <li>
+                <a
+                  href="#untuk-anda"
+                  class="sidebar-item is-active"
+                  title="Untuk Anda"
+                >
+                  <i class="fa-solid fa-compass" aria-hidden="true"></i>
+                  <span class="sidebar-label">Untuk Anda</span>
+                </a>
+              </li>
+              <li>
+                <a href="#event" class="sidebar-item" title="Event">
+                  <i class="fa-solid fa-calendar-days" aria-hidden="true"></i>
+                  <span class="sidebar-label">Event</span>
+                </a>
+              </li>
+              <li>
+                <a href="#leaderboard" class="sidebar-item" title="Leaderboard">
+                  <i class="fa-solid fa-trophy" aria-hidden="true"></i>
+                  <span class="sidebar-label">Leaderboard</span>
+                </a>
+              </li>
+              <li>
+                <a href="#pameran-projek" class="sidebar-item" title="Pameran Proyek">
+                  <i class="fa-solid fa-diagram-project" aria-hidden="true"></i>
+                  <span class="sidebar-label">Pameran Proyek</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+
+        </aside>
+
+        <div class="sidebar-toggle-wrap">
+          <button
+            type="button"
+            class="sidebar-toggle sidebar-edge-toggle"
+            id="sidebarToggle"
+            aria-label="Tutup sidebar"
+            aria-expanded="true"
+            aria-controls="sidebarKomunitas"
+          >
+            <i
+              class="fa-solid fa-angles-left sidebar-toggle-icon-collapse"
+              aria-hidden="true"
+            ></i>
+            <i
+              class="fa-solid fa-bars sidebar-toggle-icon-open"
+              aria-hidden="true"
+            ></i>
+            <span class="sidebar-toggle-text">Menu Komunitas</span>
+          </button>
+        </div>
+
+        <section class="komunitas-feed" id="untuk-anda" aria-labelledby="feedTitle">
+          <header class="feed-header">
+            <img
+              class="feed-logo"
+              src="assets/img/Logo/Logo-V6.png"
+              alt=""
+              width="56"
+              height="56"
+            />
+            <div class="feed-heading">
+              <h1 id="feedTitle">
+                NextCode <span class="feed-title-accent">Komunitas</span>
+              </h1>
+              <p class="feed-desc">
+                Cerita, progres belajar, dan obrolan terbaru dari member.
+              </p>
+            </div>
+          </header>
+
+          <div
+            class="feed-tabs"
+            role="tablist"
+            aria-label="Urutan postingan komunitas"
+          >
+            <button
+              type="button"
+              class="feed-tab is-active"
+              id="tabTopPosts"
+              role="tab"
+              aria-selected="true"
+              aria-controls="feedList"
+              data-tab="top"
+            >
+              Top Posts
+            </button>
+            <button
+              type="button"
+              class="feed-tab"
+              id="tabTerbaru"
+              role="tab"
+              aria-selected="false"
+              aria-controls="feedList"
+              tabindex="-1"
+              data-tab="terbaru"
+            >
+              Berita Terbaru
+            </button>
+          </div>
+
+          <div class="feed-list" id="feedList" role="tabpanel" aria-labelledby="tabTopPosts">
+            <!-- post 1 -->
+            <article class="post-card" id="post-1" data-post-id="1">
+              <div class="post-head">
+                <img
+                  class="post-avatar"
+                  src="assets/img/user/person1.webp"
+                  alt="Avatar Arka Pradana"
+                />
+                <div class="post-meta">
+                  <p class="post-author">
+                    Arka Pradana
+                    <span class="post-handle">@arkapradana · 12 mnt</span>
+                  </p>
+                  <span class="post-tag tag-hijau">#Frontend</span>
+                </div>
+              </div>
+
+              <p class="post-text">
+                Akhirnya selesai bikin landing page pertama pakai HTML, CSS,
+                dan sedikit JavaScript. Rasanya beda banget pas lihat hasilnya
+                jalan di browser sendiri.
+              </p>
+
+              <figure class="post-media">
+                <img
+                  src="https://picsum.photos/seed/nextcode-frontend/900/506"
+                  alt="Tampilan hasil landing page karya Arka Pradana"
+                  width="900"
+                  height="506"
+                  loading="lazy"
+                />
+              </figure>
+
+              <div class="post-actions">
+                <button
+                  type="button"
+                  class="post-action post-action--like"
+                  aria-pressed="false"
+                  aria-label="Suka postingan Arka Pradana"
+                >
+                  <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                  <span class="post-action-count">24</span>
+                </button>
+                <button
+                  type="button"
+                  class="post-action post-action--comment"
+                  aria-expanded="false"
+                  aria-label="Lihat komentar postingan Arka Pradana"
+                >
+                  <i class="fa-regular fa-comment" aria-hidden="true"></i>
+                  <span class="post-action-count">5</span>
+                </button>
+                <button
+                  type="button"
+                  class="post-action post-action--share"
+                  aria-label="Bagikan postingan Arka Pradana"
+                >
+                  <i class="fa-solid fa-share-nodes" aria-hidden="true"></i>
+                  <span>Bagikan</span>
+                </button>
+                <button
+                  type="button"
+                  class="post-action post-action--save"
+                  aria-pressed="false"
+                  aria-label="Simpan postingan Arka Pradana"
+                >
+                  <i class="fa-regular fa-bookmark" aria-hidden="true"></i>
+                  <span>Simpan</span>
+                </button>
+              </div>
+
+              <div class="post-comments" hidden>
+                <ul class="post-comment-list">
+                  <li>
+                    <strong>Bela Kirana</strong> Keren! Layout hero-nya rapi
+                    banget.
+                  </li>
+                  <li>
+                    <strong>Nadia Safira</strong> Lanjut ke responsive
+                    berikutnya, pasti seru.
+                  </li>
+                </ul>
+                <form class="post-comment-form">
+                  <input
+                    type="text"
+                    class="post-comment-input"
+                    placeholder="Tulis komentar singkat..."
+                    aria-label="Tulis komentar"
+                  />
+                  <button
+                    type="submit"
+                    class="post-comment-send"
+                    aria-label="Kirim komentar"
+                  >
+                    <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                  </button>
+                </form>
+              </div>
+            </article>
+
+            <!-- post 2 -->
+            <article class="post-card" id="post-2" data-post-id="2">
+              <div class="post-head">
+                <img
+                  class="post-avatar"
+                  src="assets/img/user/person2.webp"
+                  alt="Avatar Bela Kirana"
+                />
+                <div class="post-meta">
+                  <p class="post-author">
+                    Bela Kirana
+                    <span class="post-handle">@belakirana · 35 mnt</span>
+                  </p>
+                  <span class="post-tag tag-biru">#Backend</span>
+                </div>
+              </div>
+
+              <p class="post-text">
+                Baru paham kenapa API itu penting setelah coba bikin endpoint
+                sederhana sendiri. Sekarang penasaran bikin autentikasi dan
+                database-nya.
+              </p>
+
+              <figure class="post-media">
+                <img
+                  src="https://picsum.photos/seed/nextcode-backend/900/506"
+                  alt="Ilustrasi belajar membuat API dan backend"
+                  width="900"
+                  height="506"
+                  loading="lazy"
+                />
+              </figure>
+
+              <div class="post-actions">
+                <button
+                  type="button"
+                  class="post-action post-action--like"
+                  aria-pressed="false"
+                  aria-label="Suka postingan Bela Kirana"
+                >
+                  <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                  <span class="post-action-count">41</span>
+                </button>
+                <button
+                  type="button"
+                  class="post-action post-action--comment"
+                  aria-expanded="false"
+                  aria-label="Lihat komentar postingan Bela Kirana"
+                >
+                  <i class="fa-regular fa-comment" aria-hidden="true"></i>
+                  <span class="post-action-count">8</span>
+                </button>
+                <button
+                  type="button"
+                  class="post-action post-action--share"
+                  aria-label="Bagikan postingan Bela Kirana"
+                >
+                  <i class="fa-solid fa-share-nodes" aria-hidden="true"></i>
+                  <span>Bagikan</span>
+                </button>
+                <button
+                  type="button"
+                  class="post-action post-action--save"
+                  aria-pressed="false"
+                  aria-label="Simpan postingan Bela Kirana"
+                >
+                  <i class="fa-regular fa-bookmark" aria-hidden="true"></i>
+                  <span>Simpan</span>
+                </button>
+              </div>
+
+              <div class="post-comments" hidden>
+                <ul class="post-comment-list">
+                  <li>
+                    <strong>Fajar Ramadhan</strong> Semangat! Auth + JWT
+                    enaknya dipelajari setelah ini.
+                  </li>
+                </ul>
+                <form class="post-comment-form">
+                  <input
+                    type="text"
+                    class="post-comment-input"
+                    placeholder="Tulis komentar singkat..."
+                    aria-label="Tulis komentar"
+                  />
+                  <button
+                    type="submit"
+                    class="post-comment-send"
+                    aria-label="Kirim komentar"
+                  >
+                    <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                  </button>
+                </form>
+              </div>
+            </article>
+
+            <!-- post 3 -->
+            <article class="post-card" id="post-3" data-post-id="3">
+              <div class="post-head">
+                <img
+                  class="post-avatar"
+                  src="assets/img/user/person3.webp"
+                  alt="Avatar Nadia Safira"
+                />
+                <div class="post-meta">
+                  <p class="post-author">
+                    Nadia Safira
+                    <span class="post-handle">@nadiasafira · 1 jam</span>
+                  </p>
+                  <span class="post-tag tag-pink">#UIUX</span>
+                </div>
+              </div>
+
+              <p class="post-text">
+                Tips kecil buat yang lagi belajar desain: bikin wireframe dulu
+                sebelum ngoding. Waktu yang dihabiskan buat nyusun alur malah
+                bikin proses coding jadi lebih cepat.
+              </p>
+
+              <figure class="post-media">
+                <img
+                  src="https://picsum.photos/seed/nextcode-uiux/900/506"
+                  alt="Ilustrasi proses membuat wireframe desain UI UX"
+                  width="900"
+                  height="506"
+                  loading="lazy"
+                />
+              </figure>
+
+              <div class="post-actions">
+                <button
+                  type="button"
+                  class="post-action post-action--like"
+                  aria-pressed="false"
+                  aria-label="Suka postingan Nadia Safira"
+                >
+                  <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                  <span class="post-action-count">63</span>
+                </button>
+                <button
+                  type="button"
+                  class="post-action post-action--comment"
+                  aria-expanded="false"
+                  aria-label="Lihat komentar postingan Nadia Safira"
+                >
+                  <i class="fa-regular fa-comment" aria-hidden="true"></i>
+                  <span class="post-action-count">12</span>
+                </button>
+                <button
+                  type="button"
+                  class="post-action post-action--share"
+                  aria-label="Bagikan postingan Nadia Safira"
+                >
+                  <i class="fa-solid fa-share-nodes" aria-hidden="true"></i>
+                  <span>Bagikan</span>
+                </button>
+                <button
+                  type="button"
+                  class="post-action post-action--save"
+                  aria-pressed="false"
+                  aria-label="Simpan postingan Nadia Safira"
+                >
+                  <i class="fa-regular fa-bookmark" aria-hidden="true"></i>
+                  <span>Simpan</span>
+                </button>
+              </div>
+
+              <div class="post-comments" hidden>
+                <ul class="post-comment-list">
+                  <li>
+                    <strong>Ayu Maharani</strong> Setuju, wireframe dulu baru
+                    komponen.
+                  </li>
+                </ul>
+                <form class="post-comment-form">
+                  <input
+                    type="text"
+                    class="post-comment-input"
+                    placeholder="Tulis komentar singkat..."
+                    aria-label="Tulis komentar"
+                  />
+                  <button
+                    type="submit"
+                    class="post-comment-send"
+                    aria-label="Kirim komentar"
+                  >
+                    <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                  </button>
+                </form>
+              </div>
+            </article>
+
+            <!-- post 4 -->
+            <article class="post-card" id="post-4" data-post-id="4">
+              <div class="post-head">
+                <span class="post-avatar post-avatar--inisial" aria-hidden="true">
+                  RP
+                </span>
+                <div class="post-meta">
+                  <p class="post-author">
+                    Rizky Pratama
+                    <span class="post-handle">@rizkypratama · 2 jam</span>
+                  </p>
+                  <span class="post-tag tag-merah">#Karier</span>
+                </div>
+              </div>
+
+              <p class="post-text">
+                Setelah sebulan ikut kelas dan rajin latihan, akhirnya berani
+                coba lamar magang frontend. Yang penting mulai dulu, sisanya
+                belajar sambil jalan.
+              </p>
+
+              <figure class="post-media">
+                <img
+                  src="https://picsum.photos/seed/nextcode-karier/900/506"
+                  alt="Ilustrasi semangat mengejar karier di bidang frontend"
+                  width="900"
+                  height="506"
+                  loading="lazy"
+                />
+              </figure>
+
+              <div class="post-actions">
+                <button
+                  type="button"
+                  class="post-action post-action--like"
+                  aria-pressed="false"
+                  aria-label="Suka postingan Rizky Pratama"
+                >
+                  <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                  <span class="post-action-count">87</span>
+                </button>
+                <button
+                  type="button"
+                  class="post-action post-action--comment"
+                  aria-expanded="false"
+                  aria-label="Lihat komentar postingan Rizky Pratama"
+                >
+                  <i class="fa-regular fa-comment" aria-hidden="true"></i>
+                  <span class="post-action-count">17</span>
+                </button>
+                <button
+                  type="button"
+                  class="post-action post-action--share"
+                  aria-label="Bagikan postingan Rizky Pratama"
+                >
+                  <i class="fa-solid fa-share-nodes" aria-hidden="true"></i>
+                  <span>Bagikan</span>
+                </button>
+                <button
+                  type="button"
+                  class="post-action post-action--save"
+                  aria-pressed="false"
+                  aria-label="Simpan postingan Rizky Pratama"
+                >
+                  <i class="fa-regular fa-bookmark" aria-hidden="true"></i>
+                  <span>Simpan</span>
+                </button>
+              </div>
+
+              <div class="post-comments" hidden>
+                <ul class="post-comment-list">
+                  <li>
+                    <strong>Dimas Saputra</strong> Semangat, semoga
+                    keterima!
+                  </li>
+                </ul>
+                <form class="post-comment-form">
+                  <input
+                    type="text"
+                    class="post-comment-input"
+                    placeholder="Tulis komentar singkat..."
+                    aria-label="Tulis komentar"
+                  />
+                  <button
+                    type="submit"
+                    class="post-comment-send"
+                    aria-label="Kirim komentar"
+                  >
+                    <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                  </button>
+                </form>
+              </div>
+            </article>
+          </div>
+
+          <p class="feed-end">
+            Itu dulu postingan dari komunitas. Tetap semangat belajar!
+          </p>
+        </section>
+
+        <section
+          class="komunitas-leaderboard"
+          id="leaderboard"
+          aria-labelledby="leaderboardTitle"
+          hidden
+        >
+          <header class="feed-header leaderboard-header">
+            <span class="leaderboard-icon" aria-hidden="true">
+              <i class="fa-solid fa-trophy"></i>
+            </span>
+            <div class="feed-heading">
+              <h1 id="leaderboardTitle">
+                NextCode <span class="feed-title-accent">Leaderboard</span>
+              </h1>
+              <p class="feed-desc">
+                Kumpulkan XP dan naik ke peringkat teratas.
+              </p>
+            </div>
+          </header>
+
+          <div
+            class="feed-tabs leaderboard-tabs"
+            role="tablist"
+            aria-label="Periode leaderboard"
+          >
+            <button
+              type="button"
+              class="feed-tab is-active"
+              id="tabMingguan"
+              role="tab"
+              aria-selected="true"
+              aria-controls="leaderboardList"
+              data-period="mingguan"
+            >
+              Mingguan
+            </button>
+            <button
+              type="button"
+              class="feed-tab"
+              id="tabSepanjangWaktu"
+              role="tab"
+              aria-selected="false"
+              aria-controls="leaderboardList"
+              data-period="sepanjang"
+              tabindex="-1"
+            >
+              Sepanjang Waktu
+            </button>
+          </div>
+
+          <ol
+            class="leaderboard-list"
+            id="leaderboardList"
+            role="tabpanel"
+            aria-labelledby="tabMingguan"
+          ></ol>
+        </section>
+
+        <section
+          class="komunitas-showcase"
+          id="pameran-proyek"
+          aria-labelledby="showcaseTitle"
+          hidden
+        >
+          <header class="feed-header showcase-header">
+            <span class="showcase-icon" aria-hidden="true">
+              <i class="fa-solid fa-rocket"></i>
+            </span>
+            <div class="feed-heading showcase-heading">
+              <h1 id="showcaseTitle">
+                Pameran <span class="feed-title-accent">Proyek</span>
+              </h1>
+              <p class="feed-desc">Tunjukkan karya yang sudah kamu buat.</p>
+            </div>
+            <button type="button" class="showcase-new-btn" id="showcaseNewBtn">
+              <i class="fa-solid fa-plus" aria-hidden="true"></i>
+              Proyek Baru
+            </button>
+          </header>
+
+          <div
+            class="feed-tabs showcase-tabs"
+            role="tablist"
+            aria-label="Urutan proyek"
+          >
+            <button
+              type="button"
+              class="feed-tab is-active"
+              id="tabProyekTeratas"
+              role="tab"
+              aria-selected="true"
+              aria-controls="showcaseGrid"
+              data-showcase-tab="top"
+            >
+              Proyek Teratas
+            </button>
+            <button
+              type="button"
+              class="feed-tab"
+              id="tabProyekTerbaru"
+              role="tab"
+              aria-selected="false"
+              aria-controls="showcaseGrid"
+              tabindex="-1"
+              data-showcase-tab="new"
+            >
+              Terbaru
+            </button>
+            <button
+              type="button"
+              class="feed-tab"
+              id="tabProyekMentor"
+              role="tab"
+              aria-selected="false"
+              aria-controls="showcaseGrid"
+              tabindex="-1"
+              data-showcase-tab="mentor"
+            >
+              Pilihan Mentor
+            </button>
+          </div>
+
+          <div
+            class="showcase-filters"
+            role="group"
+            aria-label="Filter kategori proyek"
+          >
+            <button
+              type="button"
+              class="showcase-filter is-active"
+              data-showcase-filter="Semua"
+              aria-pressed="true"
+            >
+              Semua
+            </button>
+            <button type="button" class="showcase-filter" data-showcase-filter="HTML/CSS" aria-pressed="false">HTML/CSS</button>
+            <button type="button" class="showcase-filter" data-showcase-filter="JavaScript" aria-pressed="false">JavaScript</button>
+            <button type="button" class="showcase-filter" data-showcase-filter="Python" aria-pressed="false">Python</button>
+            <button type="button" class="showcase-filter" data-showcase-filter="React" aria-pressed="false">React</button>
+            <button type="button" class="showcase-filter" data-showcase-filter="Game" aria-pressed="false">Game</button>
+            <button type="button" class="showcase-filter" data-showcase-filter="Portofolio" aria-pressed="false">Portofolio</button>
+            <button type="button" class="showcase-filter" data-showcase-filter="Desain" aria-pressed="false">Desain</button>
+          </div>
+
+          <div
+            class="showcase-grid"
+            id="showcaseGrid"
+            role="tabpanel"
+            aria-labelledby="tabProyekTeratas"
+          ></div>
+
+          <p class="showcase-empty" id="showcaseEmpty" hidden>
+            Belum ada proyek di kategori ini.
+          </p>
+
+          <p class="showcase-toast" id="showcaseToast" role="status" aria-live="polite" hidden>
+            Segera hadir
+          </p>
+        </section>
+
+        <section
+          class="komunitas-event"
+          id="event"
+          aria-labelledby="eventTitle"
+          hidden
+        >
+          <header class="feed-header event-header">
+            <span class="event-icon" aria-hidden="true">
+              <i class="fa-solid fa-calendar-days"></i>
+            </span>
+            <div class="feed-heading">
+              <h1 id="eventTitle">
+                Event <span class="feed-title-accent">NextCode</span>
+              </h1>
+              <p class="feed-desc">
+                Ikuti workshop, tantangan, dan hackathon.
+              </p>
+            </div>
+          </header>
+
+          <div class="event-featured" id="eventFeatured"></div>
+
+          <div
+            class="feed-tabs event-tabs"
+            role="tablist"
+            aria-label="Status event"
+          >
+            <button
+              type="button"
+              class="feed-tab is-active"
+              id="tabEventAkanDatang"
+              role="tab"
+              aria-selected="true"
+              aria-controls="eventList"
+              data-event-tab="akan-datang"
+            >
+              Akan Datang
+            </button>
+            <button
+              type="button"
+              class="feed-tab"
+              id="tabEventBerlangsung"
+              role="tab"
+              aria-selected="false"
+              aria-controls="eventList"
+              tabindex="-1"
+              data-event-tab="berlangsung"
+            >
+              Berlangsung
+            </button>
+            <button
+              type="button"
+              class="feed-tab"
+              id="tabEventSelesai"
+              role="tab"
+              aria-selected="false"
+              aria-controls="eventList"
+              tabindex="-1"
+              data-event-tab="selesai"
+            >
+              Selesai
+            </button>
+          </div>
+
+          <div
+            class="event-list"
+            id="eventList"
+            role="tabpanel"
+            aria-labelledby="tabEventAkanDatang"
+          ></div>
+
+          <p class="event-empty" id="eventEmpty" hidden>Belum ada event.</p>
+
+          <div
+            class="event-modal-overlay"
+            id="eventModalOverlay"
+            hidden
+          >
+            <div
+              class="event-modal"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="eventModalTitle"
+            >
+              <button
+                type="button"
+                class="event-modal-close"
+                id="eventModalClose"
+                aria-label="Tutup detail event"
+              >
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+              </button>
+              <div class="event-modal-body" id="eventModalBody"></div>
+            </div>
+          </div>
+
+          <p class="event-toast" id="eventToast" role="status" aria-live="polite" hidden>
+            Segera hadir
+          </p>
+        </section>
+
+        <aside class="komunitas-right" aria-label="Info komunitas">
+          <section class="info-box">
+            <h2 class="info-title">
+              <i class="fa-solid fa-bullhorn" aria-hidden="true"></i>
+              Info Terbaru
+            </h2>
+            <ul class="info-list">
+              <li class="info-item">
+                <span class="info-badge badge-event">Event</span>
+                <div class="info-item-body">
+                  <p class="info-item-title">Workshop UI/UX Dasar</p>
+                  <p class="info-item-meta">Sabtu, 23 Jan · 19.00 WIB</p>
+                </div>
+              </li>
+              <li class="info-item">
+                <span class="info-badge badge-event">Event</span>
+                <div class="info-item-body">
+                  <p class="info-item-title">Hackathon NextCode</p>
+                  <p class="info-item-meta">Mulai 1 Feb · Online</p>
+                </div>
+              </li>
+              <li class="info-item">
+                <span class="info-badge badge-info">Info</span>
+                <div class="info-item-body">
+                  <p class="info-item-title">Kelas Backend Baru Dibuka</p>
+                  <p class="info-item-meta">Kuota terbatas · Daftar sekarang</p>
+                </div>
+              </li>
+            </ul>
+          </section>
+
+          <section class="info-box">
+            <h2 class="info-title">
+              <i class="fa-solid fa-fire" aria-hidden="true"></i>
+              Topik Populer
+            </h2>
+            <div class="info-tags">
+              <a href="#" class="info-tag">#Frontend</a>
+              <a href="#" class="info-tag">#Backend</a>
+              <a href="#" class="info-tag">#UIUX</a>
+              <a href="#" class="info-tag">#Karier</a>
+              <a href="#" class="info-tag">#JavaScript</a>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <!-- script -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+    <script src="js/navbar-componen.js"></script>
+    <script src="js/footer-com.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/komunitas.js"></script>
+    <script src="js/katalog.js"></script>
+  </body>
+</html>

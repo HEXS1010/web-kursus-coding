@@ -373,7 +373,7 @@ header {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 3rem 1rem;
+  padding: 3rem 1rem 3rem clamp(1.5rem, 4vw, 4rem);
   font-family: var(--font-code);
   color: #fff;
   overflow-x: clip;
@@ -382,12 +382,14 @@ header {
 .xp-eyebrow {
   margin: 0;
   font-size: 1.1rem;
+  color: var(--biru-300);
 }
 
 .xp-title {
   margin: 0.5rem 0 1.5rem;
   font-weight: 500;
   font-size: clamp(1.8rem, 3vw, 2.4rem);
+  color: var(--kuning-500);
 }
 
 .xp-bars {
@@ -436,7 +438,7 @@ header {
 .xp-text h4 {
   margin: 0 0 2rem;
   font-weight: 500;
-  font-size: 1.6rem;
+  font-size: clamp(1.9rem, 2.2vw, 2.3rem);
 }
 
 .xp-text ul {
@@ -449,8 +451,8 @@ header {
   position: relative;
   margin-bottom: 1.5rem;
   padding-left: 2.5rem;
-  font-size: 1.1rem;
-  line-height: 1.55;
+  font-size: 1.25rem;
+  line-height: 1.6;
 }
 
 .xp-text li::before {
@@ -458,7 +460,7 @@ header {
   position: absolute;
   left: 0;
   color: #5533ff;
-  font-size: 1.5rem;
+  font-size: 1.75rem;
   line-height: 1.2;
 }
 
@@ -496,16 +498,16 @@ header {
 }
 
 .course-title h5 {
-  font-family: var(--font-nunito);
-  font-weight: 800;
+  font-family: var(--font-code);
+  font-weight: 600;
   font-size: 3rem;
-  color: var(--putih);
+  color: var(--hijau-400);
   /* text-align: center; */
   margin: 0;
 }
 
 .course-title p {
-  font-family: var(--font-code);
+  font-family: var(--font-des);
   font-weight: 400;
   font-size: 1rem;
   color: var(--abu-p);
@@ -619,7 +621,7 @@ header {
 
 .course-media {
   position: relative;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1 / 1;
   overflow: hidden;
 }
 
