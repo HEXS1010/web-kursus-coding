@@ -65,7 +65,7 @@ class Navbar extends HTMLElement {
 
             <li><a href="ebook.html">Ebook</a></li>
             <li><a href="#">Berlangganan</a></li>
-            <li><a href="index.html#about">About</a></li>
+            <li><a href="komunitas.html">Komunitas</a></li>
           </ul>
 
           <div class="nav-button">
