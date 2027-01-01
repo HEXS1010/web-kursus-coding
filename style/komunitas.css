@@ -7,6 +7,10 @@
 .komunitas-main {
   position: relative;
   min-height: 80vh;
+  /* Netralkan aturan global `main { z-index: 0 }` (style.css) yang membuat
+     stacking context: tanpa ini drawer/overlay/tooltip komunitas terperangkap
+     di bawah header navbar (z-index 999) sehingga sidebar tertimpa navbar. */
+  z-index: auto;
 }
 
 /* overlay drawer HP */
@@ -118,6 +122,16 @@
   outline-offset: 2px;
 }
 
+/* elemen khusus drawer HP: disembunyikan di layout desktop */
+.sidebar-drawer-head {
+  display: none;
+}
+
+.sidebar-toggle .sidebar-toggle-text,
+.sidebar-toggle .sidebar-toggle-icon-open {
+  display: none;
+}
+
 .sidebar-nav ul {
   display: flex;
   flex-direction: column;
@@ -195,18 +209,21 @@
 /* batas konten kanan */
 .komunitas-feed,
 .komunitas-leaderboard,
-.komunitas-showcase {
+.komunitas-showcase,
+.komunitas-event {
   flex: 1;
   min-width: 0;
   width: 100%;
   max-width: 1120px;
   margin-inline: auto;
   padding: 2rem 1.5rem 4rem;
+  scroll-margin-top: 96px;
 }
 
 .komunitas-feed[hidden],
 .komunitas-leaderboard[hidden],
-.komunitas-showcase[hidden] {
+.komunitas-showcase[hidden],
+.komunitas-event[hidden] {
   display: none;
 }
 
@@ -214,19 +231,19 @@
   display: none;
 }
 
-
 .komunitas-layout.sidebar-collapsed .sidebar-item {
   justify-content: center;
   padding-inline: 0;
 }
 
-.komunitas-layout.sidebar-collapsed .sidebar-toggle i {
-  transform: rotate(180deg);
+.sidebar-toggle-icon-collapse {
+  transition: transform 0.3s ease;
 }
 
-.komunitas-layout.sidebar-collapsed .sidebar-toggle i {
-  display: inline-block;
-  transition: transform 0.3s ease;
+@media (min-width: 768px) {
+  .komunitas-layout.sidebar-collapsed .sidebar-toggle-icon-collapse {
+    transform: rotate(180deg);
+  }
 }
 
 .feed-header {
@@ -237,6 +254,18 @@
   margin-bottom: 0;
   border: none;
   background: transparent;
+}
+
+/* <header> di dalam section komunitas bukan header situs.
+   Batalkan perilaku sticky/top/z-index yang ikut dari selector global
+   `header` di style.css, agar judul section tidak menempel/menimpa navbar. */
+.komunitas-page .feed-header,
+.komunitas-page .leaderboard-header,
+.komunitas-page .showcase-header,
+.komunitas-page .event-header {
+  position: static;
+  top: auto;
+  z-index: auto;
 }
 
 .feed-logo {
@@ -1031,7 +1060,14 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.35s ease;
+  opacity: 0;
+  transition:
+    opacity 0.3s ease,
+    transform 0.35s ease;
+}
+
+.showcase-cover-img.is-loaded {
+  opacity: 1;
 }
 
 .showcase-card:hover .showcase-cover-img {
@@ -1224,7 +1260,8 @@
 
   .komunitas-feed,
   .komunitas-leaderboard,
-  .komunitas-showcase {
+  .komunitas-showcase,
+  .komunitas-event {
     padding: 1.5rem 1rem 3.5rem;
   }
 
@@ -1235,10 +1272,35 @@
 
 /* HP */
 @media (max-width: 767px) {
+  /* Rapikan announcement bar: aturan global memaksanya height:10px
+     sehingga teks/tombolnya overflow di layar kecil. */
+  .komunitas-page .announcement-bar {
+    height: auto;
+    min-height: 44px;
+    padding-block: 8px;
+    gap: 0.6rem;
+  }
+
+  .komunitas-page .announcement-bar p {
+    min-width: 0;
+  }
+
+  .komunitas-page .announ-button {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  /* Header global memakai trik top:-55px (tinggi announcement desktop).
+     Di HP tinggi announcement berbeda, jadi offset aktualnya dihitung JS
+     melalui --kom-header-top supaya navbar menempel utuh di tepi atas. */
+  .komunitas-page > header {
+    top: var(--kom-header-top, -55px);
+  }
+
   .komunitas-overlay {
     display: block;
     position: fixed;
-    inset: 0;
+    inset: var(--kom-drawer-top, 80px) 0 0 0;
     z-index: 1000;
     background: rgb(0 0 0 / 0.65);
     opacity: 0;
@@ -1268,60 +1330,135 @@
     display: none;
   }
 
+  /* Toolbar tombol menu: ikut alur & menempel rapi tepat di bawah navbar.
+     Punya latar sendiri sehingga tidak lagi menimpa logo/konten saat scroll. */
   .sidebar-toggle-wrap {
     position: sticky;
-    top: calc(80px + 1.25rem);
+    top: var(--kom-nav-h, 80px);
     flex: none;
-    width: 0;
-    height: 0;
-    margin-top: 1.25rem;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0.65rem 1rem;
     display: block;
-    z-index: 1002;
+    z-index: 40;
+    background: rgb(5 5 5 / 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgb(255 255 255 / 0.07);
   }
 
   .sidebar-toggle.sidebar-edge-toggle {
-    position: absolute;
-    top: 0;
-    left: 0.75rem;
-    width: 48px;
-    height: 48px;
+    position: static;
+    width: 100%;
+    height: auto;
+    min-height: 46px;
+    padding: 0.65rem 1rem;
+    justify-content: flex-start;
+    gap: 0.7rem;
+    border-radius: 13px;
+    border: 1px solid rgb(255 255 255 / 0.14);
+    background: rgb(255 255 255 / 0.05);
   }
 
-  .sidebar-toggle.sidebar-edge-toggle i {
-    font-size: 1.5rem;
-    transform: rotate(180deg);
+  .sidebar-toggle.sidebar-edge-toggle:hover {
+    background: rgb(102 193 251 / 0.12);
+    border-color: rgb(102 193 251 / 0.45);
   }
 
-  .komunitas-layout.sidebar-open .sidebar-toggle-wrap {
-    position: fixed;
-    top: 0.75rem;
-    left: 0;
+  /* di HP pakai ikon bars + label; ikon collapse desktop disembunyikan */
+  /* di HP pakai ikon bars + label; ikon collapse desktop disembunyikan.
+     Selector ini juga mengalahkan aturan `.sidebar-collapsed ... i`. */
+  .komunitas-layout
+    .sidebar-toggle.sidebar-edge-toggle
+    .sidebar-toggle-icon-collapse {
+    display: none;
   }
 
-  .komunitas-layout.sidebar-open .sidebar-toggle.sidebar-edge-toggle i {
-    transform: rotate(0deg);
+  .sidebar-toggle.sidebar-edge-toggle .sidebar-toggle-icon-open {
+    display: inline-block;
+    font-size: 1.2rem;
+    color: var(--biru-300);
+  }
+
+  .sidebar-toggle.sidebar-edge-toggle .sidebar-toggle-text {
+    display: inline;
+    font-family: var(--font-code);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--putih);
+  }
+
+  /* kepala drawer: judul + tombol tutup, menjaga jarak dari menu */
+  .sidebar-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.4rem 0.2rem 0.85rem;
+    margin-bottom: 0.45rem;
+    border-bottom: 1px solid rgb(255 255 255 / 0.09);
+  }
+
+  .sidebar-drawer-title {
+    margin: 0;
+    font-family: var(--font-code);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--putih);
+  }
+
+  .sidebar-drawer-close {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgb(255 255 255 / 0.16);
+    background: rgb(255 255 255 / 0.05);
+    color: var(--putih);
+    font-size: 1.15rem;
+    cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .sidebar-drawer-close:hover {
+    background: rgb(253 68 176 / 0.16);
+    border-color: var(--pink);
+    color: var(--pink);
+  }
+
+  .sidebar-drawer-close:focus-visible {
+    outline: 2px solid var(--biru-300);
+    outline-offset: 2px;
   }
 
   .sidebar-nav {
-    padding-top: 2.75rem;
+    padding-top: 0.35rem;
   }
 
   .komunitas-sidebar,
   .komunitas-layout.sidebar-collapsed .komunitas-sidebar {
     position: fixed;
-    top: 0;
+    top: var(--kom-drawer-top, 80px);
     left: 0;
     bottom: 0;
     z-index: 1001;
-    width: min(310px, 86vw);
-    min-height: 100dvh;
-    height: 100dvh;
+    width: min(320px, 88vw);
+    min-height: 0;
+    height: auto;
     overflow-y: auto;
+    overscroll-behavior: contain;
     border-radius: 0;
     border: none;
     border-right: 1px solid rgb(255 255 255 / 0.12);
     background: #0c0c0f;
-    padding: 1rem;
+    padding: 0.85rem 1rem calc(1.25rem + env(safe-area-inset-bottom, 0px));
+    box-shadow: 24px 0 60px rgb(0 0 0 / 0.5);
     transform: translateX(-100%);
     transition: transform 0.3s ease;
   }
@@ -1341,9 +1478,12 @@
 
   .komunitas-feed,
   .komunitas-leaderboard,
-  .komunitas-showcase {
+  .komunitas-showcase,
+  .komunitas-event {
     max-width: 100%;
-    padding: 3.75rem 1rem 3rem;
+    padding: 1.4rem 1rem 3rem;
+    /* navbar (80) + toolbar menu sticky (~68) + jarak */
+    scroll-margin-top: 164px;
   }
 
   .showcase-icon {
@@ -1428,6 +1568,767 @@
   }
 }
 
+/* Desktop (min-width 768px): sembunyikan ikon bars (hamburger) selalu.
+   Aturan ini diletakkan di luar media (max-width: 767px) sehingga tidak
+   disentuh aturan HP, dan akan mem-override aturan .sidebar-collapsed
+   karena muncul setelahnya dalam stylesheet. */
+.sidebar-toggle .sidebar-toggle-icon-open {
+  display: none;
+}
+
+/* Desktop: sembunyikan ikon bars (hamburger) selalu di layar 768px ke atas.
+   Aturan ini diletakkan di luar media (max-width: 767px) HP sehingga tidak
+   disentuh oleh aturan HP, dan memiliki spesifikitas yang cukup untuk
+   mengoverride collapsed rule ketika sidebar collapse. */
+@media (min-width: 768px) {
+  .sidebar-toggle.sidebar-edge-toggle .sidebar-toggle-icon-open {
+    display: none !important;
+  }
+}
+
+/* netralkan gaya .event-header dan .event-btn milik halaman utama (style.css) */
+.komunitas-event .event-header {
+  flex-direction: row;
+  align-items: center;
+  gap: 1rem;
+  text-align: left;
+}
+
+.komunitas-event .event-header .feed-desc {
+  max-width: none;
+  margin-top: 0.35rem;
+  font-size: 1rem;
+  line-height: 1.45;
+  letter-spacing: normal;
+  text-align: left;
+}
+
+.event-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 1px solid rgb(178 234 58 / 0.45);
+  background: rgb(178 234 58 / 0.12);
+  font-size: 1.5rem;
+  color: var(--hijau-400);
+}
+
+.event-tabs {
+  margin-bottom: 1.25rem;
+}
+
+/* banner event utama */
+.event-featured {
+  margin-bottom: 1.75rem;
+}
+
+.event-featured-card {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  background: #0c0c0f;
+  transition:
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.event-featured-card:hover {
+  border-color: rgb(178 234 58 / 0.55);
+  transform: translateY(-3px);
+}
+
+.event-featured-media {
+  position: relative;
+  min-height: 280px;
+  overflow: hidden;
+  background: #1b1b21;
+}
+
+.event-featured-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.event-featured-media img.is-loaded {
+  opacity: 1;
+}
+
+.event-featured-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(0 0 0 / 0.05) 40%, rgb(0 0 0 / 0.45));
+  pointer-events: none;
+}
+
+.event-status {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-family: var(--font-code);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  backdrop-filter: blur(4px);
+}
+
+.event-status::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.event-status--berlangsung {
+  color: var(--hijau-400);
+  background: rgb(12 12 15 / 0.78);
+  border: 1px solid rgb(178 234 58 / 0.55);
+}
+
+.event-status--akan-datang {
+  color: var(--biru-300);
+  background: rgb(12 12 15 / 0.78);
+  border: 1px solid rgb(102 193 251 / 0.5);
+}
+
+.event-status--selesai {
+  color: var(--abu-p);
+  background: rgb(12 12 15 / 0.78);
+  border: 1px solid rgb(255 255 255 / 0.25);
+}
+
+.event-featured-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 1.85rem 1.95rem;
+}
+
+.event-featured-title {
+  font-family: var(--font-code);
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--putih);
+}
+
+.event-featured-desc {
+  font-family: var(--font-des);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--abu-p);
+}
+
+.event-featured-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.15rem;
+}
+
+.event-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-des);
+  font-size: 0.95rem;
+  color: var(--abu-p);
+}
+
+.event-meta-item i {
+  width: 1.1rem;
+  text-align: center;
+  color: var(--hijau-400);
+  font-size: 0.95rem;
+}
+
+.event-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.62rem 1.35rem;
+  border-radius: 999px;
+  border: 1px solid rgb(178 234 58 / 0.5);
+  background: rgb(178 234 58 / 0.12);
+  box-shadow: none;
+  font-family: var(--font-code);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--hijau-400);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.event-btn:active {
+  transform: none;
+  box-shadow: none;
+}
+
+.event-btn:hover {
+  background: rgb(178 234 58 / 0.22);
+  border-color: var(--hijau-400);
+  transform: translateY(-1px);
+}
+
+.event-btn:focus-visible {
+  outline: 2px solid var(--biru-300);
+  outline-offset: 2px;
+}
+
+.event-btn--solid {
+  background: var(--hijau-400);
+  border-color: var(--hijau-400);
+  color: var(--ungu-950);
+}
+
+.event-btn--solid:hover {
+  background: var(--hijau-300);
+  border-color: var(--hijau-300);
+}
+
+.event-featured-body .event-btn {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+/* daftar event memanjang */
+.event-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.event-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 1.1rem 1.35rem;
+  border-radius: 18px;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  background: #0c0c0f;
+  transition:
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.event-row:hover {
+  border-color: rgb(178 234 58 / 0.5);
+  transform: translateY(-2px);
+}
+
+.event-date-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 64px;
+  padding: 0.55rem 0.4rem;
+  border-radius: 14px;
+  border: 1px solid rgb(178 234 58 / 0.35);
+  background: rgb(178 234 58 / 0.1);
+}
+
+.event-date-day {
+  font-family: var(--font-code);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--hijau-400);
+}
+
+.event-date-day.is-range {
+  font-size: 1.02rem;
+  letter-spacing: -0.02em;
+}
+
+.event-date-month {
+  margin-top: 0.15rem;
+  font-family: var(--font-code);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hijau-300);
+}
+
+.event-row.is-selesai .event-date-box {
+  border-color: rgb(255 255 255 / 0.14);
+  background: rgb(255 255 255 / 0.05);
+}
+
+.event-row.is-selesai .event-date-day,
+.event-row.is-selesai .event-date-month {
+  color: var(--abu-abu);
+}
+
+.event-row-main {
+  min-width: 0;
+}
+
+.event-row-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  font-family: var(--font-code);
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--putih);
+}
+
+.event-row-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.event-row-info {
+  margin-top: 0.3rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.9rem;
+  font-family: var(--font-des);
+  font-size: 0.9rem;
+  color: var(--abu-abu);
+}
+
+.event-row-info span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.event-row-info i {
+  color: var(--hijau-400);
+  font-size: 0.82rem;
+}
+
+.event-row-status {
+  flex-shrink: 0;
+  padding: 0.12rem 0.55rem;
+  border-radius: 999px;
+  font-family: var(--font-code);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.event-row-status--berlangsung {
+  color: var(--hijau-400);
+  background: rgb(178 234 58 / 0.12);
+  border: 1px solid rgb(178 234 58 / 0.4);
+}
+
+.event-row-status--akan-datang {
+  color: var(--biru-300);
+  background: rgb(102 193 251 / 0.12);
+  border: 1px solid rgb(102 193 251 / 0.35);
+}
+
+.event-row-status--selesai {
+  color: var(--abu-abu);
+  background: rgb(255 255 255 / 0.05);
+  border: 1px solid rgb(255 255 255 / 0.14);
+}
+
+.event-detail-btn {
+  flex-shrink: 0;
+  padding: 0.5rem 1.2rem;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  background: rgb(255 255 255 / 0.05);
+  font-family: var(--font-code);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--putih);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.event-detail-btn:hover {
+  border-color: rgb(178 234 58 / 0.55);
+  background: rgb(178 234 58 / 0.12);
+  color: var(--hijau-400);
+}
+
+.event-detail-btn:focus-visible {
+  outline: 2px solid var(--biru-300);
+  outline-offset: 2px;
+}
+
+.event-empty {
+  padding: 2.5rem 1rem;
+  text-align: center;
+  font-family: var(--font-code);
+  font-size: 0.95rem;
+  color: var(--abu-abu);
+}
+
+/* popup detail event */
+.event-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background: rgb(0 0 0 / 0.72);
+  backdrop-filter: blur(3px);
+}
+
+.event-modal-overlay[hidden] {
+  display: none;
+}
+
+.event-modal {
+  position: relative;
+  width: min(680px, 100%);
+  max-height: 88vh;
+  overflow-y: auto;
+  border-radius: 22px;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  background: #0c0c0f;
+  box-shadow: 0 24px 70px rgb(0 0 0 / 0.6);
+  animation: event-modal-in 0.25s ease;
+}
+
+@keyframes event-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.event-modal-close {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgb(255 255 255 / 0.18);
+  background: rgb(12 12 15 / 0.7);
+  color: var(--putih);
+  font-size: 1rem;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.event-modal-close:hover {
+  background: rgb(253 68 176 / 0.15);
+  border-color: var(--pink);
+  color: var(--pink);
+}
+
+.event-modal-close:focus-visible {
+  outline: 2px solid var(--biru-300);
+  outline-offset: 2px;
+}
+
+.event-modal-media {
+  position: relative;
+  aspect-ratio: 16 / 8;
+  overflow: hidden;
+  background: #1b1b21;
+}
+
+.event-modal-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.event-modal-media img.is-loaded {
+  opacity: 1;
+}
+
+.event-modal-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgb(12 12 15 / 0.9));
+}
+
+.event-modal-media .event-status {
+  top: 1.1rem;
+  left: 1.1rem;
+}
+
+.event-modal-content {
+  padding: 1.5rem 1.75rem 1.75rem;
+}
+
+.event-modal-title {
+  font-family: var(--font-code);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--putih);
+  padding-right: 2.5rem;
+}
+
+.event-modal-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 0.85rem 0 1.1rem;
+}
+
+.event-modal-section {
+  margin-top: 1.25rem;
+}
+
+.event-modal-section h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+  font-family: var(--font-code);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--hijau-400);
+}
+
+.event-modal-section h3 i {
+  font-size: 0.9rem;
+}
+
+.event-modal-section p {
+  font-family: var(--font-des);
+  font-size: 0.97rem;
+  line-height: 1.7;
+  color: var(--abu-p);
+}
+
+.event-schedule {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.event-schedule li {
+  display: flex;
+  gap: 0.85rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 12px;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  background: rgb(255 255 255 / 0.035);
+  font-family: var(--font-des);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--abu-p);
+}
+
+.event-schedule-time {
+  flex-shrink: 0;
+  font-family: var(--font-code);
+  font-weight: 700;
+  color: var(--hijau-300);
+}
+
+.event-speakers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.event-speaker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.85rem 0.4rem 0.45rem;
+  border-radius: 999px;
+  border: 1px solid rgb(102 193 251 / 0.3);
+  background: rgb(102 193 251 / 0.08);
+  font-family: var(--font-des);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--putih);
+}
+
+.event-speaker-avatar {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgb(102 193 251 / 0.2);
+  font-family: var(--font-code);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--biru-300);
+}
+
+.event-requirements {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.event-requirements li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-family: var(--font-des);
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--abu-p);
+}
+
+.event-requirement-icon {
+  flex-shrink: 0;
+  margin-top: 0.28rem;
+  font-size: 0.82rem;
+  color: var(--hijau-400);
+}
+
+.event-modal-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin: 1.6rem -1.75rem -1.75rem;
+  padding: 1rem 1.75rem;
+  border-top: 1px solid rgb(255 255 255 / 0.08);
+  border-radius: 0 0 22px 22px;
+  background: #0c0c0f;
+}
+
+.event-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 2rem;
+  z-index: 2100;
+  transform: translateX(-50%);
+  padding: 0.7rem 1.35rem;
+  border-radius: 999px;
+  border: 1px solid rgb(178 234 58 / 0.5);
+  background: #121217;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.5);
+  font-family: var(--font-code);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--hijau-400);
+}
+
+.event-toast[hidden] {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .event-featured-card {
+    grid-template-columns: 1fr;
+  }
+
+  .event-featured-media {
+    min-height: 220px;
+  }
+}
+
+@media (max-width: 767px) {
+  .event-icon {
+    width: 46px;
+    height: 46px;
+    font-size: 1.3rem;
+  }
+
+  .event-featured-body {
+    padding: 1.35rem 1.25rem 1.5rem;
+  }
+
+  .event-featured-media {
+    min-height: 190px;
+  }
+
+  .event-row {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.85rem;
+    padding: 1rem 1.05rem;
+  }
+
+  .event-row-action {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .event-date-box {
+    width: 56px;
+  }
+
+  .event-date-day {
+    font-size: 1.15rem;
+  }
+
+  .event-modal-overlay {
+    padding: 0.75rem;
+  }
+
+  .event-modal-content {
+    padding: 1.25rem 1.15rem 1.4rem;
+  }
+
+  .event-modal-title {
+    font-size: 1.25rem;
+  }
+
+  .event-modal-footer {
+    justify-content: stretch;
+    margin: 1.4rem -1.15rem -1.4rem;
+    padding: 0.9rem 1.15rem;
+  }
+
+  .event-modal-footer .event-btn {
+    flex: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .komunitas-sidebar,
   .komunitas-overlay,
@@ -1439,5 +2340,16 @@
   .post-action--save.is-active i {
     animation: none;
   }
+
+  .event-modal {
+    animation: none;
+  }
+
+  .event-featured-card:hover,
+  .event-row:hover,
+  .event-featured-card:hover .event-featured-media img {
+    transform: none;
+  }
 }
+
 /* komunitas end */

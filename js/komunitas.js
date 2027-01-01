@@ -5,16 +5,30 @@
   if (!layout || !sidebar) return;
 
   const sidebarToggle = document.getElementById("sidebarToggle");
+  const sidebarClose = document.getElementById("sidebarDrawerClose");
   const overlay = document.getElementById("komunitasOverlay");
   const mobileQuery = window.matchMedia("(max-width: 767px)");
 
   // ---------- Sidebar ----------
   function bukaDrawer() {
+    sinkronPosisiDrawer();
     layout.classList.add("sidebar-open");
     overlay?.classList.add("is-open");
     sidebarToggle?.setAttribute("aria-expanded", "true");
     sidebarToggle?.setAttribute("aria-label", "Tutup menu komunitas");
     document.body.classList.add("menu-open");
+    // pindahkan fokus ke tombol tutup di dalam drawer (HP)
+    requestAnimationFrame(() => sidebarClose?.focus());
+  }
+
+  // drawer & overlay dimulai tepat di batas bawah navbar
+  function sinkronPosisiDrawer() {
+    const navbar = document.querySelector(".navbar");
+    const bawah = navbar?.getBoundingClientRect().bottom ?? 80;
+    document.documentElement.style.setProperty(
+      "--kom-drawer-top",
+      `${Math.max(0, bawah)}px`,
+    );
   }
 
   function tutupDrawer() {
@@ -47,9 +61,15 @@
 
   overlay?.addEventListener("click", tutupDrawer);
 
+  sidebarClose?.addEventListener("click", () => {
+    tutupDrawer();
+    sidebarToggle?.focus();
+  });
+
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && layout.classList.contains("sidebar-open")) {
       tutupDrawer();
+      sidebarToggle?.focus();
     }
   });
 
@@ -75,12 +95,40 @@
     }
   }
 
+  // Header situs memakai trik `top: -55px` yang mengasumsikan tinggi
+  // announcement bar desktop. Di HP tinggi announcement berbeda (dan bar
+  // ini dibuat auto oleh CSS komunitas), jadi hitung offset aktual agar
+  // navbar menempel utuh dan toolbar menu pas tepat di bawah navbar.
+  const rootEl = document.documentElement;
+  function sinkronOffsetSticky() {
+    const navbar = document.querySelector(".navbar");
+    const announ = document.querySelector(".announcement-bar");
+    const navH = navbar?.offsetHeight || 80;
+    rootEl.style.setProperty("--kom-nav-h", `${navH}px`);
+
+    if (mobileQuery.matches) {
+      const announH = announ?.offsetHeight || 0;
+      rootEl.style.setProperty("--kom-header-top", `${-announH}px`);
+    } else {
+      rootEl.style.removeProperty("--kom-header-top");
+    }
+  }
+
   mobileQuery.addEventListener("change", (event) => {
     if (!event.matches) tutupDrawer();
     sinkronTombol();
+    sinkronOffsetSticky();
   });
 
   sinkronTombol();
+  sinkronOffsetSticky();
+  window.addEventListener("resize", sinkronOffsetSticky);
+  window.addEventListener("resize", sinkronPosisiDrawer);
+  window.addEventListener("scroll", sinkronPosisiDrawer, { passive: true });
+  window.addEventListener("load", sinkronOffsetSticky);
+  if (document.fonts?.ready) {
+    document.fonts.ready.then(sinkronOffsetSticky).catch(() => {});
+  }
 
   // ---------- Postingan ----------
   const posts = document.querySelectorAll(".post-card");
@@ -123,7 +171,9 @@
 
       if (likeCount) {
         const angka = Number(likeCount.textContent) || 0;
-        likeCount.textContent = String(aktif ? angka + 1 : Math.max(0, angka - 1));
+        likeCount.textContent = String(
+          aktif ? angka + 1 : Math.max(0, angka - 1),
+        );
       }
     });
 
@@ -208,7 +258,9 @@
   });
 
   // ---------- Tab switcher ----------
-  const tabs = Array.from(document.querySelectorAll(".komunitas-feed .feed-tab"));
+  const tabs = Array.from(
+    document.querySelectorAll(".komunitas-feed .feed-tab"),
+  );
   const feedList = document.getElementById("feedList");
   const originalOrder = Array.from(document.querySelectorAll(".post-card"));
 
@@ -374,7 +426,9 @@
       event.preventDefault();
       const arah = event.key === "ArrowRight" ? 1 : -1;
       const berikutnya =
-        leaderboardTabs[(index + arah + leaderboardTabs.length) % leaderboardTabs.length];
+        leaderboardTabs[
+          (index + arah + leaderboardTabs.length) % leaderboardTabs.length
+        ];
       berikutnya.focus();
       aktifkanTabLeaderboard(berikutnya);
     });
@@ -402,7 +456,8 @@
     {
       id: 1,
       judul: "Nebula Landing Page",
-      deskripsi: "Landing page produk SaaS dengan animasi halus dan layout responsif.",
+      deskripsi:
+        "Landing page produk SaaS dengan animasi halus dan layout responsif.",
       kategori: "HTML/CSS",
       mentor: true,
       suka: 128,
@@ -441,7 +496,8 @@
     {
       id: 4,
       judul: "CuacaKu API",
-      deskripsi: "Pengecek cuaca sederhana yang memanggil API dan menampilkan grafik.",
+      deskripsi:
+        "Pengecek cuaca sederhana yang memanggil API dan menampilkan grafik.",
       kategori: "JavaScript",
       mentor: true,
       suka: 152,
@@ -506,7 +562,8 @@
     {
       id: 9,
       judul: "Pomodoro Hijau",
-      deskripsi: "Timer fokus belajar dengan pengingat istirahat bergaya minimal.",
+      deskripsi:
+        "Timer fokus belajar dengan pengingat istirahat bergaya minimal.",
       kategori: "HTML/CSS",
       mentor: false,
       suka: 83,
@@ -533,7 +590,10 @@
     const lalu = new Date(tanggal);
     const selisihHari = Math.max(
       0,
-      Math.round((new Date().setHours(0, 0, 0, 0) - lalu.setHours(0, 0, 0, 0)) / 86400000),
+      Math.round(
+        (new Date().setHours(0, 0, 0, 0) - lalu.setHours(0, 0, 0, 0)) /
+          86400000,
+      ),
     );
 
     if (selisihHari === 0) return "Hari ini";
@@ -576,6 +636,13 @@
     gambar.width = 600;
     gambar.height = 450;
     gambar.loading = "lazy";
+    gambar.addEventListener("load", () => gambar.classList.add("is-loaded"), {
+      once: true,
+    });
+    gambar.addEventListener("error", () => gambar.remove(), { once: true });
+    if (gambar.complete && gambar.naturalWidth > 0) {
+      gambar.classList.add("is-loaded");
+    }
     cover.append(gambar);
 
     const body = document.createElement("div");
@@ -652,8 +719,7 @@
       const cocokKategori =
         stateShowcase.filter === "Semua" ||
         proyek.kategori === stateShowcase.filter;
-      const cocokMentor =
-        stateShowcase.tab !== "mentor" || proyek.mentor;
+      const cocokMentor = stateShowcase.tab !== "mentor" || proyek.mentor;
       return cocokKategori && cocokMentor;
     });
 
@@ -695,7 +761,9 @@
       event.preventDefault();
       const arah = event.key === "ArrowRight" ? 1 : -1;
       const berikutnya =
-        showcaseTabs[(index + arah + showcaseTabs.length) % showcaseTabs.length];
+        showcaseTabs[
+          (index + arah + showcaseTabs.length) % showcaseTabs.length
+        ];
       berikutnya.focus();
       aktifkanTabShowcase(berikutnya);
     });
@@ -723,13 +791,655 @@
   );
   if (tabShowcaseAktif) aktifkanTabShowcase(tabShowcaseAktif);
 
+  // ---------- Event ----------
+  const eventSection = document.getElementById("event");
+  const eventFeatured = document.getElementById("eventFeatured");
+  const eventList = document.getElementById("eventList");
+  const eventEmpty = document.getElementById("eventEmpty");
+  const eventTabs = Array.from(
+    document.querySelectorAll(".event-tabs .feed-tab"),
+  );
+  const eventModalOverlay = document.getElementById("eventModalOverlay");
+  const eventModalBody = document.getElementById("eventModalBody");
+  const eventModalClose = document.getElementById("eventModalClose");
+  const eventToast = document.getElementById("eventToast");
+
+  // Keluarkan overlay & toast dari <main> karena global CSS `main { z-index: 0 }`
+  // membuat stacking context sehingga modal bisa tertutup navbar.
+  if (eventModalOverlay) document.body.appendChild(eventModalOverlay);
+  if (eventToast) document.body.appendChild(eventToast);
+
+  const eventData = [
+    {
+      id: "30-hari-ngoding",
+      judul: "30 Hari Ngoding",
+      ringkas:
+        "Tantangan ngoding harian selama 30 hari. Bangun kebiasaan, kumpulkan XP, dan menangkan hadiah.",
+      penjelasan:
+        "Program tantangan harian NextCode untuk membangun kebiasaan ngoding yang konsisten. Setiap hari kamu mendapat satu tantangan kecil sesuai jalur belajarmu, mulai dari HTML/CSS, JavaScript, hingga Python. Kumpulkan XP, jaga streak, dan ikuti review bersama mentor setiap akhir pekan.",
+      mulai: "2027-01-01T00:00:00+07:00",
+      selesai: "2027-01-30T23:59:59+07:00",
+      tanggalLabel: "1–30 Januari 2027",
+      lokasi: "Online · Discord NextCode",
+      gambar: "https://picsum.photos/seed/nextcode-event-30hari/900/600",
+      pemateri: ["Tim Mentor NextCode", "Dewi Lestari", "Bima Arya"],
+      jadwal: [
+        {
+          waktu: "Setiap hari",
+          acara: "Tantangan harian dibuka pukul 07.00 WIB.",
+        },
+        {
+          waktu: "Sabtu",
+          acara: "Review progres dan sesi tanya jawab mentor pukul 19.00 WIB.",
+        },
+        {
+          waktu: "30 Jan",
+          acara: "Pengumuman pemenang streak terbaik dan penutupan program.",
+        },
+      ],
+      syarat: [
+        "Terdaftar sebagai member komunitas NextCode.",
+        "Mengikuti minimal 25 dari 30 tantangan harian.",
+        "Mengunggah progres dengan tag #30HariNgoding di komunitas.",
+      ],
+    },
+    {
+      id: "workshop-uiux-dasar",
+      judul: "Workshop UI/UX Dasar",
+      ringkas:
+        "Belajar prinsip dasar UI/UX, menyusun wireframe, hingga membuat prototipe pertama.",
+      penjelasan:
+        "Workshop pemula yang membedah alur kerja seorang UI/UX designer: memahami pengguna, menyusun wireframe, menjaga konsistensi komponen, dan membuat prototipe interaktif. Peserta akan mengerjakan studi kasus mini secara langsung bersama mentor.",
+      mulai: "2027-01-23T19:00:00+07:00",
+      selesai: "2027-01-23T21:00:00+07:00",
+      tanggalLabel: "Sabtu, 23 Januari 2027 · 19.00 WIB",
+      lokasi: "Online · Zoom NextCode",
+      gambar: "https://picsum.photos/seed/nextcode-event-uiux/900/600",
+      pemateri: ["Nadia Safira"],
+      jadwal: [
+        { waktu: "19.00", acara: "Pembukaan dan pengenalan UI/UX." },
+        { waktu: "19.20", acara: "Materi prinsip desain dan wireframe." },
+        { waktu: "20.10", acara: "Demo membuat prototipe di Figma." },
+        { waktu: "20.45", acara: "Tanya jawab dan tugas mini." },
+      ],
+      syarat: [
+        "Member komunitas NextCode.",
+        "Menginstal Figma atau menyiapkan kertas dan pulpen.",
+        "Mengisi formulir pendaftaran sebelum hari H.",
+      ],
+    },
+    {
+      id: "hackathon-nextcode",
+      judul: "Hackathon NextCode",
+      ringkas:
+        "Ajang adu ide dan kode selama tiga hari. Bentuk tim, bangun produk, dan menangkan hadiah.",
+      penjelasan:
+        "Hackathon tahunan NextCode kembali hadir! Selama tiga hari, peserta berkolaborasi dalam tim untuk membangun solusi digital atas tema yang diumumkan saat pembukaan. Tersedia mentoring dari engineer berpengalaman, sesi review, dan presentasi akhir di hadapan juri.",
+      mulai: "2027-02-01T09:00:00+07:00",
+      selesai: "2027-02-03T21:00:00+07:00",
+      tanggalLabel: "1–3 Februari 2027",
+      lokasi: "Online · Discord NextCode",
+      gambar: "https://picsum.photos/seed/nextcode-event-hackathon/900/600",
+      pemateri: ["Dewi Lestari", "Bima Arya", "Juri Tamu NextCode"],
+      jadwal: [
+        {
+          waktu: "1 Feb",
+          acara: "Opening, pengumuman tema, dan pembentukan tim.",
+        },
+        {
+          waktu: "2 Feb",
+          acara: "Coding marathon dengan sesi mentoring berkala.",
+        },
+        {
+          waktu: "3 Feb",
+          acara: "Finalisasi produk, presentasi, dan pengumuman pemenang.",
+        },
+      ],
+      syarat: [
+        "Tim terdiri dari 1–4 orang.",
+        "Seluruh anggota terdaftar sebagai member NextCode.",
+        "Proyek dibuat orisinal selama masa hackathon.",
+      ],
+    },
+    {
+      id: "code-jam-desember",
+      judul: "Code Jam Desember: Algoritma Seru",
+      ringkas:
+        "Adu cepat menyelesaikan soal algoritma dan logika pemrograman bersama member lain.",
+      penjelasan:
+        "Code Jam edisi Desember telah selesai. Peserta mengerjakan serangkaian soal logika dan algoritma dengan tingkat kesulitan bertahap menggunakan bahasa favorit masing-masing. Terima kasih kepada seluruh peserta!",
+      mulai: "2026-12-05T09:00:00+07:00",
+      selesai: "2026-12-06T21:00:00+07:00",
+      tanggalLabel: "5–6 Desember 2026",
+      lokasi: "Online · Discord NextCode",
+      gambar: "https://picsum.photos/seed/nextcode-event-codejam/900/600",
+      pemateri: ["Bima Arya"],
+      jadwal: [
+        { waktu: "Hari 1", acara: "Babak penyisihan: 8 soal logika dasar." },
+        { waktu: "Hari 2", acara: "Babak final: 4 soal algoritma lanjutan." },
+        { waktu: "Minggu", acara: "Pembahasan soal dan pengumuman pemenang." },
+      ],
+      syarat: [
+        "Member komunitas NextCode.",
+        "Mengerjakan soal secara individu.",
+        "Dilarang menggunakan jawaban yang dibuat orang lain.",
+      ],
+    },
+    {
+      id: "kelas-git-github",
+      judul: "Kelas Git & GitHub Dasar",
+      ringkas:
+        "Belajar version control dari nol: commit, branch, pull request, hingga kolaborasi.",
+      penjelasan:
+        "Kelas Git & GitHub Dasar telah selesai dan dihadiri puluhan member. Materi mencakup konsep repository, commit, branch, merge, pull request, serta cara berkolaborasi dalam proyek tim. Materi rekaman dibagikan di kanal komunitas.",
+      mulai: "2026-12-12T13:00:00+07:00",
+      selesai: "2026-12-12T15:30:00+07:00",
+      tanggalLabel: "Sabtu, 12 Desember 2026 · 13.00 WIB",
+      lokasi: "Online · Zoom NextCode",
+      gambar: "https://picsum.photos/seed/nextcode-event-git/900/600",
+      pemateri: ["Arka Pradana"],
+      jadwal: [
+        { waktu: "13.00", acara: "Konsep version control dan instalasi Git." },
+        { waktu: "13.45", acara: "Commit, branch, dan merge." },
+        { waktu: "14.45", acara: "GitHub, pull request, dan kolaborasi." },
+      ],
+      syarat: [
+        "Member komunitas NextCode.",
+        "Git sudah terinstal di perangkat.",
+        "Memiliki akun GitHub.",
+      ],
+    },
+  ];
+
+  const stateEvent = { tab: "akan-datang" };
+  const labelStatusEvent = {
+    "akan-datang": "Akan Datang",
+    berlangsung: "Berlangsung",
+    selesai: "Selesai",
+  };
+
+  const eventCoverFallback = {
+    "30-hari-ngoding": "linear-gradient(135deg, #547e0d, #b2ea3a)",
+    "workshop-uiux-dasar": "linear-gradient(135deg, #5913ff, #66c1fb)",
+    "hackathon-nextcode": "linear-gradient(135deg, #3e00b0, #fd44b0)",
+    "code-jam-desember": "linear-gradient(135deg, #075185, #39b0f7)",
+    "kelas-git-github": "linear-gradient(135deg, #446311, #90cf13)",
+  };
+
+  function pasangGambarEvent(gambar, eventItem) {
+    gambar.addEventListener("load", () => gambar.classList.add("is-loaded"), {
+      once: true,
+    });
+    gambar.addEventListener("error", () => gambar.remove(), { once: true });
+    if (gambar.complete && gambar.naturalWidth > 0) {
+      gambar.classList.add("is-loaded");
+    }
+    return gambar;
+  }
+
+  const formatterHari = new Intl.DateTimeFormat("id-ID", {
+    day: "numeric",
+    timeZone: "Asia/Jakarta",
+  });
+  const formatterBulan = new Intl.DateTimeFormat("id-ID", {
+    month: "short",
+    timeZone: "Asia/Jakarta",
+  });
+
+  function statusEvent(eventItem, sekarang = new Date()) {
+    const mulai = new Date(eventItem.mulai);
+    const selesai = new Date(eventItem.selesai);
+    if (sekarang < mulai) return "akan-datang";
+    if (sekarang > selesai) return "selesai";
+    return "berlangsung";
+  }
+
+  function tanggalSingkat(eventItem) {
+    const mulai = new Date(eventItem.mulai);
+    const selesai = new Date(eventItem.selesai);
+    const hariMulai = formatterHari.format(mulai);
+    const hariSelesai = formatterHari.format(selesai);
+    const bedaHari =
+      mulai.getFullYear() !== selesai.getFullYear() ||
+      mulai.getMonth() !== selesai.getMonth() ||
+      mulai.getDate() !== selesai.getDate();
+    return {
+      hari: bedaHari ? `${hariMulai}–${hariSelesai}` : hariMulai,
+      bulan: formatterBulan.format(mulai).replace(".", ""),
+      range: bedaHari,
+    };
+  }
+
+  let eventToastTimer;
+  function tampilkanToastEvent(pesan) {
+    if (!eventToast) return;
+    eventToast.textContent = pesan;
+    eventToast.hidden = false;
+    clearTimeout(eventToastTimer);
+    eventToastTimer = setTimeout(() => {
+      eventToast.hidden = true;
+    }, 1800);
+  }
+
+  function pasangTombolDaftar(container) {
+    container.querySelectorAll(".event-register-btn").forEach((tombol) => {
+      tombol.addEventListener("click", () =>
+        tampilkanToastEvent("Segera hadir"),
+      );
+    });
+  }
+
+  function buatLencanaStatus(status) {
+    const lencana = document.createElement("span");
+    lencana.className = `event-status event-status--${status}`;
+    lencana.textContent = labelStatusEvent[status];
+    return lencana;
+  }
+
+  function renderEventUnggulan() {
+    if (!eventFeatured) return;
+
+    const denganStatus = eventData.map((eventItem) => ({
+      ...eventItem,
+      status: statusEvent(eventItem),
+    }));
+
+    const sedangBerlangsung = denganStatus.find(
+      (eventItem) => eventItem.status === "berlangsung",
+    );
+    const akanDatang = denganStatus
+      .filter((eventItem) => eventItem.status === "akan-datang")
+      .sort((a, b) => new Date(a.mulai) - new Date(b.mulai));
+
+    const unggulan = sedangBerlangsung || akanDatang[0] || null;
+    eventFeatured.replaceChildren();
+    if (!unggulan) return;
+
+    const kartu = document.createElement("article");
+    kartu.className = "event-featured-card";
+
+    const media = document.createElement("div");
+    media.className = "event-featured-media";
+    media.style.background =
+      eventCoverFallback[unggulan.id] ||
+      "linear-gradient(135deg, #20202a, #101014)";
+
+    const gambar = pasangGambarEvent(document.createElement("img"), unggulan);
+    gambar.src = unggulan.gambar;
+    gambar.alt = `Poster ${unggulan.judul}`;
+    gambar.loading = "lazy";
+    media.append(gambar, buatLencanaStatus(unggulan.status));
+
+    const body = document.createElement("div");
+    body.className = "event-featured-body";
+
+    const judul = document.createElement("h2");
+    judul.className = "event-featured-title";
+    judul.textContent = unggulan.judul;
+
+    const deskripsi = document.createElement("p");
+    deskripsi.className = "event-featured-desc";
+    deskripsi.textContent = unggulan.ringkas;
+
+    const meta = document.createElement("div");
+    meta.className = "event-featured-meta";
+
+    const barisTanggal = document.createElement("p");
+    barisTanggal.className = "event-meta-item";
+    const ikonTanggal = document.createElement("i");
+    ikonTanggal.className = "fa-regular fa-calendar";
+    ikonTanggal.setAttribute("aria-hidden", "true");
+    barisTanggal.append(
+      ikonTanggal,
+      document.createTextNode(unggulan.tanggalLabel),
+    );
+
+    const barisLokasi = document.createElement("p");
+    barisLokasi.className = "event-meta-item";
+    const ikonLokasi = document.createElement("i");
+    ikonLokasi.className = "fa-solid fa-location-dot";
+    ikonLokasi.setAttribute("aria-hidden", "true");
+    barisLokasi.append(ikonLokasi, document.createTextNode(unggulan.lokasi));
+
+    meta.append(barisTanggal, barisLokasi);
+    body.append(judul, deskripsi, meta);
+
+    if (unggulan.status !== "selesai") {
+      const tombolDaftar = document.createElement("button");
+      tombolDaftar.type = "button";
+      tombolDaftar.className = "event-btn event-btn--solid event-register-btn";
+      tombolDaftar.textContent = "Daftar";
+      body.append(tombolDaftar);
+    }
+
+    kartu.append(media, body);
+    eventFeatured.append(kartu);
+    pasangTombolDaftar(eventFeatured);
+  }
+
+  function buatBarisEvent(eventItem) {
+    const status = statusEvent(eventItem);
+    const tanggal = tanggalSingkat(eventItem);
+
+    const baris = document.createElement("article");
+    baris.className = `event-row is-${status}`;
+
+    const kotakTanggal = document.createElement("div");
+    kotakTanggal.className = "event-date-box";
+    const hari = document.createElement("span");
+    hari.className = "event-date-day";
+    if (tanggal.range) hari.classList.add("is-range");
+    hari.textContent = tanggal.hari;
+    const bulan = document.createElement("span");
+    bulan.className = "event-date-month";
+    bulan.textContent = tanggal.bulan;
+    kotakTanggal.append(hari, bulan);
+
+    const utama = document.createElement("div");
+    utama.className = "event-row-main";
+
+    const judulBaris = document.createElement("h3");
+    judulBaris.className = "event-row-title";
+
+    const nama = document.createElement("span");
+    nama.className = "event-row-name";
+    nama.textContent = eventItem.judul;
+
+    const lencana = document.createElement("span");
+    lencana.className = `event-row-status event-row-status--${status}`;
+    lencana.textContent = labelStatusEvent[status];
+
+    judulBaris.append(nama, lencana);
+
+    const info = document.createElement("div");
+    info.className = "event-row-info";
+
+    const infoTanggal = document.createElement("span");
+    const ikonTanggal = document.createElement("i");
+    ikonTanggal.className = "fa-regular fa-calendar";
+    ikonTanggal.setAttribute("aria-hidden", "true");
+    infoTanggal.append(
+      ikonTanggal,
+      document.createTextNode(eventItem.tanggalLabel),
+    );
+
+    const infoLokasi = document.createElement("span");
+    const ikonLokasi = document.createElement("i");
+    ikonLokasi.className = "fa-solid fa-location-dot";
+    ikonLokasi.setAttribute("aria-hidden", "true");
+    infoLokasi.append(ikonLokasi, document.createTextNode(eventItem.lokasi));
+
+    info.append(infoTanggal, infoLokasi);
+    utama.append(judulBaris, info);
+
+    const aksi = document.createElement("div");
+    aksi.className = "event-row-action";
+    const tombolDetail = document.createElement("button");
+    tombolDetail.type = "button";
+    tombolDetail.className = "event-detail-btn";
+    tombolDetail.textContent = "Detail";
+    tombolDetail.setAttribute("aria-haspopup", "dialog");
+    tombolDetail.addEventListener("click", () => bukaModalEvent(eventItem));
+    aksi.append(tombolDetail);
+
+    baris.append(kotakTanggal, utama, aksi);
+    return baris;
+  }
+
+  function renderEventList() {
+    if (!eventList) return;
+
+    const statusAktif = stateEvent.tab;
+    let daftar = eventData.filter(
+      (eventItem) => statusEvent(eventItem) === statusAktif,
+    );
+
+    if (statusAktif === "selesai") {
+      daftar.sort((a, b) => new Date(b.mulai) - new Date(a.mulai));
+    } else {
+      daftar.sort((a, b) => new Date(a.mulai) - new Date(b.mulai));
+    }
+
+    eventList.replaceChildren();
+    daftar.forEach((eventItem) => {
+      eventList.append(buatBarisEvent(eventItem));
+    });
+
+    if (eventEmpty) eventEmpty.hidden = daftar.length > 0;
+  }
+
+  let eventFokusSebelumModal = null;
+
+  function bukaModalEvent(eventItem) {
+    if (!eventModalOverlay || !eventModalBody) return;
+
+    const status = statusEvent(eventItem);
+    eventFokusSebelumModal = document.activeElement;
+    eventModalBody.replaceChildren();
+
+    const media = document.createElement("div");
+    media.className = "event-modal-media";
+    media.style.background =
+      eventCoverFallback[eventItem.id] ||
+      "linear-gradient(135deg, #20202a, #101014)";
+    const gambar = pasangGambarEvent(document.createElement("img"), eventItem);
+    gambar.src = eventItem.gambar;
+    gambar.alt = `Poster ${eventItem.judul}`;
+    media.append(gambar, buatLencanaStatus(status));
+
+    const konten = document.createElement("div");
+    konten.className = "event-modal-content";
+
+    const judul = document.createElement("h2");
+    judul.className = "event-modal-title";
+    judul.id = "eventModalTitle";
+    judul.textContent = eventItem.judul;
+
+    const meta = document.createElement("div");
+    meta.className = "event-modal-meta";
+
+    const barisTanggal = document.createElement("span");
+    barisTanggal.className = "event-meta-item";
+    const ikonTanggal = document.createElement("i");
+    ikonTanggal.className = "fa-regular fa-calendar";
+    ikonTanggal.setAttribute("aria-hidden", "true");
+    barisTanggal.append(
+      ikonTanggal,
+      document.createTextNode(eventItem.tanggalLabel),
+    );
+
+    const barisLokasi = document.createElement("span");
+    barisLokasi.className = "event-meta-item";
+    const ikonLokasi = document.createElement("i");
+    ikonLokasi.className = "fa-solid fa-location-dot";
+    ikonLokasi.setAttribute("aria-hidden", "true");
+    barisLokasi.append(ikonLokasi, document.createTextNode(eventItem.lokasi));
+    meta.append(barisTanggal, barisLokasi);
+
+    const bagianTentang = document.createElement("section");
+    bagianTentang.className = "event-modal-section";
+    const judulTentang = document.createElement("h3");
+    const ikonTentang = document.createElement("i");
+    ikonTentang.className = "fa-solid fa-circle-info";
+    ikonTentang.setAttribute("aria-hidden", "true");
+    judulTentang.append(ikonTentang, document.createTextNode("Tentang Event"));
+    const teksTentang = document.createElement("p");
+    teksTentang.textContent = eventItem.penjelasan;
+    bagianTentang.append(judulTentang, teksTentang);
+
+    const bagianJadwal = document.createElement("section");
+    bagianJadwal.className = "event-modal-section";
+    const judulJadwal = document.createElement("h3");
+    const ikonJadwal = document.createElement("i");
+    ikonJadwal.className = "fa-regular fa-clock";
+    ikonJadwal.setAttribute("aria-hidden", "true");
+    judulJadwal.append(ikonJadwal, document.createTextNode("Jadwal"));
+    const daftarJadwal = document.createElement("ul");
+    daftarJadwal.className = "event-schedule";
+    eventItem.jadwal.forEach((itemJadwal) => {
+      const li = document.createElement("li");
+      const waktu = document.createElement("span");
+      waktu.className = "event-schedule-time";
+      waktu.textContent = itemJadwal.waktu;
+      const acara = document.createElement("span");
+      acara.textContent = itemJadwal.acara;
+      li.append(waktu, acara);
+      daftarJadwal.append(li);
+    });
+    bagianJadwal.append(judulJadwal, daftarJadwal);
+
+    const bagianPemateri = document.createElement("section");
+    bagianPemateri.className = "event-modal-section";
+    const judulPemateri = document.createElement("h3");
+    const ikonPemateri = document.createElement("i");
+    ikonPemateri.className = "fa-solid fa-users";
+    ikonPemateri.setAttribute("aria-hidden", "true");
+    judulPemateri.append(ikonPemateri, document.createTextNode("Pemateri"));
+    const wadahPemateri = document.createElement("div");
+    wadahPemateri.className = "event-speakers";
+    eventItem.pemateri.forEach((namaPemateri) => {
+      const chip = document.createElement("span");
+      chip.className = "event-speaker";
+      const avatar = document.createElement("span");
+      avatar.className = "event-speaker-avatar";
+      avatar.setAttribute("aria-hidden", "true");
+      avatar.textContent = inisialNama(namaPemateri);
+      chip.append(avatar, document.createTextNode(namaPemateri));
+      wadahPemateri.append(chip);
+    });
+    bagianPemateri.append(judulPemateri, wadahPemateri);
+
+    const bagianSyarat = document.createElement("section");
+    bagianSyarat.className = "event-modal-section";
+    const judulSyarat = document.createElement("h3");
+    const ikonSyarat = document.createElement("i");
+    ikonSyarat.className = "fa-solid fa-list-check";
+    ikonSyarat.setAttribute("aria-hidden", "true");
+    judulSyarat.append(
+      ikonSyarat,
+      document.createTextNode("Syarat & Ketentuan"),
+    );
+    const daftarSyarat = document.createElement("ul");
+    daftarSyarat.className = "event-requirements";
+    eventItem.syarat.forEach((syarat) => {
+      const li = document.createElement("li");
+      const ikonCek = document.createElement("i");
+      ikonCek.className = "fa-solid fa-check event-requirement-icon";
+      ikonCek.setAttribute("aria-hidden", "true");
+      const teksSyarat = document.createElement("span");
+      teksSyarat.textContent = syarat;
+      li.append(ikonCek, teksSyarat);
+      daftarSyarat.append(li);
+    });
+    bagianSyarat.append(judulSyarat, daftarSyarat);
+
+    konten.append(
+      judul,
+      meta,
+      bagianTentang,
+      bagianJadwal,
+      bagianPemateri,
+      bagianSyarat,
+    );
+
+    if (status !== "selesai") {
+      const footer = document.createElement("div");
+      footer.className = "event-modal-footer";
+      const tombolDaftar = document.createElement("button");
+      tombolDaftar.type = "button";
+      tombolDaftar.className = "event-btn event-btn--solid event-register-btn";
+      tombolDaftar.textContent = "Daftar Sekarang";
+      footer.append(tombolDaftar);
+      konten.append(footer);
+    }
+
+    eventModalBody.append(media, konten);
+    pasangTombolDaftar(eventModalBody);
+
+    eventModalOverlay.hidden = false;
+    document.body.style.overflow = "hidden";
+    eventModalClose?.focus();
+  }
+
+  function tutupModalEvent() {
+    if (!eventModalOverlay || eventModalOverlay.hidden) return;
+    eventModalOverlay.hidden = true;
+    document.body.style.overflow = "";
+    if (
+      eventFokusSebelumModal &&
+      typeof eventFokusSebelumModal.focus === "function"
+    ) {
+      eventFokusSebelumModal.focus();
+    }
+  }
+
+  eventModalClose?.addEventListener("click", tutupModalEvent);
+  eventModalOverlay?.addEventListener("click", (event) => {
+    if (event.target === eventModalOverlay) tutupModalEvent();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (
+      event.key === "Escape" &&
+      eventModalOverlay &&
+      !eventModalOverlay.hidden
+    ) {
+      tutupModalEvent();
+    }
+  });
+
+  function aktifkanTabEvent(tab) {
+    eventTabs.forEach((item) => {
+      const aktif = item === tab;
+      item.classList.toggle("is-active", aktif);
+      item.setAttribute("aria-selected", String(aktif));
+      item.tabIndex = aktif ? 0 : -1;
+    });
+
+    stateEvent.tab = tab.dataset.eventTab;
+    eventList?.setAttribute("aria-labelledby", tab.id);
+    renderEventList();
+  }
+
+  eventTabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => aktifkanTabEvent(tab));
+
+    tab.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+      event.preventDefault();
+      const arah = event.key === "ArrowRight" ? 1 : -1;
+      const berikutnya =
+        eventTabs[(index + arah + eventTabs.length) % eventTabs.length];
+      berikutnya.focus();
+      aktifkanTabEvent(berikutnya);
+    });
+  });
+
+  renderEventUnggulan();
+  const tabEventAktif = eventTabs.find((tab) =>
+    tab.classList.contains("is-active"),
+  );
+  if (tabEventAktif) aktifkanTabEvent(tabEventAktif);
+
   // ---------- Navigasi menu sidebar ----------
   const feedSection = document.getElementById("untuk-anda");
   const sidebarItems = Array.from(sidebar.querySelectorAll(".sidebar-item"));
 
   function gulirKeKonten(target) {
     if (!target) return;
-    const posisi = target.getBoundingClientRect().top + window.scrollY - 80;
+
+    // Offset dasar = tinggi navbar yang menempel.
+    const navbar = document.querySelector(".navbar");
+    let offset = navbar?.offsetHeight || 80;
+
+    // Di HP ada toolbar tombol menu yang juga sticky di bawah navbar;
+    // ikut diperhitungkan agar judul section tidak tertutup.
+    if (mobileQuery.matches) {
+      const toolbar = document.querySelector(".sidebar-toggle-wrap");
+      if (toolbar) offset += toolbar.offsetHeight + 8;
+    }
+
+    const posisi = target.getBoundingClientRect().top + window.scrollY - offset;
     window.scrollTo({ top: Math.max(0, posisi), behavior: "smooth" });
   }
 
@@ -737,14 +1447,18 @@
     const href = item.getAttribute("href");
     const keLeaderboard = href === "#leaderboard";
     const keShowcase = href === "#pameran-projek";
+    const keEvent = href === "#event";
 
     sidebarItems.forEach((menu) => {
       menu.classList.toggle("is-active", menu === item);
     });
 
-    if (feedSection) feedSection.hidden = keLeaderboard || keShowcase;
+    if (feedSection) {
+      feedSection.hidden = keLeaderboard || keShowcase || keEvent;
+    }
     if (leaderboardSection) leaderboardSection.hidden = !keLeaderboard;
     if (showcaseSection) showcaseSection.hidden = !keShowcase;
+    if (eventSection) eventSection.hidden = !keEvent;
   }
 
   sidebarItems.forEach((item) => {
@@ -767,19 +1481,39 @@
         return;
       }
 
+      if (href === "#event") {
+        event.preventDefault();
+        tampilkanMenu(item);
+        window.history?.replaceState(null, "", "#event");
+        gulirKeKonten(eventSection);
+        return;
+      }
+
+      // Menu "Untuk Anda": cegah lompatan anchor bawaan agar judul feed
+      // tidak tertutup navbar + toolbar menu yang menempel.
+      event.preventDefault();
       tampilkanMenu(item);
+      window.history?.replaceState(null, "", "#untuk-anda");
+      gulirKeKonten(feedSection);
     });
   });
 
   const hashAwal = window.location.hash;
-  if (hashAwal === "#leaderboard" || hashAwal === "#pameran-projek") {
+  const hashMenu = ["#leaderboard", "#pameran-projek", "#event"].includes(
+    hashAwal,
+  );
+  if (hashMenu) {
     const menuAwal = sidebarItems.find(
       (item) => item.getAttribute("href") === hashAwal,
     );
     if (menuAwal) {
       tampilkanMenu(menuAwal);
       const target =
-        hashAwal === "#leaderboard" ? leaderboardSection : showcaseSection;
+        hashAwal === "#leaderboard"
+          ? leaderboardSection
+          : hashAwal === "#pameran-projek"
+            ? showcaseSection
+            : eventSection;
       requestAnimationFrame(() => gulirKeKonten(target));
     }
   }

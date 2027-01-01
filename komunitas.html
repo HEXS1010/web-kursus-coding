@@ -29,6 +29,18 @@
 
       <div class="komunitas-layout" id="komunitasLayout">
         <aside class="komunitas-sidebar" id="sidebarKomunitas">
+          <div class="sidebar-drawer-head">
+            <p class="sidebar-drawer-title">Menu Komunitas</p>
+            <button
+              type="button"
+              class="sidebar-drawer-close"
+              id="sidebarDrawerClose"
+              aria-label="Tutup menu komunitas"
+            >
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
+
           <nav class="sidebar-nav" aria-label="Menu komunitas">
             <ul>
               <li>
@@ -73,7 +85,15 @@
             aria-expanded="true"
             aria-controls="sidebarKomunitas"
           >
-            <i class="fa-solid fa-angles-left" aria-hidden="true"></i>
+            <i
+              class="fa-solid fa-angles-left sidebar-toggle-icon-collapse"
+              aria-hidden="true"
+            ></i>
+            <i
+              class="fa-solid fa-bars sidebar-toggle-icon-open"
+              aria-hidden="true"
+            ></i>
+            <span class="sidebar-toggle-text">Menu Komunitas</span>
           </button>
         </div>
 
@@ -679,6 +699,107 @@
           </p>
         </section>
 
+        <section
+          class="komunitas-event"
+          id="event"
+          aria-labelledby="eventTitle"
+          hidden
+        >
+          <header class="feed-header event-header">
+            <span class="event-icon" aria-hidden="true">
+              <i class="fa-solid fa-calendar-days"></i>
+            </span>
+            <div class="feed-heading">
+              <h1 id="eventTitle">
+                Event <span class="feed-title-accent">NextCode</span>
+              </h1>
+              <p class="feed-desc">
+                Ikuti workshop, tantangan, dan hackathon.
+              </p>
+            </div>
+          </header>
+
+          <div class="event-featured" id="eventFeatured"></div>
+
+          <div
+            class="feed-tabs event-tabs"
+            role="tablist"
+            aria-label="Status event"
+          >
+            <button
+              type="button"
+              class="feed-tab is-active"
+              id="tabEventAkanDatang"
+              role="tab"
+              aria-selected="true"
+              aria-controls="eventList"
+              data-event-tab="akan-datang"
+            >
+              Akan Datang
+            </button>
+            <button
+              type="button"
+              class="feed-tab"
+              id="tabEventBerlangsung"
+              role="tab"
+              aria-selected="false"
+              aria-controls="eventList"
+              tabindex="-1"
+              data-event-tab="berlangsung"
+            >
+              Berlangsung
+            </button>
+            <button
+              type="button"
+              class="feed-tab"
+              id="tabEventSelesai"
+              role="tab"
+              aria-selected="false"
+              aria-controls="eventList"
+              tabindex="-1"
+              data-event-tab="selesai"
+            >
+              Selesai
+            </button>
+          </div>
+
+          <div
+            class="event-list"
+            id="eventList"
+            role="tabpanel"
+            aria-labelledby="tabEventAkanDatang"
+          ></div>
+
+          <p class="event-empty" id="eventEmpty" hidden>Belum ada event.</p>
+
+          <div
+            class="event-modal-overlay"
+            id="eventModalOverlay"
+            hidden
+          >
+            <div
+              class="event-modal"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="eventModalTitle"
+            >
+              <button
+                type="button"
+                class="event-modal-close"
+                id="eventModalClose"
+                aria-label="Tutup detail event"
+              >
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+              </button>
+              <div class="event-modal-body" id="eventModalBody"></div>
+            </div>
+          </div>
+
+          <p class="event-toast" id="eventToast" role="status" aria-live="polite" hidden>
+            Segera hadir
+          </p>
+        </section>
+
         <aside class="komunitas-right" aria-label="Info komunitas">
           <section class="info-box">
             <h2 class="info-title">
@@ -690,7 +811,7 @@
                 <span class="info-badge badge-event">Event</span>
                 <div class="info-item-body">
                   <p class="info-item-title">Workshop UI/UX Dasar</p>
-                  <p class="info-item-meta">Sabtu, 24 Jan · 19.00 WIB</p>
+                  <p class="info-item-meta">Sabtu, 23 Jan · 19.00 WIB</p>
                 </div>
               </li>
               <li class="info-item">
