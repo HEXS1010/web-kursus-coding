@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="pcBg" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0E2448"/>
+      <stop offset="100%" stop-color="#08172E"/>
+    </linearGradient>
+    <linearGradient id="pcYel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFEE41"/>
+      <stop offset="100%" stop-color="#FFD300"/>
+    </linearGradient>
+    <linearGradient id="pcMint" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D7FA7E"/>
+      <stop offset="100%" stop-color="#B2EA3A"/>
+    </linearGradient>
+    <linearGradient id="pcBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8FD3FC"/>
+      <stop offset="100%" stop-color="#4AAEF8"/>
+    </linearGradient>
+    <pattern id="pcDots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#FFFFFF" fill-opacity="0.06"/>
+    </pattern>
+    <filter id="pcCardShadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#020B18" flood-opacity="0.55"/>
+    </filter>
+    <filter id="pcItemShadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#020B18" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#pcBg)"/>
+  <rect width="640" height="360" fill="url(#pcDots)"/>
+
+  <!-- Left: CSS-like code card -->
+  <g filter="url(#pcCardShadow)">
+    <rect x="32" y="34" width="260" height="292" rx="14" fill="#0A1C37" stroke="#FFFFFF" stroke-opacity="0.13"/>
+  </g>
+  <path d="M32 48 C32 40.268 38.268 34 46 34 L278 34 C285.732 34 292 40.268 292 48 L292 66 L32 66 Z" fill="#112A50"/>
+  <rect x="48" y="43" width="82" height="14" rx="7" fill="#66C1FB" fill-opacity="0.18"/>
+  <rect x="48" y="48" width="52" height="5" rx="2.5" fill="#66C1FB"/>
+  <circle cx="266" cy="50" r="4" fill="#FFD300" fill-opacity="0.85"/>
+
+  <!-- Rule 1: selector + opening brace -->
+  <rect x="48" y="86" width="88" height="8" rx="4" fill="#66C1FB"/>
+  <path id="pcBrace" d="M54 108 C44 108 46 132 44 138 C42 144 36 144 36 146 C36 148 42 148 44 154 C46 160 44 184 54 184" stroke="#FFD300" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+
+  <!-- Property rows with color swatches (inside braces) -->
+  <rect x="68" y="118" width="64" height="7" rx="3.5" fill="#B2EA3A"/>
+  <rect x="142" y="118" width="46" height="7" rx="3.5" fill="url(#pcYel)"/>
+  <rect x="196" y="117" width="13" height="9" rx="2" fill="#FFD300"/>
+
+  <rect x="68" y="142" width="54" height="7" rx="3.5" fill="#B2EA3A"/>
+  <rect x="132" y="142" width="62" height="7" rx="3.5" fill="#FFFFFF" fill-opacity="0.55"/>
+  <rect x="202" y="141" width="13" height="9" rx="2" fill="#B2EA3A"/>
+
+  <rect x="68" y="166" width="68" height="7" rx="3.5" fill="#B2EA3A"/>
+  <rect x="146" y="166" width="38" height="7" rx="3.5" fill="url(#pcBlue)"/>
+  <rect x="192" y="165" width="13" height="9" rx="2" fill="#66C1FB"/>
+
+  <!-- Closing brace } (mirrored) -->
+  <use href="#pcBrace" transform="translate(108, 0) scale(-1, 1)" fill="none"/>
+
+  <!-- Rule 2: selector + opening brace -->
+  <rect x="48" y="218" width="76" height="8" rx="4" fill="#66C1FB"/>
+  <path id="pcBrace2" d="M54 238 C44 238 46 258 44 264 C42 269 36 269 36 271 C36 273 42 273 44 278 C46 284 44 304 54 304" stroke="#FFD300" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+  <rect x="68" y="248" width="62" height="7" rx="3.5" fill="#B2EA3A"/>
+  <rect x="140" y="248" width="44" height="7" rx="3.5" fill="url(#pcYel)"/>
+  <rect x="68" y="272" width="52" height="7" rx="3.5" fill="#B2EA3A"/>
+  <rect x="130" y="272" width="56" height="7" rx="3.5" fill="url(#pcBlue)"/>
+  <use href="#pcBrace2" transform="translate(108, 0) scale(-1, 1)" fill="none"/>
+
+  <!-- Right: Flexbox Container Visualization -->
+  <g filter="url(#pcCardShadow)">
+    <rect x="348" y="34" width="260" height="292" rx="14" fill="#0E254A" stroke="#B2EA3A" stroke-opacity="0.35"/>
+  </g>
+  <path d="M348 48 C348 40.268 354.268 34 362 34 L594 34 C601.732 34 608 40.268 608 48 L608 66 L348 66 Z" fill="#173769"/>
+  <!-- Flex direction indicator pills (geometry only) -->
+  <rect x="364" y="46" width="26" height="8" rx="4" fill="#B2EA3A"/>
+  <rect x="396" y="46" width="14" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.18"/>
+  <rect x="416" y="46" width="14" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.18"/>
+
+  <!-- Dashed flex container -->
+  <rect x="364" y="82" width="228" height="228" rx="14" fill="#B2EA3A" fill-opacity="0.04" stroke="#B2EA3A" stroke-opacity="0.5" stroke-width="1.8" stroke-dasharray="7 6"/>
+
+  <!-- Row 1: 3 flex items with spacing arrows -->
+  <g filter="url(#pcItemShadow)">
+    <rect x="380" y="102" width="58" height="92" rx="10" fill="url(#pcYel)"/>
+    <rect x="449" y="102" width="58" height="92" rx="10" fill="url(#pcMint)"/>
+    <rect x="518" y="102" width="58" height="92" rx="10" fill="url(#pcBlue)"/>
+  </g>
+  <!-- Inner mini bars inside flex items -->
+  <rect x="389" y="116" width="40" height="8" rx="4" fill="#0A1D3A" fill-opacity="0.65"/>
+  <rect x="389" y="132" width="30" height="6" rx="3" fill="#0A1D3A" fill-opacity="0.4"/>
+  <rect x="458" y="116" width="40" height="8" rx="4" fill="#142202" fill-opacity="0.65"/>
+  <rect x="458" y="132" width="30" height="6" rx="3" fill="#142202" fill-opacity="0.4"/>
+  <rect x="527" y="116" width="40" height="8" rx="4" fill="#08243D" fill-opacity="0.65"/>
+  <rect x="527" y="132" width="30" height="6" rx="3" fill="#08243D" fill-opacity="0.4"/>
+
+  <!-- Spacing double arrows between items (justify-content gap) -->
+  <line x1="439" y1="144" x2="448" y2="144" stroke="#FFD300" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="508" y1="144" x2="517" y2="144" stroke="#FFD300" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Row 2: aligned 2 items + ghost slot -->
+  <rect x="380" y="218" width="88" height="74" rx="10" fill="#B2EA3A" fill-opacity="0.22" stroke="#B2EA3A" stroke-opacity="0.55"/>
+  <rect x="392" y="232" width="44" height="8" rx="4" fill="#B2EA3A"/>
+  <rect x="380" y="262" width="62" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.3" transform="translate(12,0)"/>
+
+  <rect x="478" y="218" width="88" height="74" rx="10" fill="#66C1FB" fill-opacity="0.2" stroke="#66C1FB" stroke-opacity="0.55"/>
+  <rect x="490" y="232" width="44" height="8" rx="4" fill="#66C1FB"/>
+  <rect x="490" y="250" width="58" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.3"/>
+</svg>

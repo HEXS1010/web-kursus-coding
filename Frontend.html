@@ -1,11 +1,1079 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kursus Frontend Developer — NextCode</title>
+    <link rel="icon" href="assets/img/Logo/Logo-V6.png" />
+
+    <!-- css file -->
+    <link rel="stylesheet" href="style/style.css" />
+    <link rel="stylesheet" href="style/responsif.css" />
+    <link rel="stylesheet" href="style/katalog.css" />
+    <link rel="stylesheet" href="style/frontend.css" />
+
+    <!-- icon -->
+    <link
+      rel="stylesheet"
+      href="node_modules/@fortawesome/fontawesome-free/css/all.min.css"
+    />
+  </head>
+  <body>
+    <header>
+      <navbar-com></navbar-com>
+    </header>
+
+    <main>
+      <div class="main-container">
+        <!-- =========================================
+             1. HERO KURSUS (ala ITBOX, style NextCode)
+             ========================================= -->
+        <section class="fe-hero full-line" id="home">
+          <canvas id="mosaic" aria-hidden="true"></canvas>
+
+          <div class="fe-hero-inner">
+            <div class="fe-hero-text">
+              <div class="fe-crumb">
+                <span class="fe-crumb-badge">Mini Course</span>
+                <span class="fe-crumb-sep">|</span>
+                <a href="#">Web Development</a>
+              </div>
+
+              <h1 class="fe-hero-title">
+                Kursus <span class="logo-color">Frontend Developer</span>: HTML,
+                CSS &amp; JavaScript
+              </h1>
+
+              <h2 class="fe-hero-subtitle">
+                Bangun Tampilan Website Modern, Responsif &amp; Interaktif dari
+                Nol!
+              </h2>
+
+              <p class="fe-hero-desc">
+                Di kelas ini, materi dirancang khusus agar mudah dipahami
+                pemula, sehingga kamu bisa membangun fondasi yang kuat dalam
+                pengembangan website dan siap menerapkannya langsung untuk
+                membuat portofolio maupun proyek nyata.
+              </p>
+
+              <div class="fe-hero-actions">
+                <a class="mosaic-btn mosaic-btn-primary" href="#silabus">
+                  Lihat Silabus
+                  <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+                </a>
+                <a class="mosaic-btn mosaic-btn-ghost" href="#penawaran">
+                  Lihat Harga Promo
+                </a>
+              </div>
+
+              <p class="fe-hero-note">
+                <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                Termasuk sertifikat kelulusan &amp; akses belajar seumur hidup
+              </p>
+            </div>
+
+            <div class="fe-hero-media">
+              <img
+                src="assets/img/frontend/hero-frontend.svg"
+                alt="Ilustrasi Kursus Frontend Developer NextCode"
+                width="640"
+                height="600"
+              />
+            </div>
+          </div>
+
+          <span class="dot-left"></span>
+          <span class="dot-right"></span>
+        </section>
+        <!-- 1. HERO END -->
+
+        <!-- =========================================
+             2. STUDENT & REVIEW
+             ========================================= -->
+        <section class="fe-stats full-line" aria-label="Student dan review">
+          <div class="fe-stats-inner">
+            <h2 class="fe-stats-title">Student &amp; Review</h2>
+
+            <div class="fe-stats-grid">
+              <div class="fe-stat-card">
+                <div class="fe-stat-top">
+                  <i class="fa-solid fa-users" aria-hidden="true"></i>
+                  <span>Member</span>
+                </div>
+                <p class="fe-stat-value">1.250+ enrolled</p>
+                <p class="fe-stat-sub">Peserta telah bergabung &amp; belajar</p>
+              </div>
+
+              <div class="fe-stat-card">
+                <div class="fe-stat-top">
+                  <i class="fa-solid fa-star" aria-hidden="true"></i>
+                  <span>Review</span>
+                </div>
+                <div class="fe-stars" aria-label="Penilaian bintang lima">
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                </div>
+                <p class="fe-stat-sub">4.9/5.0 dari ulasan peserta</p>
+              </div>
+
+              <div class="fe-stat-card">
+                <div class="fe-stat-top">
+                  <i class="fa-solid fa-certificate" aria-hidden="true"></i>
+                  <span>Sertifikat</span>
+                </div>
+                <p class="fe-stat-value">Tersedia</p>
+                <p class="fe-stat-sub">Sertifikat resmi penyelesaian kelas</p>
+              </div>
+
+              <div class="fe-stat-card">
+                <div class="fe-stat-top">
+                  <i class="fa-solid fa-comments" aria-hidden="true"></i>
+                  <span>Konsultasi</span>
+                </div>
+                <p class="fe-stat-value">Gratis</p>
+                <p class="fe-stat-sub">Forum diskusi &amp; tanya mentor</p>
+              </div>
+            </div>
+
+            <p class="fe-stats-date">
+              Released on January 2026 &nbsp;|&nbsp; Last updated on December 2026
+            </p>
+          </div>
+
+          <span class="dot-left"></span>
+          <span class="dot-right"></span>
+        </section>
+        <!-- 2. STUDENT & REVIEW END -->
+
+        <!-- =========================================
+             3. TENTANG KELAS
+             ========================================= -->
+        <section class="fe-about full-line">
+          <div class="fe-about-inner">
+            <h2 class="fe-block-title">
+              Kuasai Tampilan Web Lebih Cepat &amp; Rapi dengan
+              <span class="logo-color">Skill Frontend!</span>
+            </h2>
+
+            <div class="fe-about-grid">
+              <div class="fe-about-media">
+                <img
+                  src="assets/img/frontend/tentang-frontend.svg"
+                  alt="Ilustrasi tampilan website responsif di monitor, tablet, dan HP"
+                  width="640"
+                  height="600"
+                  loading="lazy"
+                />
+              </div>
+
+              <div class="fe-about-text">
+                <p>
+                  Di kelas ini, kamu akan mempelajari fundamental
+                  <strong>Frontend Development</strong>—mulai dari struktur HTML,
+                  styling CSS modern, hingga logika JavaScript. Materi disusun
+                  secara praktis dan terstruktur, sehingga kamu bisa memahami
+                  cara kerja masing-masing teknologi, tahu kapan harus
+                  menggunakannya, dan mampu menghindari kesalahan umum saat
+                  menyusun kode.
+                </p>
+                <p>
+                  Kamu juga akan belajar membandingkan pendekatan layout antara
+                  <strong>Flexbox dan CSS Grid</strong> dalam skenario nyata,
+                  mengelola interaksi pengguna melalui DOM, serta mengambil data
+                  dari API agar website yang kamu bangun benar-benar hidup dan
+                  dinamis.
+                </p>
+                <p>
+                  Kursus ini cocok untuk <strong>pemula</strong> tanpa latar
+                  belakang IT maupun kamu yang ingin meningkatkan kemampuan
+                  coding dan membuat tampilan website jadi lebih profesional.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <span class="dot-left"></span>
+          <span class="dot-right"></span>
+        </section>
+        <!-- 3. TENTANG KELAS END -->
+
+        <!-- =========================================
+             4. AREA UTAMA: KONTEN KIRI + KARTU PENAWARAN STICKY KANAN
+             ========================================= -->
+        <section class="fe-course-body full-line">
+          <div class="fe-main-grid">
+            <!-- ===== KOLOM KIRI ===== -->
+            <div class="fe-main-content">
+              <!-- a. Cocok untuk -->
+              <div class="fe-block">
+                <h3 class="fe-sub-title">Kelas ini cocok untuk:</h3>
+                <ul class="fe-check-list">
+                  <li>
+                    <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                    <span>
+                      Mahasiswa atau pemula yang ingin memulai karier sebagai
+                      Frontend Developer dari nol.
+                    </span>
+                  </li>
+                  <li>
+                    <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                    <span>
+                      Pemula yang ingin menguasai HTML, CSS, dan JavaScript
+                      secara runtut tanpa bingung harus mulai dari mana.
+                    </span>
+                  </li>
+                  <li>
+                    <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                    <span>
+                      Desainer atau kreator konten yang ingin bisa mengubah
+                      desain visual menjadi website hidup.
+                    </span>
+                  </li>
+                  <li>
+                    <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                    <span>
+                      Individu yang ingin membangun website portofolio, landing
+                      page, atau profil bisnis sendiri.
+                    </span>
+                  </li>
+                  <li>
+                    <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                    <span>
+                      Peserta yang ingin memperkuat dasar web development
+                      sebelum lanjut ke tahap Backend atau Fullstack.
+                    </span>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- b. Hasil belajar -->
+              <div class="fe-block">
+                <h3 class="fe-sub-title">
+                  Setelah mengikuti kelas ini, kamu akan bisa:
+                </h3>
+                <ul class="fe-outcome-grid">
+                  <li>
+                    <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                    <span>
+                      Menyusun struktur halaman web semantik menggunakan HTML5.
+                    </span>
+                  </li>
+                  <li>
+                    <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                    <span>
+                      Membuat layout responsif dengan Flexbox &amp; CSS Grid di
+                      semua ukuran layar.
+                    </span>
+                  </li>
+                  <li>
+                    <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                    <span>
+                      Menghindari error umum saat menulis CSS selector dan
+                      JavaScript.
+                    </span>
+                  </li>
+                  <li>
+                    <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                    <span>
+                      Membuat website interaktif dengan manipulasi DOM &amp;
+                      event JavaScript.
+                    </span>
+                  </li>
+                  <li>
+                    <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                    <span>
+                      Mengambil dan menampilkan data dari API menggunakan Fetch
+                      &amp; JSON.
+                    </span>
+                  </li>
+                  <li>
+                    <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                    <span>
+                      Menyimpan kode di GitHub dan mempublikasikan website ke
+                      internet.
+                    </span>
+                  </li>
+                </ul>
+                <p class="fe-step-note">
+                  Seluruh materi dijelaskan secara terstruktur dan
+                  <strong>step-by-step</strong>, sehingga mudah dipahami bahkan
+                  oleh peserta yang baru mulai belajar coding dan ingin membangun
+                  skill Frontend secara profesional.
+                </p>
+              </div>
+
+              <!-- c. Kenapa belajar -->
+              <div class="fe-block">
+                <h3 class="fe-sub-title">
+                  Kenapa Belajar di <span class="logo-color">NextCode</span>?
+                </h3>
+                <p class="fe-block-sub">
+                  Sudah Terbukti! Ini yang Bikin NextCode Jadi Platform Kelas
+                  Online Terpercaya
+                </p>
+
+                <div class="fe-why-grid">
+                  <div class="fe-why-card">
+                    <div class="fe-why-icon">
+                      <i class="fa-solid fa-clock" aria-hidden="true"></i>
+                    </div>
+                    <h4>Fleksibel &amp; Praktis</h4>
+                    <p>
+                      Menjadi solusi buat kamu yang super sibuk. Video pembelajaran
+                      bisa diakses kapan pun dan di mana pun sesuai ritmemu.
+                    </p>
+                  </div>
+
+                  <div class="fe-why-card">
+                    <div class="fe-why-icon">
+                      <i class="fa-solid fa-lightbulb" aria-hidden="true"></i>
+                    </div>
+                    <h4>Gaptek Friendly</h4>
+                    <p>
+                      Materi didesain khusus buat kamu yang belum punya basic IT.
+                      Panduan step-by-step mulai dari instalasi tools hingga praktik.
+                    </p>
+                  </div>
+
+                  <div class="fe-why-card">
+                    <div class="fe-why-icon">
+                      <i class="fa-solid fa-list-check" aria-hidden="true"></i>
+                    </div>
+                    <h4>Materi Terstruktur</h4>
+                    <p>
+                      Semua tools, source code, dan modul Bahasa Indonesia sudah
+                      disiapkan rapi dari tingkat dasar sampai proyek akhir.
+                    </p>
+                  </div>
+
+                  <div class="fe-why-card">
+                    <div class="fe-why-icon">
+                      <i class="fa-solid fa-comments" aria-hidden="true"></i>
+                    </div>
+                    <h4>Forum Diskusi</h4>
+                    <p>
+                      Bisa langsung bertanya di forum diskusi ketika kamu mengalami
+                      kendala error saat menulis kode.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- d. SILABUS (target tombol Lihat Silabus) -->
+              <div class="fe-block" id="silabus">
+                <div class="fe-silabus-head">
+                  <h3 class="fe-sub-title">Materi yang Dipelajari</h3>
+                  <span class="fe-silabus-meta">5 Modul · 40 Materi · 35 Jam</span>
+                </div>
+
+                <div class="fe-accordion">
+                  <!-- Modul 1 (terbuka default) -->
+                  <div class="fe-acc-item is-open">
+                    <button
+                      type="button"
+                      class="fe-acc-btn"
+                      aria-expanded="true"
+                    >
+                      <span class="fe-acc-label">
+                        <span class="fe-acc-num">01</span>
+                        <span class="fe-acc-title">HTML5 Fondasi Web</span>
+                      </span>
+                      <span class="fe-acc-right">
+                        <span class="fe-acc-count">8 Materi</span>
+                        <i class="fa-solid fa-plus fe-acc-icon" aria-hidden="true"></i>
+                      </span>
+                    </button>
+                    <div class="fe-acc-panel">
+                      <div class="fe-acc-panel-inner">
+                        <ul class="fe-topic-list">
+                          <li><i class="fa-solid fa-play"></i><span>Pengenalan dunia Web &amp; cara kerja Browser</span></li>
+                          <li><i class="fa-solid fa-play"></i><span>Instalasi VS Code &amp; ekstensi wajib Frontend</span></li>
+                          <li><i class="fa-solid fa-play"></i><span>Struktur dokumen HTML5 &amp; Semantic Tags</span></li>
+                          <li><i class="fa-solid fa-play"></i><span>Heading, Paragraf, List &amp; Hyperlink</span></li>
+                          <li><i class="fa-solid fa-play"></i><span>Menambahkan Gambar, Audio &amp; Video</span></li>
+                          <li><i class="fa-solid fa-play"></i><span>Tabel &amp; Form HTML interaktif</span></li>
+                          <li><i class="fa-solid fa-play"></i><span>Validasi Form dasar HTML5</span></li>
+                          <li><i class="fa-solid fa-play"></i><span>Mini Project: Halaman Profil Pribadi</span></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Modul 2 -->
+                  <div class="fe-acc-item">
+                    <button
+                      type="button"
+                      class="fe-acc-btn"
+                      aria-expanded="false"
+                    >
+                      <span class="fe-acc-label">
+                        <span class="fe-acc-num">02</span>
+                        <span class="fe-acc-title">CSS Fondasi &amp; Styling Modern</span>
+                      </span>
+                      <span class="fe-acc-right">
+                        <span class="fe-acc-count">8 Materi</span>
+                        <i class="fa-solid fa-plus fe-acc-icon" aria-hidden="true"></i>
+                      </span>
+                    </button>
+                    <div class="fe-acc-panel">
+                      <div class="fe-acc-panel-inner">
+                        <ul class="fe-topic-list">
+                          <li><i class="fa-solid fa-play"></i><span>Cara kerja CSS: Selector, Specificity &amp; Cascade</span></li>
+                          <li><i class="fa-solid fa-play"></i><span>Box Model: Margin, Padding, Border &amp; Sizing</span></li>
+                          <li><i class="fa-solid fa-play"></i><span>Warna, Typography &amp; Google Fonts</span></li>
+                          <li><i class="fa-solid fa-play"></i><span>Positioning, Z-Index &amp; Overflow</span></li>
+                          <li><i class="fa-solid fa-play"></i><span>Flexbox Layout dari dasar hingga mahir</span></li>
+                          <li><i class="fa-solid fa-play"></i><span>CSS Grid untuk layout halaman kompleks</span></li>
+                          <li><i class="fa-solid fa-play"></i><span>CSS Variables &amp; Custom Properties</span></li>
+                          <li><i class="fa-solid fa-play"></i><span>Mini Project: Landing Page Produk Kopi</span></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Modul 3 -->
+                  <div class="fe-acc-item">
+                    <button
+                      type="button"
+                      class="fe-acc-btn"
+                      aria-expanded="false"
+                    >
+                      <span class="fe-acc-label">
+                        <span class="fe-acc-num">03</span>
+                        <span class="fe-acc-title">Responsive Web Design &amp; Animasi</span>
+                      </span>
+                      <span class="fe-acc-right">
+                        <span class="fe-acc-count">8 Materi</span>
+                        <i class="fa-solid fa-plus fe-acc-icon" aria-hidden="true"></i>
+                      </span>
+                    </button>
+                    <div class="fe-acc-panel">
+                      <div class="fe-acc-panel-inner">
+                        <ul class="fe-topic-list">
+                          <li><i class="fa-solid fa-play"></i><span>Prinsip Mobile-First Design</span></li>
+                          <li><i class="fa-solid fa-play"></i><span>Media Queries &amp; Breakpoint standar device</span></li>
+                          <li><i class="fa-solid fa-play"></i><span>Gambar &amp; Typography responsif</span></li>
+                          <li><i class="fa-solid fa-play"></i><span>Navigation Bar responsif &amp; Hamburger menu</span></li>
+                          <li><i class="fa-solid fa-play"></i><span>CSS Transition &amp; Transform</span></li>
+                          <li><i class="fa-solid fa-play"></i><span>Keyframe Animation &amp; Hover Effect</span></li>
+                          <li><i class="fa-solid fa-play"></i><span>Pengenalan Utility CSS (Tailwind CSS)</span></li>
+                          <li><i class="fa-solid fa-play"></i><span>Mini Project: Company Profile Responsif</span></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Modul 4 -->
+                  <div class="fe-acc-item">
+                    <button
+                      type="button"
+                      class="fe-acc-btn"
+                      aria-expanded="false"
+                    >
+                      <span class="fe-acc-label">
+                        <span class="fe-acc-num">04</span>
+                        <span class="fe-acc-title">JavaScript Modern (ES6+) untuk Web Interaktif</span>
+                      </span>
+                      <span class="fe-acc-right">
+                        <span class="fe-acc-count">8 Materi</span>
+                        <i class="fa-solid fa-plus fe-acc-icon" aria-hidden="true"></i>
+                      </span>
+                    </button>
+                    <div class="fe-acc-panel">
+                      <div class="fe-acc-panel-inner">
+                        <ul class="fe-topic-list">
+                          <li><i class="fa-solid fa-play"></i><span>Variabel (let, const), Tipe Data &amp; Operator</span></li>
+                          <li><i class="fa-solid fa-play"></i><span>Conditional Statement &amp; Looping</span></li>
+                          <li><i class="fa-solid fa-play"></i><span>Function, Parameter &amp; Arrow Function</span></li>
+                          <li><i class="fa-solid fa-play"></i><span>Array &amp; Object Methods (map, filter, reduce)</span></li>
+                          <li><i class="fa-solid fa-play"></i><span>DOM Selection &amp; Manipulation</span></li>
+                          <li><i class="fa-solid fa-play"></i><span>Event Handling (Click, Input, Form Submit)</span></li>
+                          <li><i class="fa-solid fa-play"></i><span>LocalStorage untuk menyimpan data pengguna</span></li>
+                          <li><i class="fa-solid fa-play"></i><span>Mini Project: Aplikasi To-Do List Interaktif</span></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Modul 5 -->
+                  <div class="fe-acc-item">
+                    <button
+                      type="button"
+                      class="fe-acc-btn"
+                      aria-expanded="false"
+                    >
+                      <span class="fe-acc-label">
+                        <span class="fe-acc-num">05</span>
+                        <span class="fe-acc-title">Fetch API, Git &amp; Final Project</span>
+                      </span>
+                      <span class="fe-acc-right">
+                        <span class="fe-acc-count">8 Materi</span>
+                        <i class="fa-solid fa-plus fe-acc-icon" aria-hidden="true"></i>
+                      </span>
+                    </button>
+                    <div class="fe-acc-panel">
+                      <div class="fe-acc-panel-inner">
+                        <ul class="fe-topic-list">
+                          <li><i class="fa-solid fa-play"></i><span>Cara kerja HTTP Request &amp; format JSON</span></li>
+                          <li><i class="fa-solid fa-play"></i><span>Fetch API, Promise &amp; Async/Await</span></li>
+                          <li><i class="fa-solid fa-play"></i><span>Menampilkan data API secara dinamis ke halaman</span></li>
+                          <li><i class="fa-solid fa-play"></i><span>Error Handling, Loading &amp; Empty State</span></li>
+                          <li><i class="fa-solid fa-play"></i><span>Dasar Git &amp; GitHub (Init, Commit, Push)</span></li>
+                          <li><i class="fa-solid fa-play"></i><span>Deploy website gratis ke GitHub Pages / Vercel</span></li>
+                          <li><i class="fa-solid fa-play"></i><span>Tips menyusun CV &amp; Portofolio Developer</span></li>
+                          <li><i class="fa-solid fa-play"></i><span>Final Project: Aplikasi Web Katalog Produk Online</span></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- e. Preview Materi Pembelajaran -->
+              <div class="fe-block">
+                <h3 class="fe-sub-title">Preview Materi Pembelajaran</h3>
+
+                <div class="fe-preview-grid">
+                  <button
+                    type="button"
+                    class="fe-preview-trigger"
+                    data-title="Preview: Mengenal Struktur HTML5 & Semantic Tag"
+                    data-desc="Dalam video pembuka ini, kamu akan diajak mengenal cara kerja website, struktur dasar dokumen HTML5, serta fungsi semantic tag agar kode HTML yang kamu tulis rapi, mudah dibaca, dan ramah SEO."
+                    data-img="assets/img/frontend/preview-html.svg"
+                  >
+                    <div class="fe-preview-media">
+                      <img
+                        src="assets/img/frontend/preview-html.svg"
+                        alt="Preview video struktur HTML5"
+                        loading="lazy"
+                      />
+                      <span class="fe-preview-play">
+                        <i class="fa-solid fa-play" aria-hidden="true"></i>
+                      </span>
+                      <span class="fe-preview-duration">03:45</span>
+                    </div>
+                    <div class="fe-preview-body">
+                      <span class="fe-preview-label">Video Preview 1</span>
+                      <h4>Mengenal Struktur HTML5 &amp; Semantic Tag</h4>
+                    </div>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="fe-preview-trigger"
+                    data-title="Preview: Mengatur Layout Modern dengan Flexbox"
+                    data-desc="Lihat langsung bagaimana Flexbox memudahkan kita menyusun posisi elemen secara horizontal maupun vertikal, lengkap dengan contoh studi kasus membuat deretan kartu kursus yang rapi."
+                    data-img="assets/img/frontend/preview-css.svg"
+                  >
+                    <div class="fe-preview-media">
+                      <img
+                        src="assets/img/frontend/preview-css.svg"
+                        alt="Preview video Flexbox CSS"
+                        loading="lazy"
+                      />
+                      <span class="fe-preview-play">
+                        <i class="fa-solid fa-play" aria-hidden="true"></i>
+                      </span>
+                      <span class="fe-preview-duration">05:12</span>
+                    </div>
+                    <div class="fe-preview-body">
+                      <span class="fe-preview-label">Video Preview 2</span>
+                      <h4>Mengatur Layout Modern dengan Flexbox</h4>
+                    </div>
+                  </button>
+                </div>
+              </div>
+
+              <!-- f. Sertifikat -->
+              <div class="fe-cert-box">
+                <div class="fe-cert-media">
+                  <img
+                    src="assets/img/sertifikat/sertifikat1.png"
+                    alt="Contoh Sertifikat Kelulusan NextCode"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="fe-cert-text">
+                  <h3>Sertifikat Kredibel Yang Akan Kamu Dapatkan</h3>
+                  <p>
+                    Sertifikat resmi penyelesaian kelas dari NextCode yang
+                    memperkuat CV &amp; LinkedIn-mu. Bukti kredibel bahwa kamu
+                    sudah menguasai skill Frontend Development dan siap dipercaya
+                    mengerjakan proyek nyata.
+                  </p>
+                  <span class="fe-cert-badge">
+                    <i class="fa-solid fa-certificate" aria-hidden="true"></i>
+                    Tertanda resmi &amp; bisa diverifikasi keasliannya
+                  </span>
+                </div>
+              </div>
+
+              <!-- g. Mentor -->
+              <div class="fe-block">
+                <h3 class="fe-sub-title">
+                  Kamu akan belajar dengan Mentor berpengalaman
+                </h3>
+
+                <div class="fe-mentor-card">
+                  <div class="fe-mentor-photo">
+                    <button
+                      type="button"
+                      class="fe-mentor-photo-btn"
+                      data-img="assets/img/user/person1.webp"
+                      data-name="Arka Pradana"
+                      data-role="Frontend Engineer & Coding Instructor"
+                      aria-label="Preview foto Mentor Arka Pradana"
+                    >
+                      <img
+                        src="assets/img/user/person1.webp"
+                        alt="Foto Mentor Arka Pradana"
+                        loading="lazy"
+                      />
+                      <span class="fe-mentor-zoom-hint" aria-hidden="true">
+                        <i class="fa-solid fa-magnifying-glass-plus"></i>
+                      </span>
+                    </button>
+                  </div>
+                  <div class="fe-mentor-info">
+                    <h4>Arka Pradana</h4>
+                    <span class="fe-mentor-role">
+                      Frontend Engineer &amp; Coding Instructor
+                    </span>
+                    <p>
+                      Seorang Frontend Engineer yang berpengalaman membangun
+                      antarmuka web modern, cepat, dan responsif untuk berbagai
+                      perusahaan teknologi. Telah membimbing ribuan pemula
+                      menguasai HTML, CSS, dan JavaScript melalui pendekatan
+                      praktik proyek nyata dan review kode langsung yang mudah
+                      diikuti.
+                    </p>
+                    <div class="fe-mentor-tags">
+                      <span>HTML5</span>
+                      <span>CSS3</span>
+                      <span>JavaScript</span>
+                      <span>UI Engineering</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- h. Jadwal dan Metode Belajar -->
+              <div class="fe-block">
+                <h3 class="fe-sub-title">Jadwal dan Metode Belajar</h3>
+
+                <div class="fe-schedule-grid">
+                  <div class="fe-schedule-card">
+                    <div class="fe-schedule-head">
+                      <i class="fa-solid fa-clock" aria-hidden="true"></i>
+                      <h4>Jadwal Kelas</h4>
+                    </div>
+                    <ul class="fe-mini-list">
+                      <li>
+                        <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                        <span>
+                          Langsung bisa mulai belajar setelah daftar dan
+                          melakukan pembayaran.
+                        </span>
+                      </li>
+                      <li>
+                        <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                        <span>
+                          Tidak ada jadwal baku — atur sendiri waktu belajarmu
+                          kapan saja.
+                        </span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div class="fe-schedule-card">
+                    <div class="fe-schedule-head">
+                      <i class="fa-solid fa-list-check" aria-hidden="true"></i>
+                      <h4>Cara Belajar</h4>
+                    </div>
+                    <ul class="fe-mini-list">
+                      <li>
+                        <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                        <span>
+                          Akses video belajarnya langsung di website NextCode.
+                        </span>
+                      </li>
+                      <li>
+                        <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                        <span>
+                          Lakukan login lalu buka menu bagian “My Course”.
+                        </span>
+                      </li>
+                      <li>
+                        <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                        <span>
+                          Kelas belajar Frontend siap dipelajari lengkap dengan
+                          modul &amp; latihan praktik.
+                        </span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- ===== KOLOM KIRI END ===== -->
+
+            <!-- ===== KOLOM KANAN: KARTU PENAWARAN STICKY ===== -->
+            <aside class="fe-offer-wrap" id="penawaran" aria-label="Penawaran harga">
+              <div class="fe-offer-card">
+                <span class="fe-offer-pill">Promo Spesial</span>
+                <h3 class="fe-offer-title">
+                  Claim Penawaran Spesial dari NextCode
+                </h3>
+
+                <div class="fe-price-box">
+                  <div class="fe-price-row">
+                    <span class="fe-price-now">Rp149.000</span>
+                    <span class="fe-price-off">70% OFF</span>
+                  </div>
+                  <div class="fe-price-old-row">
+                    <span class="fe-price-old">Rp499.000</span>
+                    <span class="fe-price-note">Hemat Rp350.000</span>
+                  </div>
+
+                  <div class="fe-countdown">
+                    <span class="fe-cd-label">Promo berakhir dalam</span>
+                    <div class="fe-cd-boxes">
+                      <div class="fe-cd-box">
+                        <strong id="cdHours">05</strong>
+                        <span>Jam</span>
+                      </div>
+                      <span class="fe-cd-colon">:</span>
+                      <div class="fe-cd-box">
+                        <strong id="cdMin">59</strong>
+                        <span>Menit</span>
+                      </div>
+                      <span class="fe-cd-colon">:</span>
+                      <div class="fe-cd-box">
+                        <strong id="cdSec">59</strong>
+                        <span>Detik</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="fe-offer-cta-text">
+                  Dapatkan akses kelas fundamental secara permanen &amp; bangun
+                  project nyata dengan percaya diri!
+                </p>
+
+                <ul class="fe-benefit-list">
+                  <li><i class="fa-solid fa-circle-check"></i><span>Video pembelajaran</span></li>
+                  <li><i class="fa-solid fa-circle-check"></i><span>Akses seumur hidup</span></li>
+                  <li><i class="fa-solid fa-circle-check"></i><span>Bahasa Indonesia</span></li>
+                  <li><i class="fa-solid fa-circle-check"></i><span>Sertifikat resmi</span></li>
+                  <li><i class="fa-solid fa-circle-check"></i><span>Forum diskusi</span></li>
+                  <li><i class="fa-solid fa-circle-check"></i><span>Konsultasi mentor</span></li>
+                  <li><i class="fa-solid fa-circle-check"></i><span>Source code latihan</span></li>
+                  <li><i class="fa-solid fa-circle-check"></i><span>15+ Mini project</span></li>
+                </ul>
+
+                <a href="#" class="fe-btn-buy">
+                  Beli Sekarang
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+
+                <div class="fe-offer-divider">
+                  <span>atau akses lebih hemat</span>
+                </div>
+
+                <a href="#" class="fe-btn-sub">Berlangganan Sekarang!</a>
+
+                <p class="fe-offer-safe">
+                  <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                  Pembayaran aman &amp; akses langsung aktif
+                </p>
+              </div>
+            </aside>
+            <!-- ===== KOLOM KANAN END ===== -->
+          </div>
+
+          <span class="dot-left"></span>
+          <span class="dot-right"></span>
+        </section>
+        <!-- 4. AREA UTAMA END -->
+
+        <!-- =========================================
+             5. BANNER SOCIAL PROOF
+             ========================================= -->
+        <section class="fe-social full-line">
+          <p class="fe-social-text">
+            <span class="logo-color">20.000+</span> Member NextCode yang tersebar
+            dari Sabang sampai Merauke telah merasakan manfaat belajar di kelas
+            online NextCode!
+          </p>
+
+          <div class="fe-partners" aria-label="Dipercaya berbagai perusahaan">
+            <span>GOOGLE</span>
+            <span>TOKOPEDIA</span>
+            <span>GOJEK</span>
+            <span>SHOPEE</span>
+            <span>Traveloka</span>
+            <span>DANA</span>
+          </div>
+
+          <span class="dot-left"></span>
+          <span class="dot-right"></span>
+        </section>
+        <!-- 5. SOCIAL PROOF END -->
+
+        <!-- =========================================
+             6. GENERAL FAQs
+             ========================================= -->
+        <section class="fe-faq full-line" id="faq">
+          <div class="fe-faq-inner">
+            <h2 class="fe-block-title">
+              General <span class="logo-color">FAQs</span>
+            </h2>
+            <p class="fe-faq-sub">
+              Punya pertanyaan tentang belajar di NextCode? Tenang, kami sudah
+              rangkum jawaban dari yang paling sering ditanyakan!
+            </p>
+
+            <div class="fe-accordion fe-faq-acc">
+              <div class="fe-acc-item is-open">
+                <button type="button" class="fe-acc-btn" aria-expanded="true">
+                  <span class="fe-faq-q">Apa itu NextCode?</span>
+                  <i class="fa-solid fa-plus fe-acc-icon" aria-hidden="true"></i>
+                </button>
+                <div class="fe-acc-panel">
+                  <div class="fe-acc-panel-inner">
+                    <div class="fe-faq-answer">
+                      <p>
+                        NextCode adalah platform pembelajaran online di bidang IT
+                        dan web development. NextCode berdedikasi untuk membantu
+                        para pemula yang ingin memulai perjalanan di dunia IT
+                        dengan membangun fundamental yang kuat. Di NextCode,
+                        peserta dapat mengakses pembelajaran kapan saja dan di
+                        mana saja secara fleksibel.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="fe-acc-item">
+                <button type="button" class="fe-acc-btn" aria-expanded="false">
+                  <span class="fe-faq-q">Bagaimana metode pembelajaran yang diterapkan?</span>
+                  <i class="fa-solid fa-plus fe-acc-icon" aria-hidden="true"></i>
+                </button>
+                <div class="fe-acc-panel">
+                  <div class="fe-acc-panel-inner">
+                    <div class="fe-faq-answer">
+                      <p>
+                        NextCode menerapkan metode self-paced learning, di mana
+                        peserta dapat mengatur sendiri ritme belajar mereka
+                        dengan fleksibel melalui video pembelajaran, modul
+                        tertulis Bahasa Indonesia, serta latihan proyek nyata
+                        yang telah disediakan.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="fe-acc-item">
+                <button type="button" class="fe-acc-btn" aria-expanded="false">
+                  <span class="fe-faq-q">Apakah ada batas waktu belajar di NextCode?</span>
+                  <i class="fa-solid fa-plus fe-acc-icon" aria-hidden="true"></i>
+                </button>
+                <div class="fe-acc-panel">
+                  <div class="fe-acc-panel-inner">
+                    <div class="fe-faq-answer">
+                      <p>
+                        Tidak ada batasan waktu! Kelas yang telah kamu beli
+                        dapat diakses seumur hidup (lifetime) tanpa batas,
+                        termasuk semua pembaruan materi di masa depan.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="fe-acc-item">
+                <button type="button" class="fe-acc-btn" aria-expanded="false">
+                  <span class="fe-faq-q">Apakah orang yang tidak punya basic IT bisa ikut kelas ini?</span>
+                  <i class="fa-solid fa-plus fe-acc-icon" aria-hidden="true"></i>
+                </button>
+                <div class="fe-acc-panel">
+                  <div class="fe-acc-panel-inner">
+                    <div class="fe-faq-answer">
+                      <p>
+                        Tentu bisa! Pembelajaran di NextCode dirancang secara
+                        sistematis untuk membangun fundamental coding secara
+                        step-by-step. Bahkan, instalasi tools dan editor kode pun
+                        akan diajarkan dengan lengkap dari awal.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="fe-acc-item">
+                <button type="button" class="fe-acc-btn" aria-expanded="false">
+                  <span class="fe-faq-q">Bagaimana cara membeli kelas di NextCode?</span>
+                  <i class="fa-solid fa-plus fe-acc-icon" aria-hidden="true"></i>
+                </button>
+                <div class="fe-acc-panel">
+                  <div class="fe-acc-panel-inner">
+                    <div class="fe-faq-answer">
+                      <p>
+                        Kamu cukup mengikuti 4 langkah mudah berikut:
+                      </p>
+                      <ol class="fe-faq-steps">
+                        <li>
+                          <strong>1. Pilih Kelas</strong> — Klik tombol “Beli
+                          Sekarang” pada kartu penawaran.
+                        </li>
+                        <li>
+                          <strong>2. Isi Data Diri</strong> — Masukkan data diri
+                          dengan benar (nama asli untuk sertifikat).
+                        </li>
+                        <li>
+                          <strong>3. Pilih Pembayaran</strong> — Gunakan metode
+                          pembayaran yang paling nyaman buatmu.
+                        </li>
+                        <li>
+                          <strong>4. Akses Kelas</strong> — Setelah pembayaran
+                          berhasil, kelas langsung bisa dibuka di menu “My Course”.
+                        </li>
+                      </ol>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="fe-acc-item">
+                <button type="button" class="fe-acc-btn" aria-expanded="false">
+                  <span class="fe-faq-q">Bagaimana cara mengakses forum diskusi?</span>
+                  <i class="fa-solid fa-plus fe-acc-icon" aria-hidden="true"></i>
+                </button>
+                <div class="fe-acc-panel">
+                  <div class="fe-acc-panel-inner">
+                    <div class="fe-faq-answer">
+                      <p>
+                        Untuk bergabung di forum diskusi, silakan login ke akunmu,
+                        buka menu <strong>My Course</strong>, pilih kelas yang
+                        sudah kamu ambil, lalu klik tombol
+                        <strong>Forum Diskusi</strong> untuk mulai bertanya atau
+                        berdiskusi dengan mentor dan member lain.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="fe-acc-item">
+                <button type="button" class="fe-acc-btn" aria-expanded="false">
+                  <span class="fe-faq-q">Apa saja perangkat yang harus disiapkan untuk belajar?</span>
+                  <i class="fa-solid fa-plus fe-acc-icon" aria-hidden="true"></i>
+                </button>
+                <div class="fe-acc-panel">
+                  <div class="fe-acc-panel-inner">
+                    <div class="fe-faq-answer">
+                      <p>
+                        Untuk mengikuti kelas ini, disarankan menggunakan laptop
+                        atau PC dengan minimal prosesor Intel Core i3 (generasi 6
+                        ke atas) atau setara, RAM minimal 4GB, dan koneksi
+                        internet yang stabil. Untuk pengalaman coding yang lebih
+                        lancar, idealnya gunakan RAM 8GB.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <span class="dot-left"></span>
+          <span class="dot-right"></span>
+        </section>
+        <!-- 6. FAQ END -->
+      </div>
+    </main>
+
+    <!-- footer -->
+    <footer-com></footer-com>
+
+    <!-- Modal Preview Materi -->
+    <div class="fe-modal" id="previewModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="fe-modal-dialog">
+        <button type="button" class="fe-modal-close" aria-label="Tutup preview">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+        <div class="fe-modal-media">
+          <img id="modalImg" src="assets/img/frontend/preview-html.svg" alt="Preview materi" />
+        </div>
+        <div class="fe-modal-body">
+          <span class="fe-preview-label">Preview Video Pembelajaran</span>
+          <h3 id="modalTitle"></h3>
+          <p id="modalDesc"></p>
+          <a href="#silabus" class="mosaic-btn mosaic-btn-primary" id="modalCta">
+            Lihat Silabus Lengkap
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Preview Foto Mentor -->
+    <div class="fe-modal fe-mentor-modal" id="mentorModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="mentorModalName">
+      <div class="fe-modal-dialog fe-mentor-modal-dialog">
+        <button type="button" class="fe-modal-close" aria-label="Tutup preview foto mentor">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+        <div class="fe-mentor-modal-photo">
+          <img id="mentorModalImg" src="assets/img/user/person1.webp" alt="Foto Mentor Arka Pradana" />
+        </div>
+        <div class="fe-mentor-modal-info">
+          <span class="fe-mentor-modal-label">Mentor NextCode</span>
+          <h3 id="mentorModalName">Arka Pradana</h3>
+          <p id="mentorModalRole">Frontend Engineer &amp; Coding Instructor</p>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+    <script src="js/navbar-componen.js"></script>
+    <script src="js/footer-com.js"></script>
+    <!-- Remap warna kotak ungu canvas #mosaic khusus halaman ini menjadi kuning & biru navy (main.js tetap utuh) -->
+    <script>
+      (() => {
+        const kanvas = document.getElementById("mosaic");
+        if (!kanvas) return;
+        const ctx = kanvas.getContext("2d");
+        const asli = Object.getOwnPropertyDescriptor(
+          CanvasRenderingContext2D.prototype,
+          "fillStyle",
+        );
+        if (!asli || !asli.set) return;
+        Object.defineProperty(ctx, "fillStyle", {
+          configurable: true,
+          get() {
+            return asli.get.call(this);
+          },
+          set(nilai) {
+            if (typeof nilai === "string") {
+              nilai = nilai
+                .replace(/168,\s*85,\s*247/g, "255,211,0")
+                .replace(/130,\s*255,\s*210/g, "37,110,230");
+            }
+            asli.set.call(this, nilai);
+          },
+        });
+      })();
+    </script>
+    <script src="js/main.js"></script>
+    <script src="js/glow.js"></script>
+    <script src="js/katalog.js"></script>
+    <script src="js/frontend.js"></script>
+  </body>
 </html>

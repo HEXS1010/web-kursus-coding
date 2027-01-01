@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="600" viewBox="0 0 640 600" fill="none">
+  <defs>
+    <radialGradient id="hfAmbient" cx="50%" cy="48%" r="50%">
+      <stop offset="0%" stop-color="#FFD300" stop-opacity="0.34"/>
+      <stop offset="60%" stop-color="#2563EB" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#050F22" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hfFloor" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#020913" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#020913" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hfWinBg" x1="84" y1="120" x2="556" y2="468" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#173769"/>
+      <stop offset="100%" stop-color="#0A1C37"/>
+    </linearGradient>
+    <linearGradient id="hfYel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFEE41"/>
+      <stop offset="100%" stop-color="#FFD300"/>
+    </linearGradient>
+    <linearGradient id="hfMint" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D7FA7E"/>
+      <stop offset="100%" stop-color="#B2EA3A"/>
+    </linearGradient>
+    <linearGradient id="hfBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8FD3FC"/>
+      <stop offset="100%" stop-color="#4AAEF8"/>
+    </linearGradient>
+    <filter id="hfShadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="26" stdDeviation="26" flood-color="#020913" flood-opacity="0.65"/>
+    </filter>
+    <filter id="hfCardShadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#020913" flood-opacity="0.55"/>
+    </filter>
+    <filter id="hfGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="0" stdDeviation="14" flood-color="#FFD300" flood-opacity="0.4"/>
+    </filter>
+    <clipPath id="hfWinClip">
+      <rect x="84" y="120" width="472" height="348" rx="22"/>
+    </clipPath>
+  </defs>
+
+  <!-- Ambient glow & floor shadow -->
+  <ellipse cx="320" cy="300" rx="310" ry="285" fill="url(#hfAmbient)"/>
+  <ellipse cx="320" cy="526" rx="240" ry="34" fill="url(#hfFloor)"/>
+
+  <!-- Floating decorative geometric sparkles (no text) -->
+  <path d="M586 248 L591 261 L604 266 L591 271 L586 284 L581 271 L568 266 L581 261 Z" fill="#FFD300" opacity="0.85"/>
+  <path d="M48 336 L52 346 L62 350 L52 354 L48 364 L44 354 L34 350 L44 346 Z" fill="#B2EA3A" opacity="0.8"/>
+  <circle cx="606" cy="404" r="4" fill="#66C1FB" opacity="0.8"/>
+  <circle cx="58" cy="210" r="4" fill="#FFD300" opacity="0.6"/>
+
+  <!-- Main Browser Window -->
+  <g filter="url(#hfShadow)">
+    <rect x="84" y="120" width="472" height="348" rx="22" fill="url(#hfWinBg)" stroke="#FFD300" stroke-opacity="0.32" stroke-width="1.5"/>
+    <g clip-path="url(#hfWinClip)">
+      <rect x="84" y="120" width="472" height="44" fill="#10284E"/>
+      <line x1="84" y1="164" x2="556" y2="164" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="1"/>
+    </g>
+
+    <!-- Window controls (brand colors) -->
+    <circle cx="110" cy="142" r="5.5" fill="#FFD300"/>
+    <circle cx="130" cy="142" r="5.5" fill="#B2EA3A"/>
+    <circle cx="150" cy="142" r="5.5" fill="#66C1FB"/>
+
+    <!-- Address bar pill (geometric only) -->
+    <rect x="180" y="131" width="300" height="22" rx="11" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-opacity="0.09"/>
+    <circle cx="196" cy="142" r="4" fill="#B2EA3A" fill-opacity="0.85"/>
+    <rect x="208" y="139" width="120" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.16"/>
+
+    <!-- Hero UI block inside browser -->
+    <rect x="106" y="186" width="262" height="112" rx="14" fill="#FFD300" fill-opacity="0.09" stroke="#FFD300" stroke-opacity="0.25"/>
+    <rect x="124" y="203" width="142" height="12" rx="6" fill="url(#hfYel)"/>
+    <rect x="124" y="225" width="204" height="7" rx="3.5" fill="#FFFFFF" fill-opacity="0.32"/>
+    <rect x="124" y="239" width="170" height="7" rx="3.5" fill="#FFFFFF" fill-opacity="0.2"/>
+    <rect x="124" y="261" width="80" height="24" rx="12" fill="url(#hfYel)"/>
+    <rect x="138" y="270" width="36" height="6" rx="3" fill="#0B1E3B" fill-opacity="0.7"/>
+    <rect x="214" y="261" width="80" height="24" rx="12" fill="#FFFFFF" fill-opacity="0.04" stroke="#FFFFFF" stroke-opacity="0.25"/>
+
+    <!-- Code window tile inside browser -->
+    <rect x="384" y="186" width="150" height="112" rx="14" fill="#0D2346" stroke="#66C1FB" stroke-opacity="0.32"/>
+    <circle cx="402" cy="202" r="3" fill="#FFD300" fill-opacity="0.8"/>
+    <circle cx="413" cy="202" r="3" fill="#B2EA3A" fill-opacity="0.8"/>
+    <polyline points="444,224 428,241 444,258" stroke="#FFD300" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="474,224 490,241 474,258" stroke="#FFD300" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="465" y1="221" x2="453" y2="261" stroke="#B2EA3A" stroke-width="5.5" stroke-linecap="round"/>
+
+    <!-- 3 Course/Feature cards inside browser -->
+    <!-- Card 1 -->
+    <rect x="106" y="316" width="132" height="130" rx="14" fill="#FFFFFF" fill-opacity="0.035" stroke="#FFFFFF" stroke-opacity="0.1"/>
+    <rect x="122" y="332" width="36" height="36" rx="10" fill="url(#hfYel)"/>
+    <rect x="131" y="341" width="8" height="8" rx="2" fill="#0A1D3A"/>
+    <rect x="141" y="341" width="8" height="8" rx="2" fill="#0A1D3A"/>
+    <rect x="131" y="351" width="8" height="8" rx="2" fill="#0A1D3A"/>
+    <rect x="141" y="351" width="8" height="8" rx="2" fill="#0A1D3A"/>
+    <rect x="122" y="384" width="84" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.7"/>
+    <rect x="122" y="401" width="100" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.24"/>
+    <rect x="122" y="414" width="70" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.18"/>
+    <rect x="122" y="428" width="38" height="6" rx="3" fill="#FFD300" fill-opacity="0.8"/>
+
+    <!-- Card 2 -->
+    <rect x="254" y="316" width="132" height="130" rx="14" fill="#FFFFFF" fill-opacity="0.035" stroke="#FFFFFF" stroke-opacity="0.1"/>
+    <rect x="270" y="332" width="36" height="36" rx="10" fill="url(#hfMint)"/>
+    <circle cx="288" cy="350" r="9" stroke="#142202" stroke-width="3.5"/>
+    <rect x="270" y="384" width="84" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.7"/>
+    <rect x="270" y="401" width="100" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.24"/>
+    <rect x="270" y="414" width="70" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.18"/>
+    <rect x="270" y="428" width="38" height="6" rx="3" fill="#B2EA3A" fill-opacity="0.8"/>
+
+    <!-- Card 3 -->
+    <rect x="402" y="316" width="132" height="130" rx="14" fill="#FFFFFF" fill-opacity="0.035" stroke="#FFFFFF" stroke-opacity="0.1"/>
+    <rect x="418" y="332" width="36" height="36" rx="10" fill="url(#hfBlue)"/>
+    <path d="M430 344 L444 350 L430 356 Z" fill="#08243D"/>
+    <rect x="418" y="384" width="84" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.7"/>
+    <rect x="418" y="401" width="100" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.24"/>
+    <rect x="418" y="414" width="70" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.18"/>
+    <rect x="418" y="428" width="38" height="6" rx="3" fill="#66C1FB" fill-opacity="0.8"/>
+  </g>
+
+  <!-- Floating Badge: &lt;/&gt; circle (top-left overlap) -->
+  <g filter="url(#hfGlow)">
+    <circle cx="66" cy="92" r="38" fill="url(#hfYel)"/>
+  </g>
+  <polyline points="57,80 46,92 57,104" stroke="#0A1D3A" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="75,80 86,92 75,104" stroke="#0A1D3A" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="70" y1="77" x2="62" y2="107" stroke="#0A1D3A" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Floating Card: Responsive Grid (top-right) -->
+  <g filter="url(#hfCardShadow)">
+    <rect x="446" y="46" width="166" height="112" rx="18" fill="#173668" stroke="#B2EA3A" stroke-opacity="0.4" stroke-width="1.5"/>
+  </g>
+  <rect x="464" y="66" width="58" height="30" rx="7" fill="url(#hfMint)"/>
+  <rect x="530" y="66" width="64" height="30" rx="7" fill="#FFD300" fill-opacity="0.85"/>
+  <rect x="464" y="104" width="38" height="36" rx="7" fill="#66C1FB" fill-opacity="0.85"/>
+  <rect x="510" y="104" width="84" height="36" rx="7" fill="#FFFFFF" fill-opacity="0.1" stroke="#FFFFFF" stroke-opacity="0.2"/>
+
+  <!-- Floating Card: Color Palette (bottom-left) -->
+  <g filter="url(#hfCardShadow)">
+    <rect x="28" y="392" width="212" height="96" rx="18" fill="#173668" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.5"/>
+  </g>
+  <rect x="48" y="412" width="38" height="38" rx="11" fill="url(#hfYel)"/>
+  <rect x="98" y="412" width="38" height="38" rx="11" fill="url(#hfMint)"/>
+  <rect x="148" y="412" width="38" height="38" rx="11" fill="url(#hfBlue)"/>
+  <rect x="200" y="412" width="22" height="38" rx="11" fill="#FFD300" fill-opacity="0.7"/>
+  <rect x="48" y="462" width="38" height="5" rx="2.5" fill="#FFFFFF" fill-opacity="0.35"/>
+  <rect x="98" y="462" width="38" height="5" rx="2.5" fill="#FFFFFF" fill-opacity="0.35"/>
+  <rect x="148" y="462" width="38" height="5" rx="2.5" fill="#FFFFFF" fill-opacity="0.35"/>
+</svg>
