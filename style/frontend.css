@@ -74,7 +74,7 @@
 .fe-hero-title {
   font-family: var(--font-code);
   font-weight: 600;
-  font-size: clamp(2rem, 4.3vw, 3.4rem);
+  font-size: clamp(2rem, 4.3vw, 3rem);
   line-height: 1.12;
   letter-spacing: -0.02em;
   color: var(--putih);
@@ -98,45 +98,6 @@
   align-items: center;
   justify-content: center;
   gap: 0.85rem;
-}
-
-.fe-hero-note {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  margin-top: 1.25rem;
-  font-family: var(--font-code);
-  font-size: 0.8rem;
-  color: var(--abu-p);
-  text-align: center;
-}
-
-.fe-hero-note i {
-  color: var(--hijau-400);
-}
-
-.fe-hero-media {
-  position: relative;
-}
-
-.fe-hero-media::before {
-  content: "";
-  position: absolute;
-  inset: 12% -6% -8% 12%;
-  background: radial-gradient(circle, rgb(255 211 0 / 0.22), transparent 70%);
-  filter: blur(35px);
-  z-index: -1;
-  pointer-events: none;
-}
-
-.fe-hero-media img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1 / 1;
-  object-fit: contain;
-  background: transparent;
 }
 
 /* =========================================
