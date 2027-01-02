@@ -67,28 +67,6 @@
   margin-bottom: 1.5rem;
 }
 
-.fe-crumb-badge {
-  padding: 0.35rem 0.85rem;
-  border-radius: 999px;
-  background: rgb(255 211 0 / 0.12);
-  border: 1px solid rgb(255 211 0 / 0.45);
-  color: var(--kuning-500);
-  font-weight: 600;
-}
-
-.fe-crumb-sep {
-  color: rgb(255 255 255 / 0.3);
-}
-
-.fe-crumb a {
-  color: var(--biru-300);
-}
-
-.fe-crumb a:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
 .fe-hero-text {
   text-align: center;
 }
@@ -101,16 +79,6 @@
   letter-spacing: -0.02em;
   color: var(--putih);
   margin: 0 0 1.25rem;
-  text-align: center;
-}
-
-.fe-hero-subtitle {
-  font-family: var(--font-nunito);
-  font-weight: 800;
-  font-size: clamp(1.15rem, 2vw, 1.5rem);
-  line-height: 1.4;
-  color: var(--hijau-300);
-  margin: 0 0 1.1rem;
   text-align: center;
 }
 
