@@ -63,11 +63,13 @@
   gap: 0.7rem;
   font-family: var(--font-code);
   font-size: 0.88rem;
-  color: var(--abu-p);
+  color: var(--putih);
   margin-bottom: 1.5rem;
+  letter-spacing: 3px;
 }
 
 .fe-hero-text {
+  margin-top: 3rem;
   text-align: center;
 }
 
@@ -78,7 +80,7 @@
   line-height: 1.12;
   letter-spacing: -0.02em;
   color: var(--putih);
-  margin: 0 0 1.25rem;
+  margin: 1rem 0 1.25rem;
   text-align: center;
 }
 
